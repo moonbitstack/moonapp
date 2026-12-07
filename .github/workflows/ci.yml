@@ -117,3 +117,9 @@ jobs:
       - name: the code in the docs compiles
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
+
+      # The site is one drawing: the bough, the seams, the window and the paper
+      # are checked as a design, not only as HTML that parses.
+      - name: the site is the drawing it claims to be
+        if: runner.os == 'Linux'
+        run: python3 scripts/check_site.py
