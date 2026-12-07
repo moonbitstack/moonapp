@@ -1,0 +1,1222 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap");
+
+/* ---------------------------------------------------------------------------
+   moonapp — a picture-book scroll rather than a page of boxes.
+   Every frame, tag, step, seam and slip on this site is a drawn object: the
+   nav hangs from a bough, section breaks are verges and walls, the stage is a
+   cottage window on an easel, and code sits on ruled paper torn from a book.
+   --------------------------------------------------------------------------- */
+
+:root {
+  /* Day: a meadow after rain — pale sky, wet grass, limestone, warm window light. */
+  --sky: #f7fbea;
+  --sky-2: #e3efc8;
+  --paper: #fbf7e6;
+  --paper-2: #f4eed6;
+  --paper-3: #eadfc2;
+  --meadow: #7ea544;
+  --meadow-2: #9cc25b;
+  --meadow-3: #5c7c30;
+  --water: #cbe4d6;
+  --water-2: #a9cdbb;
+  --moss: #84a848;
+  --stone: #ccd8c5;
+  --stone-2: #b3c3ab;
+  --stone-3: #93a58e;
+  --ink: #33421f;
+  --ink-2: #55663c;
+  --ink-3: #7f8e69;
+  --warm: #f3c766;
+  --warm-2: #e8a64a;
+  --firefly: #ffe08a;
+  --code-bg: #fdfaef;
+  --code-ink: #3a4a2a;
+  --code-rule: #d9d2b4;
+  --shadow: 78 100 52;
+  --grain-blend: multiply;
+  --grain-alpha: 0.05;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-text: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --edge: 2.4px;
+  /* the hero is a painting: one set of pigments, two times of day */
+  --hill-1: #c6dbbe;
+  --hill-2: #abcaa6;
+  --hill-3: #92b98f;
+  --tree-1: #55742c;
+  --tree-2: #6b8f36;
+  --tree-3: #8ab049;
+  --trunk: #a0955a;
+  --wall: #aebea6;
+  --block: #cbd7c3;
+  --sill: #dce6d4;
+  --line: #33421f;
+  --roof: #5f7657;
+  --roof-2: #4a5f45;
+  --lantern: #f3efd6;
+  --haze: #fffdf0;
+  --cat: #232d1b;
+  color-scheme: light;
+}
+
+html[data-tone="night"] {
+  /* Night: a firefly wood — deep forest, lit windows, warm ink. */
+  --sky: #0d1714;
+  --sky-2: #13241c;
+  --paper: #101c17;
+  --paper-2: #16241d;
+  --paper-3: #1d2e24;
+  --meadow: #2d4a2c;
+  --meadow-2: #3b5f31;
+  --meadow-3: #1d3320;
+  --water: #17322c;
+  --water-2: #1f4238;
+  --moss: #6f9440;
+  --stone: #26362d;
+  --stone-2: #1e2c25;
+  --stone-3: #16211b;
+  --ink: #e9f1df;
+  --ink-2: #b9cbaa;
+  --ink-3: #849a77;
+  --warm: #f7c76b;
+  --warm-2: #d99a3c;
+  --firefly: #ffe9a8;
+  --code-bg: #16221c;
+  --code-ink: #f0e8cf;
+  --code-rule: #2c3d31;
+  --hill-1: #172a21;
+  --hill-2: #1c3328;
+  --hill-3: #234033;
+  --tree-1: #20381f;
+  --tree-2: #2a4a26;
+  --tree-3: #365d2c;
+  --trunk: #4c4a34;
+  --wall: #22322a;
+  --block: #2c4034;
+  --sill: #2c4034;
+  --line: #93ab7d;
+  --roof: #23372c;
+  --roof-2: #1b2b22;
+  --lantern: #f7e3b4;
+  --haze: #20382c;
+  --cat: #10160f;
+  --shadow: 0 0 0;
+  --grain-blend: screen;
+  --grain-alpha: 0.035;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html, button, input, textarea, select {
+  font-variant-ligatures: no-contextual;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--paper);
+}
+
+/* Paper tooth over the whole scroll, so nothing reads as a flat CSS fill. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  opacity: var(--grain-alpha);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; text-decoration: none; }
+img, svg, canvas, a { -webkit-user-drag: none; }
+p { margin: 0 0 1em; }
+strong { font-weight: 800; }
+
+/* --- scrollbars: a moss stem, hidden while the scroll is at its head -------- */
+@supports selector(::-webkit-scrollbar) {
+  html::-webkit-scrollbar { width: 13px; height: 13px; }
+  html::-webkit-scrollbar-track { background: transparent; }
+  html::-webkit-scrollbar-thumb {
+    border: 4px solid transparent;
+    background-clip: content-box;
+    border-radius: 9px 7px 10px 6px;
+    background-color: color-mix(in srgb, var(--meadow) 62%, transparent);
+  }
+  html::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--meadow-3) 78%, transparent); }
+  html.at-head::-webkit-scrollbar-thumb { background-color: transparent; }
+  .slip pre::-webkit-scrollbar, .code-slip::-webkit-scrollbar, nav.rake::-webkit-scrollbar { width: 7px; height: 7px; }
+  .slip pre::-webkit-scrollbar-track, .code-slip::-webkit-scrollbar-track, nav.rake::-webkit-scrollbar-track { background: transparent; }
+  .slip pre::-webkit-scrollbar-thumb, .code-slip::-webkit-scrollbar-thumb, nav.rake::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background-color: color-mix(in srgb, var(--ink-3) 22%, transparent);
+  }
+  .slip:hover pre::-webkit-scrollbar-thumb, .code-slip:hover::-webkit-scrollbar-thumb,
+  nav.rake:hover::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--ink-2) 55%, transparent); }
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--meadow) 62%, transparent) transparent;
+  }
+  html.at-head { scrollbar-color: transparent transparent; }
+}
+
+/* --- the page is a drawing: nothing selects, nothing drags ---------------- */
+html, body { -webkit-user-select: none; user-select: none; }
+pre, code, input, textarea, [data-pick] { -webkit-user-select: text; user-select: text; }
+button, button *, nav *, header a, footer a, .tag *, .step * { -webkit-user-select: none; user-select: none; }
+
+/* --- type ---------------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  margin: 0;
+  font-variation-settings: "SOFT" 40, "WONK" 1;
+}
+h1 { font-size: clamp(2.15rem, 4.7vw, 3.55rem); }
+h2 { font-size: clamp(1.5rem, 2.7vw, 2.1rem); }
+h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
+
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.16em;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+  transform: rotate(-1.1deg);
+  display: inline-block;
+}
+
+.eyebrow {
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.lede { font-size: 1.06rem; color: var(--ink-2); max-width: 46ch; }
+.wrap { width: min(1200px, 100% - 3rem); margin-inline: auto; }
+@media (width <= 560px) { .wrap { width: calc(100% - 1.5rem); } }
+
+/* A brushed underline that follows the words rather than the box. */
+.inked { position: relative; display: inline-block; }
+.inked::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -4%;
+  bottom: -0.22em;
+  height: 0.34em;
+  background: currentColor;
+  opacity: 0.22;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C34 4 62 9 96 6 130 3 164 8 198 5L197 9C160 12 128 7 96 10 60 13 30 11 2 11Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C34 4 62 9 96 6 130 3 164 8 198 5L197 9C160 12 128 7 96 10 60 13 30 11 2 11Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* --- the bough: navigation hanging from a branch -------------------------- */
+.bough {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 0;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.bough::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  backdrop-filter: blur(14px) saturate(1.05);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.bough.is-loose::before { opacity: 1; }
+.bough.is-loose { box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 16%, transparent); }
+
+/* the branch the tags hang from, drawn once and stretched across the top */
+.bough-branch {
+  position: absolute;
+  left: 22%;
+  right: 14%;
+  top: 0;
+  height: 54px;
+  pointer-events: none;
+  z-index: 0;
+}
+.bough-branch svg { width: 100%; height: 100%; display: block; }
+.bough-branch .br-wood { fill: var(--paper-3); stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.bough-branch .br-leaf { fill: var(--meadow-2); stroke: var(--ink); stroke-width: 1.6; }
+
+.bough-inner {
+  position: relative;
+  width: min(1240px, 100% - 2rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0 0.2rem;
+}
+
+.mark { display: flex; align-items: center; gap: 0.6rem; }
+.mark img { width: 40px; height: 40px; display: block; }
+.mark b {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding-top: 2px;
+}
+.mark:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* Three tags on strings, each a little board with a nail through it. */
+.bough-tags { display: flex; align-items: flex-start; gap: clamp(0.4rem, 2vw, 1.6rem); padding-top: 0.2rem; margin-top: 26px; position: relative; z-index: 1; }
+.tag {
+  position: relative;
+  display: block;
+  padding: 0.42rem 0.95rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  background:
+    linear-gradient(178deg, color-mix(in srgb, var(--warm) 12%, var(--paper-2)), var(--paper-3));
+  border: var(--edge) solid var(--ink);
+  border-radius: 9px 12px 10px 13px / 12px 9px 13px 10px;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+  transform-origin: 50% -22px;
+  animation: swing 9s ease-in-out infinite;
+}
+.tag:nth-child(2) { animation-duration: 11s; animation-delay: -2.5s; }
+.tag:nth-child(3) { animation-duration: 8s; animation-delay: -5s; }
+.tag::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1.55rem;
+  width: 1.5px;
+  height: 1.5rem;
+  margin-left: -0.75px;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.tag::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.34rem;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--warm), var(--warm-2));
+  border: 1.4px solid var(--ink);
+}
+.tag:hover { color: var(--ink); transform: translateY(2px); }
+.tag .grain {
+  position: absolute;
+  inset: 4px 8px auto 8px;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--ink) 12%, transparent), 0 8px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  pointer-events: none;
+}
+.tag[aria-current="page"] {
+  color: var(--ink);
+  background: linear-gradient(178deg, var(--meadow-2), var(--meadow));
+  animation-play-state: paused;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent), 0 0 22px color-mix(in srgb, var(--warm) 35%, transparent);
+}
+
+/* Tools: pebbles with a drawn rim. */
+.bough-tools { display: flex; align-items: center; gap: 0.45rem; padding-top: 0.15rem; }
+.pebble {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: linear-gradient(176deg, var(--paper), var(--paper-2));
+  border: var(--edge) solid var(--ink);
+  border-radius: 16px 13px 17px 14px / 14px 17px 13px 16px;
+  padding: 0.34rem 0.7rem 0.38rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 20%, transparent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pebble:hover { transform: translateY(1px) rotate(-0.8deg); box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 24%, transparent); }
+.pebble:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+.pebble svg { width: 15px; height: 15px; display: block; }
+.pebble.is-round { width: 34px; height: 34px; padding: 0; border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%; }
+
+/* The atmosphere drawer, pinned under the pebble that opens it. */
+.drawer {
+  position: absolute;
+  right: 0.9rem;
+  top: calc(100% - 0.3rem);
+  width: min(286px, calc(100vw - 2rem));
+  padding: 1rem 1.05rem 1.1rem;
+  background: var(--paper);
+  border: var(--edge) solid var(--ink);
+  border-radius: 20px 15px 22px 17px / 16px 21px 15px 20px;
+  box-shadow: 0 18px 34px rgb(var(--shadow) / 0.26);
+  display: none;
+  z-index: 70;
+}
+.drawer.is-open { display: block; }
+.drawer h4 { font-size: 0.7rem; font-family: var(--font-text); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.45rem; }
+.drawer h4 + h4 { margin-top: 0.85rem; }
+.moods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.mood {
+  font-family: var(--font-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border: 1.6px solid color-mix(in srgb, var(--ink) 34%, transparent);
+  border-radius: 11px 9px 12px 10px / 10px 12px 9px 11px;
+  padding: 0.38rem 0.4rem;
+  cursor: pointer;
+}
+.mood:hover { border-color: var(--ink); color: var(--ink); }
+.mood[aria-pressed="true"] { background: var(--meadow); border-color: var(--ink); color: var(--ink); font-weight: 800; }
+.zone {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1.6px solid color-mix(in srgb, var(--ink) 34%, transparent);
+  border-radius: 10px;
+  padding: 0.36rem 0.4rem;
+}
+
+/* --- seams: a verge, a wall, a hedge, a stream between chapters ----------- */
+.seam { display: block; width: 100%; height: clamp(46px, 5.4vw, 78px); margin: 0; line-height: 0; }
+.seam svg { display: block; width: 100%; height: 100%; }
+.seam .s-grass { fill: var(--meadow); }
+.seam .s-grass-lite { fill: var(--meadow-2); }
+.seam .s-grass-deep { fill: var(--meadow-3); }
+.seam .s-stone { fill: var(--stone); }
+.seam .s-stone-2 { fill: var(--stone-2); }
+.seam .s-water { fill: var(--water); }
+.seam .s-ink { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.seam .s-tuft { fill: none; stroke: var(--meadow-3); stroke-width: 2.4; stroke-linecap: round; }
+.seam .s-moss { fill: var(--moss); }
+.seam--flip { transform: scaleX(-1); }
+
+/* --- hero ---------------------------------------------------------------- */
+/* The painting is anchored to the bottom of the viewport and the sky above it is
+   a gradient, so a tall screen gets more sky and a short one crops the crowns.
+   That is how a landscape is framed, and the words always sit in the sky. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky) 42%, var(--sky-2) 78%, var(--meadow-2) 100%);
+}
+.hero-art { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; }
+.hero-art svg { display: block; width: 100%; height: auto; }
+.hero-inner {
+  position: relative;
+  width: min(1200px, 100% - 3rem);
+  margin-inline: auto;
+  min-height: clamp(560px, 82vh, 880px);
+  padding: clamp(2.2rem, 5vw, 3.6rem) 0 clamp(2rem, 5vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-areas: "stones copy";
+  align-items: end;
+  gap: 1.2rem 2rem;
+}
+.hero-copy { grid-area: copy; position: relative; align-self: start; padding-top: clamp(0.5rem, 4vw, 3rem); }
+/* light, not a panel: a clearing in the sky for the words to stand in */
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -34% -22%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side at 58% 40%, color-mix(in srgb, var(--sky) 88%, transparent) 0%, color-mix(in srgb, var(--sky) 58%, transparent) 52%, transparent 78%);
+  pointer-events: none;
+}
+html[data-tone="night"] .hero-copy::before {
+  background: radial-gradient(120% 100% at 62% 34%, color-mix(in srgb, var(--sky) 78%, transparent) 0%, transparent 72%);
+}
+.hero .eyebrow { color: var(--ink-2); }
+.hero-copy h1 { margin-bottom: 1rem; }
+.hero-copy .lede { margin-bottom: 1.4rem; }
+.hero-stones { grid-area: stones; align-self: end; }
+
+/* the install plaque: a board nailed to the terrace wall */
+.plaque {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.75rem 0.62rem 1.05rem;
+  background: linear-gradient(179deg, color-mix(in srgb, var(--warm) 16%, var(--paper-2)), var(--paper-3));
+  border: var(--edge) solid var(--ink);
+  border-radius: 8px 11px 9px 12px / 11px 8px 12px 9px;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--ink) 22%, transparent), 0 10px 22px rgb(var(--shadow) / 0.18);
+  transform: rotate(-0.7deg);
+  max-width: 100%;
+}
+.plaque::before, .plaque::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--warm-2), color-mix(in srgb, var(--ink) 70%, var(--warm-2)));
+  border: 1px solid color-mix(in srgb, var(--ink) 60%, transparent);
+}
+.plaque::before { left: 6px; }
+.plaque::after { right: 8px; }
+.plaque code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink); overflow-wrap: anywhere; }
+.copy-seal {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-text);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--meadow-2);
+  border: 1.8px solid var(--ink);
+  border-radius: 48% 52% 51% 49% / 52% 48% 50% 50%;
+  cursor: pointer;
+}
+.copy-seal:hover { background: var(--warm); }
+
+/* three carved stones for the numbers that never go stale */
+.stones { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.stones li {
+  position: relative;
+  min-width: 112px;
+  padding: 0.6rem 0.9rem 0.66rem;
+  background:
+    linear-gradient(170deg, color-mix(in srgb, var(--stone) 88%, var(--paper)) 0%, var(--stone-2) 58%, var(--stone-3) 100%);
+  border: var(--edge) solid var(--ink);
+  border-radius: 26px 20px 22px 18px / 18px 22px 16px 20px;
+  text-align: center;
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--paper) 42%, transparent), inset 0 -7px 12px color-mix(in srgb, var(--ink) 12%, transparent), 0 4px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.stones li::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 22%;
+  bottom: -3px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--moss);
+  opacity: 0.55;
+}
+.stones strong { display: block; font-family: var(--font-display); font-size: 1.16rem; line-height: 1.25; }
+.stones span { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+
+/* a note written on a scrap, for the sentences that belong to the drawing */
+.chip {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.3rem 0.7rem 0.36rem;
+  background: color-mix(in srgb, var(--warm) 22%, var(--paper));
+  border: 1.4px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 3px 5px 4px 6px;
+  transform: rotate(-0.8deg);
+  box-shadow: 0 3px 8px rgb(var(--shadow) / 0.14);
+}
+
+/* a leaf that says the scroll goes on */
+.walk-on {
+  position: absolute;
+  left: 50%;
+  bottom: 0.9rem;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--ink);
+  padding: 0.15rem 0.9rem 0.2rem;
+}
+.walk-on span { font-size: 0.9rem; color: var(--ink-3); }
+.walk-on svg { width: 22px; height: 26px; animation: bob 3.4s ease-in-out infinite; }
+
+/* --- scenes: chapters of the scroll -------------------------------------- */
+.spread { padding: clamp(2.6rem, 6vw, 5rem) 0; }
+.spread-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-bottom: clamp(1.4rem, 3vw, 2.4rem); max-width: 62ch; }
+.spread-head .eyebrow { display: flex; align-items: center; gap: 0.6rem; }
+.spread-head .eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.5;
+  transform: rotate(-2deg);
+}
+
+/* --- the relay: OS → moonapp → your app, drawn as three stations --------- */
+.relay { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 0.5rem; }
+.relay-stop {
+  position: relative;
+  padding: 1.15rem 1.25rem 1.2rem;
+  background: var(--paper);
+  border: var(--edge) solid var(--ink);
+  border-radius: 22px 17px 24px 19px / 18px 23px 17px 22px;
+}
+.relay-stop::after {
+  content: "";
+  position: absolute;
+  inset: -5px -4px -6px -3px;
+  border: 1.2px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 24px 19px 26px 21px / 20px 25px 19px 24px;
+  transform: rotate(0.4deg);
+  pointer-events: none;
+}
+.relay-stop h3 { margin-bottom: 0.3rem; }
+.relay-stop p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+.relay-stop .eyebrow { margin-bottom: 0.5rem; display: block; }
+.relay-win { display: flex; gap: 4px; margin-bottom: 0.8rem; }
+.relay-win i {
+  width: 26px; height: 19px;
+  border: 1.8px solid var(--ink);
+  border-radius: 4px 3px 5px 3px;
+  background: linear-gradient(160deg, var(--sky), var(--sky-2));
+  position: relative;
+}
+.relay-win i::after { content: ""; position: absolute; inset: 3px 3px 6px; border-radius: 2px; background: var(--meadow-2); opacity: 0.65; }
+.relay-arrow { display: grid; place-items: center; color: var(--ink-2); }
+.relay-arrow svg { width: 46px; height: 26px; }
+.relay-note { margin-top: 1rem; font-size: 0.86rem; color: var(--ink-3); }
+
+/* --- the stage: a cottage window on an easel ------------------------------ */
+.stage-wrap { position: relative; }
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.78fr);
+  gap: clamp(1rem, 2.4vw, 2rem);
+  align-items: start;
+}
+.easel { position: relative; padding: 0 0 1.4rem; }
+.easel-legs { position: absolute; inset: auto 0 0; height: 46%; z-index: 0; }
+.easel-legs svg { width: 100%; height: 100%; display: block; }
+.easel .window { position: relative; z-index: 1; }
+
+/* the sash window itself: thick frame, four panes, lattice, a cat on the sill */
+.window {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: crosshair;
+  width: 100%;
+  text-align: left;
+  color: var(--ink);
+  filter: drop-shadow(0 18px 22px rgb(var(--shadow) / 0.22));
+}
+.window:focus-visible { outline: 3px solid var(--warm-2); outline-offset: 6px; border-radius: 14px; }
+.window svg { display: block; width: 100%; height: auto; overflow: visible; }
+.win-frame { fill: var(--stone); stroke: var(--ink); stroke-width: 3; }
+.win-frame-in { fill: var(--paper-2); stroke: var(--ink); stroke-width: 2.2; }
+.win-glass { fill: var(--sky); }
+.win-glass--night { fill: var(--sky-2); }
+.win-hill { fill: var(--meadow); }
+.win-hill-2 { fill: var(--meadow-2); }
+.win-sun { fill: var(--warm); opacity: 0.55; }
+.win-muntin { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+.win-pixel { fill: var(--warm-2); }
+.win-cross { stroke: var(--warm-2); stroke-width: 2; stroke-dasharray: 5 6; opacity: 0.9; }
+.win-cat { fill: #232d1b; }
+.win-cat-eye { fill: #fff6dd; }
+.win-cat-pupil { fill: #232d1b; transition: transform 0.12s linear; }
+.win-sill { fill: var(--stone-2); stroke: var(--ink); stroke-width: 2.6; }
+.win-tiles { opacity: 0; transition: opacity 0.25s ease; }
+.window.is-probing .win-tiles { opacity: 0.55; }
+.win-grid line { stroke: var(--ink); stroke-width: 0.7; opacity: 0.4; }
+.win-glyph { fill: var(--ink); opacity: 0.8; font-family: var(--font-hand); font-size: 22px; }
+
+/* the reading slip beside the window */
+.slip {
+  position: relative;
+  background: var(--code-bg);
+  border: var(--edge) solid var(--ink);
+  border-radius: 6px 9px 7px 10px / 9px 6px 10px 7px;
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--ink) 10%, transparent), 0 14px 26px rgb(var(--shadow) / 0.18);
+  transform: rotate(0.5deg);
+}
+.slip::before {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  top: -0.72rem;
+  width: 74px;
+  height: 1.45rem;
+  background: color-mix(in srgb, var(--warm) 34%, transparent);
+  border-left: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  border-right: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  transform: rotate(-2.4deg);
+  opacity: 0.85;
+}
+.slip pre {
+  margin: 0;
+  padding: 1.5rem 1.15rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.85;
+  color: var(--code-ink);
+  overflow-x: auto;
+  white-space: pre;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 1.85em, color-mix(in srgb, var(--code-rule) 55%, transparent) 1.85em 1.86em);
+  background-position: 0 1.5rem;
+}
+.slip pre b { font-weight: 500; color: var(--ink-3); }
+.slip pre i { font-style: normal; color: var(--warm-2); }
+.slip--wide { transform: rotate(-0.35deg); }
+.slip h4 { padding: 1.15rem 1.15rem 0.3rem; font-family: var(--font-text); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+
+/* the four hosts as mossy steps */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.15rem; align-items: end; margin: 0.6rem 0 0; padding: 0; list-style: none; position: relative; }
+.step {
+  position: relative;
+  appearance: none;
+  width: 100%;
+  font-family: var(--font-text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ink-2);
+  background: linear-gradient(172deg, var(--stone), var(--stone-2) 70%, var(--stone-3));
+  border: var(--edge) solid var(--ink);
+  border-radius: 13px 10px 8px 9px / 8px 11px 10px 8px;
+  padding: 0.5rem 0.45rem 0.55rem;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--ink) 26%, transparent);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+}
+.step:nth-child(1) { padding-block: 0.42rem 0.62rem; }
+.step:nth-child(2) { padding-block: 0.5rem 0.7rem; }
+.step:nth-child(3) { padding-block: 0.58rem 0.78rem; }
+.step:nth-child(4) { padding-block: 0.66rem 0.86rem; }
+.step::before {
+  content: "";
+  position: absolute;
+  inset: -3px 8% auto 8%;
+  height: 6px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--moss);
+  opacity: 0.6;
+}
+.step::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -8px 0;
+  height: 8px;
+  border-radius: 0 0 6px 6px;
+  background: color-mix(in srgb, var(--stone-3) 70%, var(--ink));
+  opacity: 0.55;
+  z-index: -1;
+}
+.step span { display: block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-3); text-transform: uppercase; }
+.step:hover { transform: translateY(-2px); box-shadow: 0 6px 0 color-mix(in srgb, var(--ink) 26%, transparent); }
+.step[aria-selected="true"] {
+  background: linear-gradient(172deg, var(--meadow-2), var(--meadow));
+  color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 color-mix(in srgb, var(--ink) 30%, transparent), 0 0 26px color-mix(in srgb, var(--warm) 30%, transparent);
+}
+.step[aria-selected="true"] span { color: color-mix(in srgb, var(--ink) 72%, transparent); }
+
+/* an ink-line field for composed text */
+.quill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  padding: 0.35rem 0.2rem 0.5rem;
+  border-bottom: 2.2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.quill label { font-family: var(--font-hand); font-size: 1rem; color: var(--ink-2); white-space: nowrap; }
+.quill input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  padding: 0.1rem 0.2rem;
+  outline-offset: 4px;
+}
+.quill input::placeholder { color: var(--ink-3); }
+
+/* --- three sheets on a line ---------------------------------------------- */
+.washline { position: relative; padding-top: 2.4rem; }
+.washline::before {
+  content: "";
+  position: absolute;
+  left: -2vw;
+  right: -2vw;
+  top: 1.5rem;
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0 5C70 9 140 3 200 7 260 11 330 5 400 8' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.45;
+}
+.sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.9rem, 2vw, 1.7rem); }
+.sheet {
+  position: relative;
+  padding: 1.5rem 1.3rem 1.6rem;
+  background: var(--paper-2);
+  border: 1.8px solid color-mix(in srgb, var(--ink) 62%, transparent);
+  border-radius: 4px 6px 5px 7px / 6px 4px 7px 5px;
+  box-shadow: 0 10px 18px rgb(var(--shadow) / 0.14);
+  transform: rotate(-0.8deg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.sheet:nth-child(2) { transform: rotate(0.7deg); margin-top: 0.9rem; }
+.sheet:nth-child(3) { transform: rotate(-0.35deg); margin-top: 0.3rem; }
+.sheet::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1.55rem;
+  width: 2px;
+  height: 1.55rem;
+  margin-left: -1px;
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.sheet::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1.9rem;
+  width: 13px;
+  height: 19px;
+  margin-left: -6.5px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 34%, var(--paper-3)), var(--paper-3));
+  border: 1.4px solid var(--ink);
+  border-radius: 3px 2px 4px 3px;
+  transform: rotate(3deg);
+}
+.sheet h3 { margin: 0.15rem 0 0.4rem; }
+.sheet p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+.sheet .eyebrow { font-size: 0.64rem; }
+.sheet-art { display: block; width: 64px; height: 52px; margin-bottom: 0.5rem; }
+
+/* --- footer: the bottom of the meadow ------------------------------------ */
+.foot { position: relative; margin-top: clamp(2rem, 5vw, 3.4rem); padding: 0 0 2.4rem; }
+.foot-art { display: block; width: 100%; height: clamp(64px, 8vw, 104px); }
+.foot-inner {
+  width: min(1200px, 100% - 3rem);
+  margin-inline: auto;
+  padding-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.84rem; font-weight: 800; color: var(--ink-2); }
+.foot-links a { position: relative; padding-bottom: 2px; }
+.foot-links a:hover { color: var(--ink); }
+.foot-links a:not(:last-child)::after {
+  content: "·";
+  position: absolute;
+  right: -0.7rem;
+  color: var(--ink-3);
+}
+.foot-mark { font-family: var(--font-display); font-size: 1.05rem; }
+.sig { font-family: var(--font-hand); font-size: 1.05rem; color: var(--ink-3); }
+
+/* --- guide --------------------------------------------------------------- */
+.poster {
+  position: relative;
+  max-width: 780px;
+  padding: clamp(1.6rem, 3.4vw, 2.8rem);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) 92%, var(--warm)), var(--paper) 30%, var(--paper-2));
+  border: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  box-shadow: 0 16px 30px rgb(var(--shadow) / 0.2), inset 0 0 40px color-mix(in srgb, var(--warm) 18%, transparent);
+  transform: rotate(-0.9deg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99.2L97 98.4 94 99.6 91 98.6 88 99.4 85 98.3 82 99.6 79 98.5 76 99.5 73 98.4 70 99.7 67 98.6 64 99.4 61 98.3 58 99.5 55 98.5 52 99.7 49 98.6 46 99.4 43 98.3 40 99.6 37 98.5 34 99.5 31 98.4 28 99.7 25 98.6 22 99.4 19 98.3 16 99.5 13 98.5 10 99.7 7 98.6 4 99.4 1 98.3 0 100Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99.2L97 98.4 94 99.6 91 98.6 88 99.4 85 98.3 82 99.6 79 98.5 76 99.5 73 98.4 70 99.7 67 98.6 64 99.4 61 98.3 58 99.5 55 98.5 52 99.7 49 98.6 46 99.4 43 98.3 40 99.6 37 98.5 34 99.5 31 98.4 28 99.7 25 98.6 22 99.4 19 98.3 16 99.5 13 98.5 10 99.7 7 98.6 4 99.4 1 98.3 0 100Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.poster .tacks { position: absolute; inset: 0; pointer-events: none; }
+.poster .tacks i {
+  position: absolute;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff5d8, var(--warm-2) 55%, #8a5f22);
+  border: 1.4px solid color-mix(in srgb, var(--ink) 65%, transparent);
+  box-shadow: 0 2px 3px rgb(var(--shadow) / 0.4);
+}
+.poster .tacks i:nth-child(1) { left: 14px; top: 14px; }
+.poster .tacks i:nth-child(2) { right: 14px; top: 14px; }
+.poster .tacks i:nth-child(3) { left: 14px; bottom: 16px; }
+.poster .tacks i:nth-child(4) { right: 14px; bottom: 16px; }
+
+.rail { display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: clamp(1.4rem, 3vw, 2.6rem); align-items: start; }
+nav.rake { position: sticky; top: 5.6rem; padding-left: 0.2rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
+nav.rake h4 { font-family: var(--font-text); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 0.7rem; }
+nav.rake a {
+  position: relative;
+  display: block;
+  padding: 0.32rem 0 0.32rem 0.85rem;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  border-radius: 0 8px 8px 0;
+}
+nav.rake a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  clip-path: polygon(0 0, 100% 18%, 100% 82%, 0 100%);
+}
+nav.rake a:hover { color: var(--ink); background: color-mix(in srgb, var(--moss) 14%, transparent); }
+nav.rake a[aria-current="true"] { color: var(--ink); background: color-mix(in srgb, var(--moss) 20%, transparent); }
+nav.rake a[aria-current="true"]::before { background: var(--moss); width: 3px; }
+nav.rake a small { display: block; font-weight: 600; font-size: 0.72rem; color: var(--ink-3); }
+
+.chapter { position: relative; padding: 0 0 clamp(2rem, 4vw, 3rem); }
+.chapter + .chapter { padding-top: clamp(1.4rem, 3vw, 2.2rem); }
+.chapter-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; margin-bottom: 1rem; }
+.chapter-seal {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+  background: radial-gradient(circle at 38% 32%, var(--meadow-2), var(--moss) 60%, var(--meadow-3));
+  border: 2px solid var(--ink);
+  border-radius: 52% 48% 46% 54% / 48% 54% 46% 52%;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 24%, transparent);
+  transform: rotate(-4deg);
+}
+.chapter-head h2 { margin-top: 0.1rem; }
+.chapter-body { padding-left: 3.4rem; }
+@media (width <= 720px) { .chapter-body { padding-left: 0; } }
+
+.note {
+  margin: 1rem 0 1.2rem;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--warm) 16%, transparent);
+  border: 1.4px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 14px 10px 16px 12px;
+  transform: rotate(-0.4deg);
+}
+.note strong { font-weight: 600; color: var(--ink); }
+
+/* a code slip: ruled paper torn from a notebook, with the language pinned on */
+.code-slip { position: relative; margin: 1.1rem 0 1.4rem; }
+.code-slip pre {
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.9;
+  color: var(--code-ink);
+  background-color: var(--code-bg);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 1.9em, color-mix(in srgb, var(--code-rule) 60%, transparent) 1.9em 1.91em);
+  background-position: 0 1.15rem;
+  border: 1.8px solid color-mix(in srgb, var(--ink) 58%, transparent);
+  border-radius: 4px 7px 5px 8px / 7px 4px 8px 5px;
+  box-shadow: 0 8px 16px rgb(var(--shadow) / 0.14);
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.code-slip figcaption {
+  position: absolute;
+  right: 0.7rem;
+  top: -0.72rem;
+  padding: 0.12rem 0.55rem 0.16rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  background: color-mix(in srgb, var(--warm) 42%, var(--paper));
+  border: 1.3px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 3px;
+  transform: rotate(1.4deg);
+}
+p code, li code, td code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--code-ink);
+  background: color-mix(in srgb, var(--code-bg) 70%, var(--paper-2));
+  border: 1px solid color-mix(in srgb, var(--code-rule) 80%, transparent);
+  padding: 0.06em 0.34em;
+  border-radius: 4px 3px 5px 3px;
+  overflow-wrap: anywhere;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 1rem 0 1.4rem; }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1.4px solid color-mix(in srgb, var(--ink) 16%, transparent); overflow-wrap: anywhere; }
+th { font-family: var(--font-text); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+tbody tr:hover { background: color-mix(in srgb, var(--moss) 10%, transparent); }
+
+/* --- api: pressed specimen sheets --------------------------------------- */
+.specimen { position: relative; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); padding: 1.5rem 1.4rem 1.2rem; background: var(--paper-2); border: 1.8px solid color-mix(in srgb, var(--ink) 58%, transparent); border-radius: 5px 8px 6px 9px / 8px 5px 9px 6px; box-shadow: 0 10px 20px rgb(var(--shadow) / 0.13); }
+.specimen-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.7rem; margin-bottom: 0.8rem; border-bottom: 1.6px solid color-mix(in srgb, var(--ink) 24%, transparent); }
+.specimen-head h2 { font-size: 1.12rem; }
+.specimen-head .count { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--ink-3); }
+.decl { padding: 0.65rem 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent); }
+.decl:last-child { border-bottom: 0; }
+.decl-sig {
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--code-ink);
+  background: var(--code-bg);
+  border: 1.2px solid color-mix(in srgb, var(--code-rule) 90%, transparent);
+  border-radius: 3px 4px 3px 5px;
+  white-space: pre;
+  overflow-x: auto;
+}
+.decl-doc { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+  padding: 0.15rem 0.2rem 0.35rem;
+  border-bottom: 2px solid color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.filter svg { width: 18px; height: 18px; flex: none; opacity: 0.6; }
+.filter input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline-offset: 4px;
+}
+
+/* --- responsive ---------------------------------------------------------- */
+@media (width <= 1080px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "stones"; min-height: 0; }
+  .hero-art { position: relative; grid-area: art; inset: auto; z-index: 0; }
+  .hero-art svg { height: auto; }
+  .hero-copy { padding-top: 0.5rem; }
+  .relay { grid-template-columns: minmax(0, 1fr); }
+  .relay-arrow { transform: rotate(90deg); height: 40px; }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .sheets { grid-template-columns: minmax(0, 1fr); }
+  .sheet:nth-child(2), .sheet:nth-child(3) { margin-top: 1.6rem; }
+  .rail { grid-template-columns: minmax(0, 1fr); }
+  nav.rake { position: static; max-height: none; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+  nav.rake h4 { width: 100%; }
+}
+@media (width <= 760px) {
+  html { font-size: 16px; }
+  .bough-branch { display: none; }
+  .tag { animation: none; }
+  .plaque { flex-wrap: wrap; row-gap: 0.4rem; }
+  .bough-inner { flex-wrap: wrap; padding-bottom: 0.55rem; row-gap: 0.5rem; }
+  .bough-tags { order: 3; width: 100%; justify-content: space-between; gap: 0.3rem; padding-top: 0.9rem; }
+  .tag { flex: 1; text-align: center; padding: 0.34rem 0.3rem 0.42rem; font-size: 0.72rem; }
+  .bough-tools { margin-left: auto; }
+  .mark b { font-size: 1.15rem; }
+  .mark img { width: 34px; height: 34px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.5rem; }
+  .step:nth-child(n) { margin-bottom: 0; }
+  .stones li { min-width: 88px; }
+  .foot-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (width <= 420px) {
+  .hero-inner { padding-top: 1.6rem; }
+  .bough-tools .pebble span { display: none; }
+  .bough-tools .pebble { padding: 0.4rem 0.5rem; }
+  .tag { font-size: 0.68rem; letter-spacing: 0; }
+  .chapter-seal { width: 38px; height: 38px; font-size: 1rem; }
+}
+
+/* --- motion -------------------------------------------------------------- */
+@keyframes swing {
+  0%, 100% { transform: rotate(-1.3deg); }
+  50% { transform: rotate(1.3deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+@keyframes drift {
+  0% { transform: translate(0, 0); opacity: 0.25; }
+  40% { opacity: 1; }
+  100% { transform: translate(18px, -26px); opacity: 0.3; }
+}
+html[data-tone="night"] .fireflies circle { animation: drift 7s ease-in-out infinite; }
+html[data-tone="night"] .fireflies circle:nth-child(2n) { animation-duration: 9s; animation-delay: -2s; }
+html[data-tone="night"] .fireflies circle:nth-child(3n) { animation-duration: 11s; animation-delay: -4s; }
+html:not([data-tone="night"]) .fireflies { opacity: 0; }
+.fireflies { transition: opacity 0.6s ease; }
+.leaf-ticks, .haze { transition: opacity 0.4s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- print --------------------------------------------------------------- */
+@media print {
+  .bough, .seam, .hero-art, .foot-art, .walk-on { display: none; }
+  body::after { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   The hero and the window are drawn in SVG; these rules are the paint. Every
+   fill is a token, so the same drawing becomes a sunlit afternoon or a firefly
+   night without a second copy of the artwork.
+   --------------------------------------------------------------------------- */
+.hero-scene .hill-far { fill: var(--hill-1); }
+.hero-scene .hill-mid { fill: var(--hill-2); }
+.hero-scene .hill-near { fill: var(--hill-3); }
+/* By day the sun is a warm break in the clouds; at night the same disc is a
+   moon glow, much fainter, and the fireflies take over. */
+/* The sky of the painting is the page's sky: a gradient's stops are painted
+   here so the same drawing becomes dusk without a second file. */
+.hero-scene #sky stop:nth-child(1) { stop-color: var(--sky); }
+.hero-scene #sky stop:nth-child(2) { stop-color: color-mix(in srgb, var(--sky) 52%, var(--sky-2)); }
+.hero-scene #sky stop:nth-child(3) { stop-color: var(--sky-2); }
+.window #glass-sky stop:nth-child(1) { stop-color: var(--sky); }
+.window #glass-sky stop:nth-child(2) { stop-color: var(--sky-2); }
+.hero-scene .sun-disc { transition: opacity 0.5s ease; }
+html[data-tone="night"] .hero-scene .sun-disc { opacity: 0.16; }
+html[data-tone="night"] .hero-scene .haze { opacity: 0.18; }
+
+.hero-scene .crown-shadow { fill: var(--hill-2); opacity: 0.4; filter: blur(9px); }
+.hero-scene .haze { fill: var(--haze); opacity: 0.42; filter: blur(20px); }
+.hero-scene .vignette { fill: url(#vig); opacity: 0.55; }
+
+.hero-scene .trunk > path { fill: var(--trunk); }
+.hero-scene .trunk > path[fill="none"] { fill: none; stroke: var(--line); }
+.hero-scene .trunk { stroke: var(--line); }
+.hero-scene .crown { stroke: var(--line); }
+.hero-scene .lv-back path { fill: var(--tree-1); }
+.hero-scene .lv-mid path { fill: var(--tree-2); }
+.hero-scene .lv-front path { fill: var(--tree-3); }
+.hero-scene .leaf-ticks { stroke: var(--line); }
+html[data-tone="night"] .hero-scene .leaf-ticks { opacity: 0.28; }
+
+.hero-scene .cottage { stroke: var(--line); }
+.hero-scene .cottage .roof { fill: var(--roof); }
+.hero-scene .cottage .roof-shade { fill: var(--roof-2); }
+.hero-scene .cottage .wall { fill: var(--lantern); }
+.hero-scene .cottage .wall-shade { fill: color-mix(in srgb, var(--lantern) 78%, var(--ink)); }
+.hero-scene .chimney rect { fill: var(--roof); stroke: var(--line); }
+.hero-scene .win rect { fill: var(--tree-1); }
+.hero-scene .door rect { fill: var(--line); }
+html[data-tone="night"] .hero-scene .win rect { fill: var(--warm); }
+
+.hero-scene .verge { stroke: var(--line); }
+.hero-scene .verge path { fill: var(--meadow); }
+.hero-scene .wall-face { stroke: var(--line); }
+.hero-scene .wall-face path { fill: var(--wall); }
+.hero-scene .masonry { stroke: var(--line); }
+.hero-scene .masonry path { fill: var(--block); stroke: var(--line); stroke-width: 1.4; }
+.hero-scene .moss { stroke: var(--line); }
+.hero-scene .moss path { fill: var(--moss); stroke: var(--line); stroke-width: 1.4; }
+.hero-scene .stair { stroke: var(--line); }
+.hero-scene .stair .tread { fill: var(--sill); }
+.hero-scene .stair .stair-well { fill: color-mix(in srgb, var(--wall) 62%, var(--ink)); }
+.hero-scene .stair .stair-neck { fill: color-mix(in srgb, var(--wall) 80%, var(--ink)); }
+
+.hero-scene .water { fill: var(--water); }
+.hero-scene .ripple { stroke: var(--water-2); }
+.hero-scene .reeds { stroke: var(--line); }
+.hero-scene .reeds ellipse { fill: color-mix(in srgb, var(--line) 80%, transparent); }
+.hero-scene .bank { stroke: var(--line); }
+.hero-scene .bank-back { fill: var(--meadow-2); }
+.hero-scene .bank-front { fill: var(--meadow); }
+.hero-scene .bushes path { fill: var(--meadow); stroke: var(--line); }
+.hero-scene .path-stones path { fill: var(--sill); stroke: var(--line); }
+.hero-scene .tufts path { stroke: var(--line); fill: none; }
+.hero-scene .flowers circle { fill: var(--warm); }
+.hero-scene .fireflies circle { fill: var(--firefly); }
+
+/* the window on the easel */
+.window .win-board { fill: var(--stone); stroke: var(--line); stroke-width: 3; }
+.window .win-bevel { fill: none; stroke: var(--line); stroke-width: 2.4; opacity: 0.55; }
+.window .win-cut { fill: var(--sky); }
+.window .win-hill-a { fill: var(--meadow-2); }
+.window .win-hill-b { fill: var(--meadow); }
+.window .win-sun { fill: var(--warm); }
+.window .win-muntin { stroke: var(--line); stroke-width: 3.4; stroke-linecap: round; }
+.window .win-sill { fill: var(--stone-2); stroke: var(--line); stroke-width: 2.8; }
+.window .win-grid { stroke: var(--line); opacity: 0.35; }
+.window .win-cross { stroke: var(--warm-2); stroke-width: 2; fill: none; }
+.window .win-glyph { fill: var(--ink); opacity: 0.75; font-family: var(--font-hand); font-size: 26px; }
+.window .cat-ink { fill: var(--cat); stroke: var(--line); }
+.window .cat-flat { fill: var(--cat); }
+.window .cat-eye { fill: var(--lantern); }
+.window .cat-pupil { fill: var(--cat); }
+.window .tuft { fill: var(--meadow); stroke: var(--line); stroke-width: 1.4; }
+
+/* --- guide chrome --------------------------------------------------------- */
+.banner { padding: clamp(1.6rem, 4vw, 3rem) 0 clamp(1rem, 2vw, 1.6rem); }
+.banner .poster { margin-inline: auto; }
+.banner .poster h1 { font-size: clamp(1.85rem, 3.8vw, 2.9rem); margin: 0.35rem 0 0.8rem; }
+.story { min-width: 0; }
+.scale-figure { margin: 0.4rem 0 1rem; max-width: 420px; }
+.scale-figure svg { width: 100%; height: auto; display: block; }

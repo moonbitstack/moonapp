@@ -91,7 +91,7 @@ def main():
 
     total_items = sum(len(e) for _, _, e, _ in packages)
     nav_html = "\n        ".join(
-        f'<a href="#{slug}">{html.escape(pkg_name.split("moonbitstack/")[-1])} <small>({len(entries)})</small></a>'
+        f'<a href="#{slug}">{html.escape(pkg_name.split("moonbitstack/")[-1])}<small>{len(entries)} items</small></a>'
         for pkg_name, slug, entries, _ in packages
     )
 
@@ -103,13 +103,14 @@ def main():
             doc = docs.get(item["key"], "")
             doc_html = f'\n            <p class="decl-doc">{html.escape(doc, quote=False)}</p>' if doc else ""
             rows.append(
-                f'          <div class="decl-leaf">\n'
+                f'          <div class="decl" data-decl>\n'
                 f'            <pre class="decl-sig" data-nocheck>{sig}</pre>{doc_html}\n'
                 f"          </div>"
             )
+        short = html.escape(pkg_name)
         sec_parts.append(
-            f'        <section class="meadow-card-sec" data-pkg="{html.escape(pkg_name)}" id="{slug}">\n'
-            f'          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.7rem"><h2 style="margin:0;font-size:1.15rem">{html.escape(pkg_name)}</h2><span class="leaf-tag" style="margin:0">{len(entries)} items</span></div>\n'
+            f'        <section class="specimen" id="{slug}" data-specimen data-pkg="{short}">\n'
+            f'          <div class="specimen-head"><h2>{short}</h2><span class="count">{len(entries)} declarations</span></div>\n'
             + "\n".join(rows)
             + "\n        </section>"
         )
