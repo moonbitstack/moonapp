@@ -1280,10 +1280,12 @@ html[data-tone="night"] .hero-scene .win rect { fill: var(--warm); }
 .window .cat-eye-white { fill: var(--lantern); }
 .window .cat-pupil { fill: var(--cat); }
 .window .cat-glint { fill: var(--paper); }
-/* the lid: the eye squashes to a line, which is what a shuttered eye looks like
-   on a black face — no second drawing needed */
+/* the lid: the eye squashes to a sliver and a drawn line takes its place, so a
+   blink still reads at ninety pixels across */
 .window .cat-eye { transform-box: fill-box; transform-origin: center; transition: transform 0.1s ease; }
 .window .cat-eyes.is-shut .cat-eye { transform: scaleY(0.07); }
+.window .cat-lids { stroke: var(--lantern); stroke-width: 1.9; opacity: 0; transition: opacity 0.08s ease; }
+.window .cat-eyes.is-shut .cat-lids { opacity: 1; }
 .window .tuft { fill: var(--meadow); stroke: var(--line); stroke-width: 1.4; }
 
 /* --- guide chrome --------------------------------------------------------- */
