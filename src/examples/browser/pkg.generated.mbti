@@ -2,7 +2,9 @@
 package "moonbitstack/moonapp/examples/browser"
 
 // Values
-pub fn inspect_window(String, Double, Double, Double, String) -> String
+pub fn bridge_probe(String, Double, Double, Double, String, Int32, Int32) -> String
+
+pub fn frame_tiles() -> String
 
 // Errors
 
