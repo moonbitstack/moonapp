@@ -34,3 +34,7 @@ keywords = [
 description = "Native windows and an event loop for desktop hosts: open a window, pump input, put an RGBA frame on screen."
 
 source = "src"
+
+import {
+  "moonbitstack/moonsurf@0.0.2",
+}
