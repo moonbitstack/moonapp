@@ -455,13 +455,18 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   align-items: end;
   gap: 1.2rem 2rem;
 }
-.hero-copy { grid-area: copy; position: relative; align-self: start; padding-top: clamp(0.5rem, 4vw, 3rem); }
+.hero-copy {
+  grid-area: copy;
+  position: relative;
+  align-self: start;
+  padding: clamp(1.1rem, 2.4vw, 1.7rem) clamp(1.2rem, 2.6vw, 2rem) clamp(1.3rem, 2.6vw, 1.9rem);
+}
 /* The words are printed on a sheet laid over the meadow, with a torn bottom
    edge and a hand-set tilt: a colour block to read against, not a panel. */
 .hero-copy::before {
   content: "";
   position: absolute;
-  inset: -1.7rem -1.9rem -1.7rem -1.9rem;
+  inset: 0;
   z-index: -1;
   background: linear-gradient(177deg, color-mix(in srgb, var(--paper) 92%, var(--warm)) 0%, var(--paper) 44%, var(--paper-2) 100%);
   border: 1.4px solid color-mix(in srgb, var(--ink) 16%, transparent);
@@ -474,7 +479,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   mask-size: 100% 100%;
   pointer-events: none;
 }
-.hero .eyebrow { color: color-mix(in srgb, var(--ink) 88%, transparent); text-shadow: 0 0 10px color-mix(in srgb, var(--sky) 78%, transparent), 0 0 3px color-mix(in srgb, var(--sky) 60%, transparent); }
+.hero .eyebrow { font-size: 0.68rem; letter-spacing: 0.13em; color: color-mix(in srgb, var(--ink) 88%, transparent); text-shadow: 0 0 10px color-mix(in srgb, var(--sky) 78%, transparent), 0 0 3px color-mix(in srgb, var(--sky) 60%, transparent); }
 .hero-copy h1 { margin-bottom: 1rem; }
 .hero-copy .lede { margin-bottom: 1.4rem; }
 .hero-stones { grid-area: stones; align-self: end; }
@@ -632,14 +637,23 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 .stage-wrap { position: relative; }
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.78fr);
-  gap: clamp(1rem, 2.4vw, 2rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.52fr) minmax(0, 1.24fr) minmax(0, 0.84fr);
+  gap: clamp(0.8rem, 1.8vw, 1.6rem);
+  align-items: end;
 }
-.easel { position: relative; padding: 0 0 1.4rem; }
+.easel { position: relative; padding: 0 0 1.4rem; min-width: 0; }
 .easel-legs { position: absolute; inset: auto 0 0; height: 46%; z-index: 0; }
 .easel-legs svg { width: 100%; height: 100%; display: block; }
 .easel .window { position: relative; z-index: 1; }
+.easel > .hand {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  padding: 0.05rem 0.45rem 0.1rem;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent);
+  transform: rotate(-1.2deg);
+}
 
 /* the sash window itself: thick frame, four panes, lattice, a cat on the sill */
 .window {
@@ -665,9 +679,28 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 .win-muntin { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
 .win-pixel { fill: var(--warm-2); }
 .win-cross { stroke: var(--warm-2); stroke-width: 2; stroke-dasharray: 5 6; opacity: 0.9; }
-.win-cat { fill: #232d1b; }
-.win-cat-eye { fill: #fff6dd; }
-.win-cat-pupil { fill: #232d1b; transition: transform 0.12s linear; }
+/* the view outside the glass: pale sky, a treeline, a cottage with smoke */
+.win-cloud { fill: var(--paper); opacity: 0.55; }
+.win-birds { stroke: var(--ink); stroke-width: 1.7; opacity: 0.4; }
+.win-trees path { fill: color-mix(in srgb, var(--tree-1) 64%, var(--sky-2)); }
+.win-trees .win-trunk { fill: none; stroke: var(--tree-1); stroke-width: 1.3; }
+.win-cottage .wc-wall { fill: var(--lantern); stroke: var(--line); stroke-width: 1.6; }
+.win-cottage .wc-roof { fill: var(--roof); stroke: var(--line); stroke-width: 1.6; }
+.win-cottage .wc-chimney { fill: var(--roof-2); stroke: var(--line); stroke-width: 1.3; }
+.win-cottage .wc-door { fill: var(--line); }
+.win-cottage .wc-win { fill: var(--tree-1); }
+.win-cottage .wc-frame { stroke: var(--line); stroke-width: 1; }
+.win-cottage .wc-smoke { fill: var(--paper); opacity: 0.85; }
+.win-cottage .wc-chimney-cap { fill: color-mix(in srgb, var(--roof-2) 70%, var(--ink)); stroke: var(--line); stroke-width: 1.2; }
+.win-cottage .wc-roof-edge { fill: color-mix(in srgb, var(--roof) 70%, var(--lantern)); stroke: var(--line); stroke-width: 1.4; }
+html[data-tone="night"] .win-cottage .wc-win { fill: var(--warm); }
+.win-pond ellipse { fill: var(--water); }
+.win-pond .win-pond-light { stroke: var(--paper); stroke-width: 1.4; opacity: 0.6; stroke-linecap: round; }
+.win-fence { stroke: var(--line); stroke-width: 1.8; opacity: 0.5; }
+.win-grass { stroke: var(--meadow-3); stroke-width: 1.8; opacity: 0.65; }
+.win-flowers circle { fill: var(--warm); }
+.win-stars circle { fill: var(--paper); opacity: 0; }
+html[data-tone="night"] .win-stars circle { opacity: 0.9; }
 .win-sill { fill: var(--stone-2); stroke: var(--ink); stroke-width: 2.6; }
 .win-tiles { opacity: 0; transition: opacity 0.25s ease; }
 .window.is-probing .win-tiles { opacity: 0.55; }
@@ -713,57 +746,72 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 .slip--wide { transform: rotate(-0.35deg); }
 .slip h4 { padding: 1.15rem 1.15rem 0.3rem; font-family: var(--font-text); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
 
-/* the four hosts as mossy steps */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.15rem; align-items: end; margin: 0.6rem 0 0; padding: 0; list-style: none; position: relative; }
-.step {
+/* the four hosts as a flight of stone steps climbing to the window ---------
+   The flight is one drawing: a tread leaning back, a front face, moss on the
+   nose. Each desktop is the front face of its step, so pressing the stone is
+   the control, and the four faces have to land exactly on the drawing. */
+.stairs {
   position: relative;
-  appearance: none;
   width: 100%;
+  aspect-ratio: 260 / 312;
+  align-self: end;
+  margin-bottom: 0.4rem;
+}
+.flight-art { display: block; width: 100%; height: 100%; overflow: visible; }
+.flight-ground { fill: color-mix(in srgb, var(--meadow-3) 30%, transparent); }
+.st-tread { fill: color-mix(in srgb, var(--stone) 88%, var(--paper)); stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
+.st-front { fill: var(--stone-2); stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
+.st-moss { fill: var(--moss); stroke: color-mix(in srgb, var(--moss) 62%, var(--ink)); stroke-width: 1.4; }
+.st-chip { fill: none; stroke: color-mix(in srgb, var(--ink) 26%, transparent); stroke-width: 1.6; stroke-linecap: round; }
+.step {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: var(--h);
+  appearance: none;
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 0.4rem;
+  padding: 0 0.7rem 0 0.56rem;
   font-family: var(--font-text);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  color: var(--ink-2);
-  background: linear-gradient(172deg, var(--stone), var(--stone-2) 70%, var(--stone-3));
-  border: var(--edge) solid var(--ink);
-  border-radius: 13px 10px 8px 9px / 8px 11px 10px 8px;
-  padding: 0.5rem 0.45rem 0.55rem;
-  cursor: pointer;
-  text-align: center;
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--ink) 26%, transparent);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
-}
-.step:nth-child(1) { padding-block: 0.42rem 0.62rem; }
-.step:nth-child(2) { padding-block: 0.5rem 0.7rem; }
-.step:nth-child(3) { padding-block: 0.58rem 0.78rem; }
-.step:nth-child(4) { padding-block: 0.66rem 0.86rem; }
-.step::before {
-  content: "";
-  position: absolute;
-  inset: -3px 8% auto 8%;
-  height: 6px;
-  border-radius: 8px 8px 2px 2px;
-  background: var(--moss);
-  opacity: 0.6;
-}
-.step::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -8px 0;
-  height: 8px;
-  border-radius: 0 0 6px 6px;
-  background: color-mix(in srgb, var(--stone-3) 70%, var(--ink));
-  opacity: 0.55;
-  z-index: -1;
-}
-.step span { display: block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-3); text-transform: uppercase; }
-.step:hover { transform: translateY(-2px); box-shadow: 0 6px 0 color-mix(in srgb, var(--ink) 26%, transparent); }
-.step[aria-selected="true"] {
-  background: linear-gradient(172deg, var(--meadow-2), var(--meadow));
   color: var(--ink);
-  transform: translateY(-3px);
-  box-shadow: 0 7px 0 color-mix(in srgb, var(--ink) 30%, transparent), 0 0 26px color-mix(in srgb, var(--warm) 30%, transparent);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
+.step b { grid-column: 2; font-weight: 800; line-height: 1.15; }
+.step i {
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: right;
+  color: color-mix(in srgb, var(--ink) 45%, transparent);
+  border-right: 1.4px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  padding-right: 0.34rem;
+}
+.step span { grid-column: 2; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.07em; color: var(--ink-3); text-transform: uppercase; }
+.step:hover { background: color-mix(in srgb, var(--warm) 16%, transparent); }
+.step[aria-selected="true"] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--meadow-2) 62%, transparent), color-mix(in srgb, var(--meadow) 74%, transparent));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--warm-2) 78%, transparent), 0 0 22px color-mix(in srgb, var(--warm) 22%, transparent);
+}
+.step[aria-selected="true"] i { color: color-mix(in srgb, var(--ink) 68%, transparent); }
 .step[aria-selected="true"] span { color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.step[data-step="x11"] { --l: 11.54%; --w: 82.31%; --t: 78.85%; --h: 17.31%; }
+.step[data-step="wayland"] { --l: 20.00%; --w: 73.85%; --t: 55.13%; --h: 17.31%; }
+.step[data-step="win32"] { --l: 28.46%; --w: 65.38%; --t: 31.41%; --h: 17.31%; }
+.step[data-step="cocoa"] { --l: 36.92%; --w: 56.92%; --t: 7.69%; --h: 17.31%; }
 
 /* an ink-line field for composed text */
 .quill {
@@ -1058,7 +1106,17 @@ tbody tr:hover { background: color-mix(in srgb, var(--moss) 10%, transparent); }
 
 /* --- responsive ---------------------------------------------------------- */
 @media (width <= 1080px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .stairs { aspect-ratio: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; margin: 0; }
+  .flight-art { display: none; }
+  .stairs .step { position: static; width: 100%; height: auto; padding: 0.55rem 0.6rem 0.62rem;
+    background: linear-gradient(180deg, var(--stone) 0 55%, var(--stone-2) 55% 100%);
+    border: var(--edge) solid var(--ink); box-shadow: 0 5px 0 color-mix(in srgb, var(--stone-3) 70%, var(--ink));
+    border-radius: 5px; }
+  .stairs .step::before, .stairs .step::after { display: none; }
+  .stairs .step span { padding-left: 0; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "stones"; min-height: 0; }
+  .hero-copy { max-width: 46rem; margin-inline: auto; }
   .hero-art { position: relative; grid-area: art; inset: auto; z-index: 0; }
   .hero-art svg { height: auto; }
   .hero-copy { padding-top: 0.5rem; }
@@ -1082,8 +1140,8 @@ tbody tr:hover { background: color-mix(in srgb, var(--moss) 10%, transparent); }
   .bough-tools { margin-left: auto; }
   .mark b { font-size: 1.15rem; }
   .mark img { width: 34px; height: 34px; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.5rem; }
-  .step:nth-child(n) { margin-bottom: 0; }
+  .stairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.5rem; }
+  .stairs .step:nth-child(n) { width: 100%; }
   .stones li { min-width: 88px; }
   .foot-inner { flex-direction: column; align-items: flex-start; }
 }
@@ -1213,10 +1271,19 @@ html[data-tone="night"] .hero-scene .win rect { fill: var(--warm); }
 .window .win-grid { stroke: var(--line); opacity: 0.35; }
 .window .win-cross { stroke: var(--warm-2); stroke-width: 2; fill: none; }
 .window .win-glyph { fill: var(--ink); opacity: 0.75; font-family: var(--font-hand); font-size: 26px; }
-.window .cat-ink { fill: var(--cat); stroke: var(--line); }
-.window .cat-flat { fill: var(--cat); }
-.window .cat-eye { fill: var(--lantern); }
+/* the cat: one ink silhouette with the tail in it, then ink details on top */
+.window .cat-ink path, .window .cat-flat path { fill: var(--cat); }
+.window .cat-fur { stroke: color-mix(in srgb, var(--moss) 55%, var(--cat)); stroke-width: 1.5; opacity: 0.6; }
+.window .cat-whiskers { stroke: var(--lantern); stroke-width: 1.1; opacity: 0.4; }
+.window .cat-nose { fill: var(--warm-2); }
+.window .cat-mouth { stroke: var(--warm-2); stroke-width: 1.2; opacity: 0.85; }
+.window .cat-eye-white { fill: var(--lantern); }
 .window .cat-pupil { fill: var(--cat); }
+.window .cat-glint { fill: var(--paper); }
+/* the lid: the eye squashes to a line, which is what a shuttered eye looks like
+   on a black face — no second drawing needed */
+.window .cat-eye { transform-box: fill-box; transform-origin: center; transition: transform 0.1s ease; }
+.window .cat-eyes.is-shut .cat-eye { transform: scaleY(0.07); }
 .window .tuft { fill: var(--meadow); stroke: var(--line); stroke-width: 1.4; }
 
 /* --- guide chrome --------------------------------------------------------- */
@@ -1322,3 +1389,9 @@ html[data-tone="night"] .hero-scene .cottage .win { fill: var(--warm); }
   .lift { right: 0.7rem; bottom: 0.7rem; padding: 0.34rem 0.5rem 0.38rem 0.44rem; font-size: 0.9rem; }
   .lift span { display: none; }
 }
+
+
+/* the slip must never push its column wider than the stage */
+.stage-side { min-width: 0; }
+.slip { min-width: 0; }
+.slip pre { min-width: 0; }

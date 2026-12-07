@@ -179,6 +179,37 @@ def check_css():
             fail("storybook.css", f"imports something that is not a font: {url}")
 
 
+def check_stage():
+    """The window stage: the flight is drawn, and the four names land on it."""
+    html = read(DOCS / "index.html")
+    script = read(SCRIPT)
+    css = read(CSS)
+
+    flights = re.findall(r'data-flight="([^"]+)"', html)
+    steps = re.findall(r'<button class="step"[^>]*data-step="([^"]+)"', html)
+    if sorted(flights) != sorted(steps):
+        fail("docs/index.html", f"steps {sorted(steps)} do not sit on the drawn treads {sorted(flights)}")
+    if flights and len(flights) != 4:
+        fail("docs/index.html", f"a flight of {len(flights)} steps: four desktops were asked for")
+    for key in steps:
+        if not re.search(rf'\.step\[data-step="{key}"\]\s*\{{[^}}]*--l:[^}}]*--t:', css):
+            fail("storybook.css", f"the {key} step has no position on its tread")
+    for need, where, why in [
+        (".flight-art", css, "the flight is not drawn, only stacked"),
+        (".st-front", css, "the front face of a step is not painted"),
+        ("cat-ink-tail", html, "the cat's tail is not part of its silhouette"),
+        (".cat-eyes.is-shut", css, "the cat has no way to close its eyes"),
+    ]:
+        if need not in where:
+            fail("docs/index.html", why)
+    for need, why in [
+        ("function wireCat", "nothing schedules the cat's blink"),
+        ("wireCat();", "the blink is defined but never started"),
+    ]:
+        if need not in script:
+            fail("scripts/storybook.js", why)
+
+
 def check_logo():
     text = read(LOGO)
     if 'xmlns="http://www.w3.org/2000/svg"' not in text:
@@ -212,6 +243,7 @@ def main():
     for page in PAGES:
         check_page(page)
     check_css()
+    check_stage()
     check_logo()
 
     if problems:

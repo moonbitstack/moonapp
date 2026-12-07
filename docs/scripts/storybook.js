@@ -148,10 +148,10 @@ async function openStage() {
       cross.setAttribute("transform", `translate(${(lx / 800) * 528 + 56}, ${(ly / 500) * 306 + 62})`);
     }
     if (pupilL && pupilR) {
-      // the eye is a 3.6 by 4.9 ellipse and the pupil 1.9 round, so the pupil can
-      // travel 1.5 across and 2.7 down before it leaves the white
-      const dx = Math.max(-1, Math.min(1, (lx - 400) / 400)) * 1.3;
-      const dy = Math.max(-1, Math.min(1, (ly - 250) / 250)) * 1.6;
+      // the white is 4.8 by 5.2 and the pupil 2.1 by 3.4, so it can travel 2.7
+      // across and 1.8 down; two thirds of that keeps it well inside the eye
+      const dx = Math.max(-1, Math.min(1, (lx - 400) / 400)) * 1.2;
+      const dy = Math.max(-1, Math.min(1, (ly - 250) / 250)) * 1.2;
       const shift = `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`;
       pupilL.setAttribute("transform", shift);
       pupilR.setAttribute("transform", shift);
@@ -228,6 +228,22 @@ async function openStage() {
 
   if (ime) ime.addEventListener("input", refresh);
   refresh();
+}
+
+/* ------------------------------------------------------------------ the cat */
+function wireCat() {
+  const eyes = document.querySelector(".cat-eyes");
+  if (!eyes) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // A cat blinks when it wants to; a fixed interval reads as a machine. Each
+  // blink is scheduled from the last one, between two and seven seconds apart.
+  const blink = () => {
+    eyes.classList.add("is-shut");
+    window.setTimeout(() => eyes.classList.remove("is-shut"), 120);
+    window.setTimeout(blink, 1800 + Math.random() * 5200);
+  };
+  window.setTimeout(blink, 1200 + Math.random() * 2600);
 }
 
 /* --------------------------------------------------------------- the API filter */
@@ -325,6 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   wireFilter();
+  wireCat();
   wireRail();
   openStage();
   paintLang(detectLang(), false);
