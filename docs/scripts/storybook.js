@@ -83,10 +83,19 @@ function paintLang(lang, keep) {
 
 /* ------------------------------------------------------- the scrollbar / bough */
 const bough = document.querySelector(".bough");
+const lift = document.getElementById("lift");
 function markScroll() {
   const top = window.scrollY <= 2;
   ROOT.classList.toggle("at-head", top);
   if (bough) bough.classList.toggle("is-loose", !top);
+  if (lift) lift.classList.toggle("is-shown", window.scrollY > 520);
+}
+
+if (lift) {
+  lift.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
 
 /* ------------------------------------------------------------------ the stage */
@@ -139,8 +148,10 @@ async function openStage() {
       cross.setAttribute("transform", `translate(${(lx / 800) * 528 + 56}, ${(ly / 500) * 306 + 62})`);
     }
     if (pupilL && pupilR) {
-      const dx = Math.max(-1, Math.min(1, (lx - 400) / 400)) * 2.4;
-      const dy = Math.max(-1, Math.min(1, (ly - 250) / 250)) * 1.8;
+      // the eye is a 3.6 by 4.9 ellipse and the pupil 1.9 round, so the pupil can
+      // travel 1.5 across and 2.7 down before it leaves the white
+      const dx = Math.max(-1, Math.min(1, (lx - 400) / 400)) * 1.3;
+      const dy = Math.max(-1, Math.min(1, (ly - 250) / 250)) * 1.6;
       const shift = `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`;
       pupilL.setAttribute("transform", shift);
       pupilR.setAttribute("transform", shift);

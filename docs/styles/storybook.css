@@ -40,6 +40,7 @@
   --font-hand: "Caveat", "Segoe Print", cursive;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
   --edge: 2.4px;
+  --torn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
   /* the hero is a painting: one set of pigments, two times of day */
   --hill-1: #c6dbbe;
   --hill-2: #abcaa6;
@@ -246,7 +247,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   content: "";
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(1.05);
   backdrop-filter: blur(14px) saturate(1.05);
   opacity: 0;
@@ -455,18 +456,23 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   gap: 1.2rem 2rem;
 }
 .hero-copy { grid-area: copy; position: relative; align-self: start; padding-top: clamp(0.5rem, 4vw, 3rem); }
-/* light, not a panel: a clearing in the sky for the words to stand in */
+/* The words are printed on a sheet laid over the meadow, with a torn bottom
+   edge and a hand-set tilt: a colour block to read against, not a panel. */
 .hero-copy::before {
   content: "";
   position: absolute;
-  inset: -52% -26%;
+  inset: -1.7rem -1.9rem -1.7rem -1.9rem;
   z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side at 58% 40%, color-mix(in srgb, var(--sky) 88%, transparent) 0%, color-mix(in srgb, var(--sky) 58%, transparent) 52%, transparent 78%);
+  background: linear-gradient(177deg, color-mix(in srgb, var(--paper) 92%, var(--warm)) 0%, var(--paper) 44%, var(--paper-2) 100%);
+  border: 1.4px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 8px 13px 10px 14px / 13px 8px 14px 10px;
+  box-shadow: 0 18px 34px rgb(var(--shadow) / 0.18);
+  transform: rotate(-0.55deg);
+  -webkit-mask-image: var(--torn);
+  mask-image: var(--torn);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
   pointer-events: none;
-}
-html[data-tone="night"] .hero-copy::before {
-  background: radial-gradient(120% 100% at 62% 34%, color-mix(in srgb, var(--sky) 78%, transparent) 0%, transparent 72%);
 }
 .hero .eyebrow { color: color-mix(in srgb, var(--ink) 88%, transparent); text-shadow: 0 0 10px color-mix(in srgb, var(--sky) 78%, transparent), 0 0 3px color-mix(in srgb, var(--sky) 60%, transparent); }
 .hero-copy h1 { margin-bottom: 1rem; }
@@ -805,8 +811,8 @@ html[data-tone="night"] .hero-copy::before {
   border-radius: 4px 6px 5px 7px / 6px 4px 7px 5px;
   box-shadow: 0 10px 18px rgb(var(--shadow) / 0.14);
   transform: rotate(-0.8deg);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--torn);
+  mask-image: var(--torn);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
 }
@@ -972,8 +978,8 @@ nav.rake a small { display: block; font-weight: 600; font-size: 0.72rem; color: 
   overflow-x: auto;
   white-space: pre;
   tab-size: 2;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99L96 98.2 92 99.4 88 98.4 84 99.6 80 98.5 76 99.3 72 98.3 68 99.5 64 98.6 60 99.4 56 98.3 52 99.6 48 98.4 44 99.5 40 98.5 36 99.3 32 98.4 28 99.6 24 98.6 20 99.4 16 98.3 12 99.5 8 98.5 4 99.4 0 98.4Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--torn);
+  mask-image: var(--torn);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
 }
@@ -1256,4 +1262,63 @@ html[data-tone="night"] .hero-scene .win rect { fill: var(--warm); }
 }
 @media (width <= 720px) {
   .where a { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- the built things: cottages, the retaining wall, its stair ------------- */
+.hero-scene .cottage { stroke: var(--line); }
+.hero-scene .cottage-shadow { fill: var(--hill-2); opacity: 0.42; stroke: none; }
+.hero-scene .cottage .wall { fill: var(--lantern); }
+.hero-scene .cottage .wall-shade { fill: color-mix(in srgb, var(--lantern) 84%, var(--ink)); }
+.hero-scene .cottage .plinth { fill: var(--stone-2); }
+.hero-scene .cottage .roof { fill: var(--roof); }
+.hero-scene .cottage .roof-shade { fill: var(--roof-2); }
+.hero-scene .cottage .roof-edge { fill: color-mix(in srgb, var(--roof) 72%, var(--lantern)); }
+.hero-scene .cottage .chimney { fill: color-mix(in srgb, var(--roof) 74%, var(--stone-2)); }
+.hero-scene .cottage .chimney-cap { fill: var(--roof-2); }
+.hero-scene .cottage .eave { fill: var(--ink); opacity: 0.18; stroke: none; }
+.hero-scene .cottage .win { fill: color-mix(in srgb, var(--tree-1) 82%, var(--ink)); }
+.hero-scene .cottage .win-frame { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.hero-scene .cottage .door { fill: var(--line); }
+.hero-scene .cottage .door-step { fill: var(--stone); }
+html[data-tone="night"] .hero-scene .cottage .win { fill: var(--warm); }
+
+.hero-scene .mortar { stroke: var(--stone-3); stroke-width: 1.5; opacity: 0.7; fill: none; }
+.hero-scene .wall-return { fill: var(--stone-3); }
+.hero-scene .wall-foot { fill: color-mix(in srgb, var(--stone-3) 80%, var(--ink)); }
+.hero-scene .stair-niche { fill: color-mix(in srgb, var(--stone-2) 55%, var(--ink)); stroke: none; }
+.hero-scene .tread { fill: var(--sill); }
+.hero-scene .tread-shadow { fill: color-mix(in srgb, var(--stone-3) 70%, var(--ink)); opacity: 0.5; stroke: none; }
+.hero-scene .cheek { fill: var(--stone-2); }
+
+.hero-scene .tufts path { stroke: var(--meadow-3); stroke-width: 2.4; opacity: 0.85; }
+.hero-scene .path-stones path { fill: var(--stone-2); }
+
+/* --- back to the top: a leaf pinned to the corner of the page -------------- */
+.lift {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.72rem 0.46rem 0.58rem;
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+  color: var(--ink);
+  background: linear-gradient(168deg, var(--meadow-2), var(--meadow));
+  border: var(--edge) solid var(--ink);
+  border-radius: 52% 48% 62% 38% / 46% 58% 42% 54%;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--ink) 26%, transparent), 0 10px 18px rgb(var(--shadow) / 0.18);
+  opacity: 0;
+  transform: translateY(10px) rotate(-3deg);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.lift.is-shown { opacity: 1; transform: translateY(0) rotate(-3deg); pointer-events: auto; }
+.lift:hover { transform: translateY(-2px) rotate(0deg); }
+.lift svg { width: 17px; height: 17px; flex: none; }
+@media (width <= 560px) {
+  .lift { right: 0.7rem; bottom: 0.7rem; padding: 0.34rem 0.5rem 0.38rem 0.44rem; font-size: 0.9rem; }
+  .lift span { display: none; }
 }
