@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moonapp">
   <title>moonapp</title>
-  <path d="M16.28 17.70Q43.74 17.70 71.19 17.70A6.28 6.28 0 0 1 71.19 30.27Q43.74 30.27 16.28 30.27A6.28 6.28 0 0 1 16.28 17.70Z" fill="#3f7f68"/>
-  <path d="M16.29 23.98Q40.19 62.09 64.10 100.20" fill="none" stroke="#3f7f68" stroke-width="12.57" stroke-linecap="round"/>
-  <path d="M64.10 100.20Q74.76 78.78 85.42 57.36" fill="none" stroke="#3f7f68" stroke-width="12.57" stroke-linecap="round"/>
-  <path d="M95.00 40.15Q100.13 30.89 105.27 21.64" fill="none" stroke="#8fc47c" stroke-width="12.57" stroke-linecap="round"/>
-  <path d="M88.39 17.70Q99.97 17.70 111.55 17.70A6.28 6.28 0 0 1 111.55 30.27Q99.97 30.27 88.39 30.27A6.28 6.28 0 0 1 88.39 17.70Z" fill="#8fc47c"/>
-  <path d="M62.16 67.41L50.39 51.22Q50.39 47.62 55.79 47.62H68.52Q73.92 47.62 73.92 51.22Z" fill="#efc06a"/>
+  <g transform="translate(2.71 -10.83) scale(1.2052)">
+  <path d="M16.28 17.70H71.19A6.28 6.28 0 0 1 71.19 30.27H16.28A6.28 6.28 0 0 1 16.28 17.70Z" fill="#3f7f68"/>
+  <path d="M16.29 23.98L64.10 100.20" fill="none" stroke="#3f7f68" stroke-width="12.57" stroke-linecap="round"/>
+  <path d="M64.10 100.20L85.42 57.36" fill="none" stroke="#3f7f68" stroke-width="12.57" stroke-linecap="round"/>
+  
+  <path d="M62.00 72.80L51.40 60.60Q51.40 57.20 56.50 57.20H67.50Q72.60 57.20 72.60 60.60Z" fill="#efc06a"/>
+  </g>
 </svg>
