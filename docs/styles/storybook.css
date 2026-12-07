@@ -459,7 +459,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 .hero-copy::before {
   content: "";
   position: absolute;
-  inset: -34% -22%;
+  inset: -52% -26%;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(closest-side at 58% 40%, color-mix(in srgb, var(--sky) 88%, transparent) 0%, color-mix(in srgb, var(--sky) 58%, transparent) 52%, transparent 78%);
@@ -468,7 +468,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 html[data-tone="night"] .hero-copy::before {
   background: radial-gradient(120% 100% at 62% 34%, color-mix(in srgb, var(--sky) 78%, transparent) 0%, transparent 72%);
 }
-.hero .eyebrow { color: var(--ink-2); }
+.hero .eyebrow { color: color-mix(in srgb, var(--ink) 88%, transparent); text-shadow: 0 0 10px color-mix(in srgb, var(--sky) 78%, transparent), 0 0 3px color-mix(in srgb, var(--sky) 60%, transparent); }
 .hero-copy h1 { margin-bottom: 1rem; }
 .hero-copy .lede { margin-bottom: 1.4rem; }
 .hero-stones { grid-area: stones; align-self: end; }
@@ -499,7 +499,7 @@ html[data-tone="night"] .hero-copy::before {
 }
 .plaque::before { left: 6px; }
 .plaque::after { right: 8px; }
-.plaque code { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink); overflow-wrap: anywhere; }
+.plaque code { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink); overflow-wrap: anywhere; }
 .copy-seal {
   flex: none;
   width: 30px;
