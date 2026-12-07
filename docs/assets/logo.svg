@@ -2,7 +2,7 @@
   <title>moonapp</title>
   <g transform="translate(-1.23 -8.86) scale(1.1732)">
     <path d="M71.19 23.98H16.29L64.10 100.20" fill="none" stroke="#3f7f68" stroke-width="12.57" stroke-linecap="round" stroke-linejoin="round"/><path d="M64.10 100.20L85.42 57.36" fill="none" stroke="#3f7f68" stroke-width="12.57" stroke-linecap="round"/>
-    <path d="M51.70 40.99L58.00 51.01Q58.00 53.59 55.42 53.59H47.98Q45.40 53.59 45.40 51.01Z" fill="#efc06a"/>
+    <path d="M50.45 32.94L59.05 44.32Q59.05 47.84 55.53 47.84H45.38Q41.85 47.84 41.85 44.32Z" fill="#efc06a"/>
     <circle cx="92.6" cy="28.8" r="8.6" fill="#efc06a"/>
   </g>
 </svg>
