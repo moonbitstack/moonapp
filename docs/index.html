@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>moonapp</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/theme.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar hand-box">
+      <a class="brand" href="#">
+        <img src="./assets/logo.svg" alt="moonapp" />
+        <span>moonapp</span>
+      </a>
+      <div class="controls">
+        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
+        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
+        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
+        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
+        <button class="pill" data-lang-btn="zh">中文</button>
+        <button class="pill" data-lang-btn="en">EN</button>
+      </div>
+    </header>
+
+    <section class="hero hand-box">
+      <div>
+        <h1>moonapp</h1>
+        <p data-zh="跨平台原生桌面窗口与事件循环标准层：Win32、AppKit、X11、Wayland 原生视窗、HiDPI 缩放、IME 组合输入与 moonsurf/surf 桥接。" data-en="Cross-platform native windowing & event loop: Win32, AppKit, X11, Wayland, HiDPI, IME, and moonsurf/surf bridge.">跨平台原生桌面窗口与事件循环标准层：Win32、AppKit、X11、Wayland 原生视窗、HiDPI 缩放、IME 组合输入与 moonsurf/surf 桥接。</p>
+        <div class="stats">
+          <span class="stat"><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
+          <span class="stat"><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
+          <span class="stat"><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <svg viewBox="0 0 260 165" width="260" height="165" aria-label="Cozy hand-drawn meadow window">
+          <rect x="8" y="8" width="244" height="149" rx="20" fill="#d9e8cb" stroke="#556338" stroke-width="2.5"/>
+          <path d="M10 124 Q130 105 250 124 L250 144 Q250 155 236 155 L24 155 Q10 155 10 144 Z" fill="#9bc078" stroke="#556338" stroke-width="2.2"/>
+          <path d="M52 120 L52 72 Q30 70 30 50 Q32 30 56 30 Q84 28 86 50 Q86 70 64 72 L64 120 Z" fill="#81ab5b" stroke="#556338" stroke-width="2.2"/>
+          <rect x="108" y="34" width="116" height="82" rx="14" fill="#fffaf0" stroke="#556338" stroke-width="2.5"/>
+          <line x1="108" y1="54" x2="224" y2="54" stroke="#556338" stroke-width="2"/>
+          <circle cx="122" cy="44" r="3.5" fill="#e68a5c"/>
+          <circle cx="134" cy="44" r="3.5" fill="#eab354"/>
+          <circle cx="146" cy="44" r="3.5" fill="#73a950"/>
+          <path d="M132 92 Q166 64 200 92" fill="none" stroke="#6a8e4e" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card hand-box">
+        <h3 data-zh="四平台原生视窗" data-en="Four Desktop Hosts">四平台原生视窗</h3>
+        <p data-zh="内置 Win32、Cocoa/AppKit、X11 与 Wayland 驱动，不引入第三方窗口框架。" data-en="Built-in Win32, Cocoa/AppKit, X11, and Wayland hosts with zero external windowing deps.">内置 Win32、Cocoa/AppKit、X11 与 Wayland 驱动，不引入第三方窗口框架。</p>
+      </article>
+      <article class="card hand-box">
+        <h3 data-zh="物理像素与 HiDPI" data-en="HiDPI & Readback">物理像素与 HiDPI</h3>
+        <p data-zh="统一 logical/physical 像素换算、光标形状、剪贴板与 Window::read_back 帧回读。" data-en="Logical/physical pixel scaling, cursors, clipboard, and Window::read_back verification.">统一 logical/physical 像素换算、光标形状、剪贴板与 Window::read_back 帧回读。</p>
+      </article>
+      <article class="card hand-box">
+        <h3 data-zh="moonsurf 统一桥接" data-en="moonsurf/surf Bridge">moonsurf 统一桥接</h3>
+        <p data-zh="EventBridge 将窗口输入流转为 moonsurf.RawInput，blit_rgba_to_frame 直接上屏。" data-en="EventBridge emits moonsurf.RawInput and blit_rgba_to_frame presents RGBA surfaces.">EventBridge 将窗口输入流转为 moonsurf.RawInput，blit_rgba_to_frame 直接上屏。</p>
+      </article>
+    </section>
+
+    <section class="workshop hand-box">
+      <h2 data-zh="API 索引" data-en="API Reference">API 索引</h2>
+      <div class="api-controls">
+        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
+      </div>
+      <div id="api-list" class="api-list"></div>
+    </section>
+  </div>
+  <script src="./scripts/site.js"></script>
+</body>
+</html>
