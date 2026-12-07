@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moonapp">
   <title>moonapp</title>
-  <g transform="translate(8.18 0.26) scale(1.1010)">
+  <g transform="translate(-1.23 -8.86) scale(1.1732)">
     <path d="M71.19 23.98H16.29L64.10 100.20" fill="none" stroke="#3f7f68" stroke-width="12.57" stroke-linecap="round" stroke-linejoin="round"/><path d="M64.10 100.20L85.42 57.36" fill="none" stroke="#3f7f68" stroke-width="12.57" stroke-linecap="round"/>
     <path d="M51.08 49.40L38.56 39.37Q38.56 36.20 42.89 36.20H52.23Q56.56 36.20 56.56 39.37Z" fill="#efc06a"/>
-    <path d="M16.29 9.30L22.89 15.90L16.29 22.50L9.69 15.90Z" fill="#efc06a"/>
+    <circle cx="92.6" cy="28.8" r="8.6" fill="#efc06a"/>
   </g>
 </svg>
