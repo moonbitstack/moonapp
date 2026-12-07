@@ -195,10 +195,7 @@ def check_logo():
         fail("assets/logo.svg", "heavier than a mark should be")
     for colour in re.findall(r"#[0-9a-fA-F]{6}", text):
         if colour.lower() not in {
-            "#33421f", "#54772a", "#6d9134", "#7a5526",
-            "#7ba33c", "#84ac49", "#8fb84a", "#a8cb5f",
-            "#b8813f", "#e3c184", "#efc47c", "#fbe3ad",
-            "#fff3d6", "#fff8e2",
+            "#5d8230", "#b3d47a", "#edbe6d",
         }:
             fail("assets/logo.svg", f"a colour from outside the mark's palette: {colour}")
 
