@@ -1220,3 +1220,40 @@ html[data-tone="night"] .hero-scene .win rect { fill: var(--warm); }
 .story { min-width: 0; }
 .scale-figure { margin: 0.4rem 0 1rem; max-width: 420px; }
 .scale-figure svg { width: 100%; height: auto; display: block; }
+
+/* --- the manual: a contents strip and a list marked with pebbles ---------- */
+.where {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 0 clamp(1.6rem, 3vw, 2.4rem);
+  border-top: 1.8px dashed color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.where a {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 0.4rem 1.2rem;
+  align-items: baseline;
+  padding: 0.72rem 0 0.78rem;
+  border-bottom: 1.8px dashed color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.where b { font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; }
+.where span { color: var(--ink-2); font-size: 0.9rem; }
+.where a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.marks { margin: 0.3rem 0 0; padding: 0; list-style: none; }
+.marks li { position: relative; padding-left: 1.7rem; margin-bottom: 0.75rem; color: var(--ink-2); }
+.marks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 10px;
+  height: 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 62% 38% 55% 45% / 45% 58% 42% 55%;
+  background: var(--moss);
+  transform: rotate(14deg);
+}
+@media (width <= 720px) {
+  .where a { grid-template-columns: minmax(0, 1fr); }
+}

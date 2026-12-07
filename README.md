@@ -6,6 +6,7 @@
 
 <p>
 <a href="https://moonbitstack.github.io/moonapp/">Meadow</a> ·
+<a href="https://moonbitstack.github.io/moonapp/docs.html">Docs</a> ·
 <a href="https://moonbitstack.github.io/moonapp/guide.html">Guide</a> ·
 <a href="https://moonbitstack.github.io/moonapp/api.html">API</a> ·
 <a href="https://mooncakes.io/docs/moonbitstack/moonapp">mooncakes</a>

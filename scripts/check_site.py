@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-PAGES = ["index.html", "guide.html", "api.html"]
+PAGES = ["index.html", "docs.html", "guide.html", "api.html"]
 CSS = DOCS / "styles" / "storybook.css"
 LOGO = DOCS / "assets" / "logo.svg"
 SCRIPT = DOCS / "scripts" / "storybook.js"
@@ -97,8 +97,8 @@ def check_page(name):
         fail(where, "wants exactly one h1")
 
     carried = re.findall(r'<a class="tag"[^>]*href="([^"]+)"', text)
-    if sorted(carried) != ["./", "./api.html", "./guide.html"]:
-        fail(where, f"the bough carries {carried}, want ./ , ./guide.html and ./api.html")
+    if sorted(carried) != ["./", "./api.html", "./docs.html", "./guide.html"]:
+        fail(where, f"the bough carries {carried}, want ./ , ./docs.html, ./guide.html and ./api.html")
     if len(re.findall(r'class="tag"[^>]*aria-current="page"', text)) != 1:
         fail(where, "exactly one tag is the current page")
 
