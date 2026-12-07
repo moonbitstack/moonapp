@@ -1,4 +1,17 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="moonapp" width="80" height="80" />
+
 # moonapp
+
+<p>
+<a href="https://moonbitstack.github.io/moonapp/">Meadow</a> ·
+<a href="https://moonbitstack.github.io/moonapp/guide.html">Guide</a> ·
+<a href="https://moonbitstack.github.io/moonapp/api.html">API</a> ·
+<a href="https://mooncakes.io/docs/moonbitstack/moonapp">mooncakes</a>
+</p>
+
+</div>
 
 Native windows and an event loop for a desktop: open a window, hand it frames of
 RGBA pixels, and read back the keys, the pointer, the wheel and the composed text

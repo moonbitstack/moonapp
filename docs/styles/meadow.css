@@ -1,0 +1,721 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+  --meadow-sky: #eef5dd;
+  --meadow-paper: #f7f9ee;
+  --meadow-card: #fcfdf7;
+  --meadow-water: #d7e8cf;
+  --leaf-sun: #89ac46;
+  --leaf-mid: #6e9036;
+  --leaf-deep: #4f6c27;
+  --ink-brush: #2d3c20;
+  --ink-soft: #536643;
+  --ink-faint: #788c67;
+  --wash-shadow: rgba(68, 92, 44, 0.16);
+  --cottage-warm: #e6a938;
+  --code-bg: #26331c;
+  --code-ink: #edf4e3;
+  --font-serif: "Fraunces", "Noto Serif SC", Georgia, serif;
+  --font-round: "Quicksand", "Noto Serif SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[data-resolved-theme="dark"] {
+  --meadow-sky: #101c17;
+  --meadow-paper: #15241e;
+  --meadow-card: #1b2e26;
+  --meadow-water: #223b31;
+  --leaf-sun: #96be52;
+  --leaf-mid: #537a38;
+  --leaf-deep: #254028;
+  --ink-brush: #e8f1df;
+  --ink-soft: #b6c9a9;
+  --ink-faint: #819978;
+  --wash-shadow: rgba(0, 0, 0, 0.45);
+  --cottage-warm: #f6c453;
+  --code-bg: #0c1612;
+  --code-ink: #eaf3e0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, button, input, textarea, select {
+  font-variant-ligatures: no-contextual;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html::-webkit-scrollbar { width: 10px; height: 10px; }
+  html::-webkit-scrollbar-track { background: transparent; }
+  html::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 99px;
+    background-color: color-mix(in srgb, var(--leaf-mid) 52%, transparent);
+  }
+  html.at-top::-webkit-scrollbar-thumb { background-color: transparent; }
+  pre::-webkit-scrollbar { width: 6px; height: 6px; }
+  pre::-webkit-scrollbar-track { background: transparent; }
+  pre::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background-color: color-mix(in srgb, var(--leaf-sun) 45%, transparent);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--leaf-mid) 52%, transparent) transparent;
+  }
+  html.at-top { scrollbar-color: transparent transparent; }
+}
+
+html {
+  background: var(--meadow-paper);
+  color: var(--ink-brush);
+  font-family: var(--font-round);
+  font-size: 16px;
+  line-height: 1.66;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 0%, var(--meadow-sky), transparent 72%),
+    var(--meadow-paper);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sketch-header,
+.leaf-tag,
+.ink-btn,
+.host-tab {
+  user-select: none;
+}
+
+/* Hand-Inked Botanical Header */
+.sketch-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--meadow-paper) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid color-mix(in srgb, var(--ink-brush) 22%, transparent);
+}
+
+.sketch-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.72rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.meadow-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.meadow-brand img {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.meadow-brand-word {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+}
+
+.meadow-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.meadow-nav a {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  padding: 0.2rem 0.1rem;
+  border-bottom: 2.5px solid transparent;
+}
+
+.meadow-nav a:hover,
+.meadow-nav a[aria-current="page"] {
+  color: var(--ink-brush);
+  border-bottom-color: var(--leaf-sun);
+}
+
+.meadow-ctls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.ink-btn {
+  font-family: var(--font-round);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--meadow-card);
+  color: var(--ink-brush);
+  border: 2px solid color-mix(in srgb, var(--ink-brush) 42%, transparent);
+  border-radius: 14px;
+  padding: calc(0.28rem + 0.04em) 0.68rem calc(0.28rem - 0.04em);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 3px 0 var(--wash-shadow);
+}
+
+.ink-btn:hover {
+  border-color: var(--leaf-mid);
+}
+
+.ink-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.meadow-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.55rem);
+  width: 242px;
+  background: var(--meadow-card);
+  border: 2px solid color-mix(in srgb, var(--ink-brush) 48%, transparent);
+  border-radius: 18px;
+  padding: 0.85rem;
+  box-shadow: 0 12px 28px var(--wash-shadow);
+  display: none;
+  z-index: 50;
+}
+
+.meadow-pop.is-open {
+  display: block;
+}
+
+.m-pop-lbl {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  margin-bottom: 0.4rem;
+}
+
+.m-pop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.38rem;
+  margin-bottom: 0.7rem;
+}
+
+.m-opt {
+  font-family: var(--font-round);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.34rem 0.45rem;
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--ink-brush) 22%, transparent);
+  background: var(--meadow-paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.m-opt[aria-pressed="true"] {
+  background: var(--leaf-sun);
+  color: #1c2812;
+  border-color: #364924;
+}
+
+.m-tz {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--ink-brush) 24%, transparent);
+  background: var(--meadow-paper);
+  color: var(--ink-brush);
+}
+
+.storybook-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4.5rem;
+}
+
+/* Panoramic Luo Xiaohei / Studio Ghibli Camphor-Tree & Stone-Steps Scene (Ref Image 3) */
+.scenic-panorama {
+  margin-top: 1.4rem;
+  border: 2.5px solid color-mix(in srgb, var(--ink-brush) 55%, transparent);
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--meadow-card);
+  box-shadow: 0 14px 36px var(--wash-shadow);
+}
+
+.ghibli-scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+html[data-resolved-theme="dark"] .scene-sky { fill: #12231e; }
+html[data-resolved-theme="dark"] .scene-far-hill { fill: #1b342c; }
+html[data-resolved-theme="dark"] .scene-mid-hill { fill: #234235; }
+html[data-resolved-theme="dark"] .scene-water { fill: #1c3a32; }
+html[data-resolved-theme="dark"] .scene-cottage-win { fill: #ffd166; }
+html[data-resolved-theme="dark"] .firefly-group { opacity: 1; }
+
+.firefly-group {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.panorama-caption {
+  padding: 2rem 2.2rem 2.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 2rem;
+  align-items: center;
+  border-top: 2px solid color-mix(in srgb, var(--ink-brush) 18%, transparent);
+}
+
+.leaf-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--leaf-mid);
+  margin-bottom: 0.55rem;
+}
+
+html[data-resolved-theme="dark"] .leaf-tag {
+  color: var(--leaf-sun);
+}
+
+.meadow-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.05rem);
+  line-height: 1.12;
+  margin: 0 0 0.85rem;
+}
+
+.meadow-lede {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.03rem;
+}
+
+.sketch-aside {
+  background: var(--meadow-water);
+  border: 2px solid color-mix(in srgb, var(--ink-brush) 32%, transparent);
+  border-radius: 20px;
+  padding: 1.35rem;
+}
+
+.meadow-install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.48rem 0.7rem;
+  background: var(--meadow-card);
+  border: 1.5px solid color-mix(in srgb, var(--ink-brush) 30%, transparent);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.meadow-install code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.meadow-copy {
+  font-family: var(--font-round);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--leaf-sun);
+  color: #1d2a12;
+  border: 1.5px solid #364924;
+  border-radius: 8px;
+  padding: 0.22rem 0.6rem;
+  cursor: pointer;
+}
+
+.meadow-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.meadow-stats strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+
+.meadow-stats span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Interactive Desktop Window & HiDPI Sketchpad */
+.window-sketchpad {
+  margin-top: 2.8rem;
+  background: var(--meadow-card);
+  border: 2.5px solid color-mix(in srgb, var(--ink-brush) 48%, transparent);
+  border-radius: 24px;
+  padding: 1.6rem 1.8rem;
+  box-shadow: 0 10px 28px var(--wash-shadow);
+}
+
+.sketchpad-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.sketchpad-top h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  margin: 0.2rem 0 0;
+}
+
+.host-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.host-tab {
+  font-family: var(--font-round);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1.8px solid color-mix(in srgb, var(--ink-brush) 35%, transparent);
+  background: var(--meadow-paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.host-tab.is-active {
+  background: var(--leaf-sun);
+  color: #1c2812;
+  border-color: #364924;
+}
+
+.sketchpad-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.35rem;
+}
+
+.mock-os-window {
+  border: 2.5px solid #364924;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--meadow-sky);
+}
+
+.mock-titlebar {
+  padding: 0.5rem 0.85rem;
+  background: var(--leaf-mid);
+  color: #f8fbf2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.traffic-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.traffic-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid #2b3b1c;
+}
+
+.mock-client-area {
+  padding: 1.2rem;
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: crosshair;
+  position: relative;
+}
+
+.ime-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.ime-input {
+  font-family: var(--font-round);
+  font-size: 0.88rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: 10px;
+  border: 1.8px solid color-mix(in srgb, var(--ink-brush) 38%, transparent);
+  background: var(--meadow-card);
+  color: var(--ink-brush);
+  flex: 1;
+  min-width: 150px;
+}
+
+.telemetry-journal {
+  margin: 0;
+  padding: 1.05rem;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Three Storyboard Panels */
+.storyboard-trio {
+  margin-top: 2.8rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.story-cel {
+  background: var(--meadow-card);
+  border: 2px solid color-mix(in srgb, var(--ink-brush) 38%, transparent);
+  border-radius: 22px;
+  padding: 1.5rem 1.4rem;
+  box-shadow: 0 8px 20px var(--wash-shadow);
+  min-width: 0;
+}
+
+.story-cel h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin: 0.3rem 0 0.5rem;
+}
+
+.story-cel p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+p code, li code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--meadow-water);
+  padding: 0.08em 0.36em;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Guide & API */
+.meadow-banner {
+  margin-top: 1.4rem;
+  padding: 2rem 2.2rem;
+  background: var(--meadow-card);
+  border: 2.5px solid color-mix(in srgb, var(--ink-brush) 45%, transparent);
+  border-radius: 24px;
+}
+
+.meadow-banner h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.meadow-cols {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1.8rem;
+  margin-top: 1.8rem;
+  align-items: start;
+}
+
+.meadow-toc {
+  position: sticky;
+  top: 4.8rem;
+  background: var(--meadow-card);
+  border: 2px solid color-mix(in srgb, var(--ink-brush) 35%, transparent);
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.meadow-toc h4 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--leaf-mid);
+  margin: 0 0 0.55rem;
+}
+
+.meadow-toc a {
+  display: block;
+  padding: 0.3rem 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.meadow-card-sec {
+  background: var(--meadow-card);
+  border: 2px solid color-mix(in srgb, var(--ink-brush) 35%, transparent);
+  border-radius: 22px;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.4rem;
+  min-width: 0;
+}
+
+.meadow-card-sec h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  margin: 0 0 0.5rem;
+}
+
+pre.meadow-code {
+  margin: 0.9rem 0;
+  padding: 0.95rem 1.1rem;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.meadow-search {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--ink-brush) 38%, transparent);
+  background: var(--meadow-card);
+  color: var(--ink-brush);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  margin-bottom: 1.3rem;
+}
+
+.decl-leaf {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-brush) 16%, transparent);
+}
+
+.decl-leaf:last-child {
+  border-bottom: 0;
+}
+
+.decl-sig {
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  background: var(--meadow-paper);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.decl-doc {
+  margin: 0.42rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.meadow-footer {
+  margin-top: 3.2rem;
+  padding-top: 1.3rem;
+  border-top: 2px solid color-mix(in srgb, var(--ink-brush) 18%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.meadow-footer-links {
+  display: flex;
+  gap: 1.3rem;
+}
+
+@media (width <= 960px) {
+  .panorama-caption,
+  .sketchpad-split,
+  .storyboard-trio,
+  .meadow-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meadow-toc {
+    position: static;
+  }
+}
+
+@media (width <= 680px) {
+  .sketch-header-inner {
+    padding: 0.6rem 0.9rem;
+    flex-wrap: wrap;
+  }
+  .meadow-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink-brush) 16%, transparent);
+  }
+  .storybook-shell {
+    padding: 0 0.9rem 3rem;
+  }
+  .panorama-caption,
+  .window-sketchpad,
+  .meadow-card-sec {
+    padding: 1.15rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

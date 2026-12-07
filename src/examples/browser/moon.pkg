@@ -1,0 +1,11 @@
+import {
+  "moonbitstack/moonapp",
+  "moonbitstack/moonapp/surf",
+  "moonbitstack/moonsurf/spec",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")

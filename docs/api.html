@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API Index — moonapp</title>
+  <meta name="description" content="Complete API reference for moonapp generated from pkg.generated.mbti and source doc comments." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/meadow.css" />
+  <script src="./scripts/meadow.js"></script>
+</head>
+<body>
+  <header class="sketch-header">
+    <div class="sketch-header-inner">
+      <a class="meadow-brand" href="./" aria-label="moonapp home">
+        <img src="./assets/logo.svg" alt="" width="32" height="32" />
+        <span class="meadow-brand-word">moonapp</span>
+      </a>
+      <nav class="meadow-nav" aria-label="Primary">
+        <a href="./" data-en="Meadow" data-zh="晴野视窗">Meadow</a>
+        <a href="./guide.html" data-en="Sketchbook Guide" data-zh="绘本指南">Sketchbook Guide</a>
+        <a href="./api.html" aria-current="page" data-en="API Index" data-zh="接口手帐">API Index</a>
+      </nav>
+      <div class="meadow-ctls">
+        <button class="ink-btn" id="m-theme-trigger" type="button" aria-label="Atmosphere mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.3" fill="currentColor"/></svg>
+          <span id="m-theme-label">Auto</span>
+        </button>
+        <div class="meadow-pop" id="meadow-pop" role="dialog" aria-label="Atmosphere and timezone">
+          <div class="m-pop-lbl" data-en="Atmosphere" data-zh="晴夜四态">Atmosphere</div>
+          <div class="m-pop-grid">
+            <button class="m-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="m-opt" type="button" data-theme-opt="light" data-en="Meadow" data-zh="晴野昼色">Meadow</button>
+            <button class="m-opt" type="button" data-theme-opt="dark" data-en="Firefly" data-zh="萤火夏夜">Firefly</button>
+            <button class="m-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时轮转">Timed</button>
+          </div>
+          <div class="m-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="m-tz" id="m-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="ink-btn" id="lang-toggle" type="button">中文</button>
+        <a class="ink-btn" href="https://github.com/moonbitstack/moonapp" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="storybook-shell">
+    <section class="meadow-banner">
+      <span class="leaf-tag">v0.1.0 · 2 PACKAGES · 60 DECLARATIONS</span>
+      <h1 data-en="Complete Public API Index" data-zh="公开接口完整手帐">Complete Public API Index</h1>
+      <p style="margin:0;color:var(--ink-soft)" data-en="Generated directly from pkg.generated.mbti and source doc comments." data-zh="由各子包 pkg.generated.mbti 与源码文档注释自动生成。">Generated directly from <code>pkg.generated.mbti</code> and source doc comments.</p>
+    </section>
+
+    <div class="meadow-cols">
+      <aside class="meadow-toc">
+        <h4 data-en="Packages" data-zh="子包目录">Packages</h4>
+        <a href="#pkg-root">moonapp <small>(51)</small></a>
+        <a href="#pkg-surf">moonapp/surf <small>(9)</small></a>
+      </aside>
+      <div>
+        <input class="meadow-search" id="meadow-search" type="search" placeholder="Filter windows, events, keys, cursors, and bridges..." data-placeholder-en="Filter windows, events, keys, cursors, and bridges..." data-placeholder-zh="搜索窗口、事件、键码与桥接方法…" aria-label="Filter declarations" />
+                <section class="meadow-card-sec" data-pkg="moonbitstack/moonapp" id="pkg-root">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.7rem"><h2 style="margin:0;font-size:1.15rem">moonbitstack/moonapp</h2><span class="leaf-tag" style="margin:0">51 items</span></div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub let fixed_window_config : WindowConfig</pre>
+            <p class="decl-doc">A window that may not be resized or decorated, for a splash screen or a preview.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn frame_buffer(Int32, Int32) -&gt; FixedArray[Byte]</pre>
+            <p class="decl-doc">A buffer of `4 * width * height` bytes for a platform to write a window into.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub let rgba_black : Rgba</pre>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub let rgba_transparent : Rgba</pre>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub let rgba_white : Rgba</pre>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn scale_from_dpi(Double) -&gt; Double</pre>
+            <p class="decl-doc">The scale factor a screen reports at a given resolution. A desktop defines one scale step as 96 dots per inch, so a 144 dpi screen is one and a half. Windows reports dpi, X11 leaves it to the `Xft.dpi` resource or the screen's own millimetres, Wayland sends a fixed-point scale, and macOS sends nothing at all but changes its coordinate space instead — each backend turns that into this number, and a host that reports nothing is taken to be at the base resolution. A resolution of zero or less is not a resolution, and becomes one.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn to_extent(Double) -&gt; Int32</pre>
+            <p class="decl-doc">A physical length that is at least one pixel, for sizes that would otherwise come out as nothing at all on a small scale.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn to_logical(Double, Double) -&gt; Double</pre>
+            <p class="decl-doc">The same length in logical pixels: what the user thinks in, and what a layout is written in.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn to_physical(Double, Double) -&gt; Double</pre>
+            <p class="decl-doc">The same length in physical pixels: what the frame is drawn in.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn to_pixel(Double) -&gt; Int32</pre>
+            <p class="decl-doc">A length in physical pixels, rounded to the nearest one and never negative. A host converts a physical length to whole pixels with this before handing it to a platform, so that two calls that should agree do.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub let window_config : WindowConfig</pre>
+            <p class="decl-doc">A window of 800 by 600 logical pixels: titled, resizable, decorated, opaque, visible, drawn at the screen's own resolution, and filed under a name no launcher owns.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) suberror AppError {
+  Unavailable(String)
+  Refused(String)
+  Malformed(String)
+}</pre>
+            <p class="decl-doc">What a caller can do wrong when asking a host for something.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Cursor {
+  Default
+  Pointer
+  Text
+  Crosshair
+  Move
+  NotAllowed
+  Wait
+  Progress
+  Help
+  ResizeNS
+  ResizeEW
+  ResizeNESW
+  ResizeNWSE
+  Grab
+  Grabbing
+  Zoom
+  Cell
+  AllScroll
+  ColResize
+  RowResize
+  Hidden
+}</pre>
+            <p class="decl-doc">What the pointer is over, and what a click will do there.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Event {
+  Resized(Int32, Int32)
+  ScaleChanged(Double)
+  Focused(Bool)
+  CloseRequested
+  KeyDown(KeyEvent)
+  KeyUp(KeyEvent)
+  Text(String)
+  Ime(Ime)
+  PointerMoved(Double, Double)
+  PointerEntered
+  PointerLeft
+  ButtonDown(MouseButton)
+  ButtonUp(MouseButton)
+  Wheel(WheelDelta)
+  Gesture(Gesture)
+}</pre>
+            <p class="decl-doc">Something the host reports about a window. Sizes, positions and gesture distances are in physical pixels; text and keys are described by [`Key`]. A backend fills this in from whatever its platform reports, so a consumer can be written once and run on every desktop.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Frame {
+  width : Int32
+  height : Int32
+  pixels : FixedArray[Byte]
+}</pre>
+            <p class="decl-doc">A rectangle of pixels in RGBA, eight bits per channel, straight alpha, first row at the top. This is what a renderer produces and what the host puts on screen; each backend converts it to its own byte order on the way.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::at(Self, Int32, Int32) -&gt; Rgba</pre>
+            <p class="decl-doc">The colour at a pixel, or transparent black outside the frame, so a reader that samples around an edge does not have to clamp itself.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::fill(Self, Rgba) -&gt; Unit</pre>
+            <p class="decl-doc">Paint every pixel of the frame.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::fill_rect(Self, Int32, Int32, Int32, Int32, Rgba) -&gt; Unit</pre>
+            <p class="decl-doc">Paint a rectangle, clipped to the frame.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::from_host_order(Int32, Int32, Int32, FixedArray[Byte], blue_first? : Bool, top_down? : Bool) -&gt; Self</pre>
+            <p class="decl-doc">Read a buffer a platform produced into a frame. The inverse of [`Frame::to_host_order`]: `stride` is the row length in bytes, which is usually `4 * width` but need not be, because platforms pad their rows. `blue_first` and `top_down` describe the buffer.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::from_rgba(Int32, Int32, FixedArray[Byte]) -&gt; Self</pre>
+            <p class="decl-doc">A frame that takes over an existing buffer of RGBA bytes. # Panics If the buffer is not exactly `4 * width * height` bytes long.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::get(Self, Int32, Int32) -&gt; Rgba</pre>
+            <p class="decl-doc">The colour at a pixel. # Panics If the pixel is outside the frame.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::is_empty(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Whether the frame has no pixels at all.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::new(Int32, Int32) -&gt; Self</pre>
+            <p class="decl-doc">An empty frame of the given size, every pixel transparent. A size that is not positive gives a zero-sized frame rather than an error: a window being resized or hidden passes through such sizes, and a renderer should be able to keep running.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::set(Self, Int32, Int32, Rgba) -&gt; Unit</pre>
+            <p class="decl-doc">Paint a pixel, replacing what is there.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Frame::to_host_order(Self, blue_first? : Bool, premultiply? : Bool, top_down? : Bool) -&gt; FixedArray[Byte]</pre>
+            <p class="decl-doc">The frame's bytes in the order a platform wants them. `blue_first` swaps red and blue, which is what the desktops want. `premultiply` multiplies the colour channels by the alpha, which is what Wayland and CoreGraphics expect; a host that stores the buffer as it is given wants straight alpha. `top_down` puts the first row at the top, as the frame has it; a platform that numbers rows from the bottom passes `false`.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Gesture {
+  Magnify(Double)
+  Rotate(Double)
+}</pre>
+            <p class="decl-doc">A two-finger gesture on a trackpad.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Ime {
+  Enabled
+  Preedit(String, cursor~ : Int32, anchor~ : Int32)
+  Commit(String)
+  Disabled
+}</pre>
+            <p class="decl-doc">The state of text composition through an input method, for languages whose typing goes through a candidate window.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Key {
+  Unknown(Int32)
+  A
+  B
+  C
+  D
+  E
+  F
+  G
+  H
+  I
+  J
+  K
+  L
+  M
+  N
+  O
+  P
+  Q
+  R
+  S
+  T
+  U
+  V
+  W
+  X
+  Y
+  Z
+  Digit0
+  Digit1
+  Digit2
+  Digit3
+  Digit4
+  Digit5
+  Digit6
+  Digit7
+  Digit8
+  Digit9
+  Minus
+  Equal
+  BracketLeft
+  BracketRight
+  Backslash
+  Semicolon
+  Quote
+  Backquote
+  Comma
+  Period
+  Slash
+  Escape
+  Enter
+  Tab
+  Space
+  Backspace
+  Delete
+  Insert
+  Home
+  End
+  PageUp
+  PageDown
+  Left
+  Right
+  Up
+  Down
+  ShiftLeft
+  ShiftRight
+  ControlLeft
+  ControlRight
+  AltLeft
+  AltRight
+  MetaLeft
+  MetaRight
+  CapsLock
+  NumLock
+  ScrollLock
+  Fn
+  F1
+  F2
+  F3
+  F4
+  F5
+  F6
+  F7
+  F8
+  F9
+  F10
+  F11
+  F12
+  F13
+  F14
+  F15
+  F16
+  F17
+  F18
+  F19
+  F20
+  F21
+  F22
+  F23
+  F24
+  Numpad0
+  Numpad1
+  Numpad2
+  Numpad3
+  Numpad4
+  Numpad5
+  Numpad6
+  Numpad7
+  Numpad8
+  Numpad9
+  NumpadAdd
+  NumpadSubtract
+  NumpadMultiply
+  NumpadDivide
+  NumpadDecimal
+  NumpadEnter
+  PrintScreen
+  Pause
+  ContextMenu
+}</pre>
+            <p class="decl-doc">The physical key that produced an event, named after its position on a US ANSI layout and independent of what the current layout prints on it. Text arrives separately as [`Event::Text`], so typing follows the layout while shortcuts can be bound to a key. Every platform names the same key differently: a virtual-key code on Windows, a keysym on X11 and Wayland, a virtual key code on macOS. The three mappers in this package (`Key::from_windows`, `Key::from_keysym`, `Key::from_cocoa`) turn each into one of these, and a backend author can use them without depending on a host.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Key::from_cocoa(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The key a macOS virtual key code names. The codes are the ones the ANSI keyboard reports and do not follow the letters, so this table is the only place the order appears: a host that forwards `NSEvent.keyCode` unchanged gets a physical key out of it, and the character the layout actually produced comes from the event's text.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Key::from_keysym(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The key an X11 keysym names, which is also what Wayland reports once the keyboard layout is applied. A shifted character names the key it was typed on, so `!` is `Digit1` and `(` is `Digit9`: a shortcut bound to a key keeps working on every layout, and the character itself arrives as [`Event::Text`].</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Key::from_platform(Platform, Int32) -&gt; Self</pre>
+            <p class="decl-doc">The key a platform's own code names, in whichever vocabulary that platform speaks: a virtual-key code on Windows, a keysym on X11 and Wayland, a virtual key code on macOS. A code for a key this library does not name becomes [`Key::Unknown`] carrying the code, so an application can still tell one apart from another.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Key::from_windows(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The key a Windows virtual-key code names. Windows puts the sided modifiers in codes of their own and keeps the unsided ones for the left key, so `VK_SHIFT` is the left shift and `VK_LSHIFT` says so twice. Codes the platform reserves and never sends are left out rather than guessed at.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Key::name(Self) -&gt; String</pre>
+            <p class="decl-doc">The name a key is written with, for a shortcut editor or a log: the letter or digit it sits on, the word for a named key, and nothing for one this package has no name for.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) struct KeyEvent {
+  key : Key
+  repeat : Bool
+  modifiers : Modifiers
+}</pre>
+            <p class="decl-doc">One press or release of a key, as the host saw it.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Modifiers {
+  shift : Bool
+  control : Bool
+  alt : Bool
+  meta : Bool
+  caps_lock : Bool
+  num_lock : Bool
+}</pre>
+            <p class="decl-doc">The modifier keys held while an event happened. `meta` is the key the platform puts next to the space bar and uses for its own shortcuts: Windows on Windows and Linux, Command on macOS.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Modifiers::from_bits(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The modifiers a host reported as a bit set: shift, control, alt, meta, caps lock and num lock in that order, each bit one of them.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Modifiers::is_empty(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Whether anything that changes the meaning of a key is held.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Modifiers::to_bits(Self) -&gt; Int32</pre>
+            <p class="decl-doc">The same set of modifiers as the bits [`Modifiers::from_bits`] reads.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum MouseButton {
+  Left
+  Right
+  Middle
+  Back
+  Forward
+  Other(Int32)
+}</pre>
+            <p class="decl-doc">A mouse button, numbered the way the platforms number them and named the way a desktop names them.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Platform {
+  Windows
+  Macos
+  X11
+  Wayland
+  Other
+}</pre>
+            <p class="decl-doc">The desktop whose native codes an event carries. A host that writes its own backend needs it only to pick the right key mapper; a consumer never does.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Platform::from_code(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The desktop belonging to a number a host reported.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Rgba {
+  r : UInt32
+  g : UInt32
+  b : UInt32
+  a : UInt32
+}</pre>
+            <p class="decl-doc">A colour with straight (not premultiplied) alpha, each channel from 0 to 255.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Rgba::new(Int32, Int32, Int32, Int32) -&gt; Self</pre>
+            <p class="decl-doc">A colour from four channels, each taken modulo 256.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn Rgba::solid(Int32, Int32, Int32) -&gt; Self</pre>
+            <p class="decl-doc">A colour that hides whatever is behind it.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Side {
+  Left
+  Right
+}</pre>
+            <p class="decl-doc">Which of the two keys of a pair was pressed, for backends that report a modifier without saying which side.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Surface {
+  kind : SurfaceKind
+  first : UInt64
+  second : UInt64
+}</pre>
+            <p class="decl-doc">The native object a GPU surface attaches to. A window is drawn into by the host, but a GPU backend needs the object behind it: a `wl_surface`, an X11 window with its display, an `NSView`, a `HWND`. `first` and `second` hold them in the order the family documents, and a backend that has nothing to hand out reports [`SurfaceKind::None`].</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum SurfaceKind {
+  None
+  Win32
+  Cocoa
+  X11
+  Wayland
+}</pre>
+            <p class="decl-doc">Which family of native objects [`Surface`] carries, so a GPU backend can tell what it was handed.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) struct WheelDelta {
+  x : Double
+  y : Double
+  unit : WheelUnit
+}</pre>
+            <p class="decl-doc">One turn of a wheel or one flick of a trackpad, in both axes.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) enum WheelUnit {
+  Line
+  Pixel
+}</pre>
+            <p class="decl-doc">How a wheel reports its distance. A line is one notch of a classic wheel and is turned into pixels by the consumer, which is the only place that knows the size of the content being scrolled.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) struct WindowConfig {
+  title : String
+  width : Int32
+  height : Int32
+  min_width : Int32
+  min_height : Int32
+  resizable : Bool
+  decorations : Bool
+  transparent : Bool
+  visible : Bool
+  high_dpi : Bool
+  app_id : String
+}</pre>
+            <p class="decl-doc">How a window is to be created. Sizes are logical pixels: what a layout asks for, before the screen's scale factor turns it into the pixels a frame is drawn in. A host that is asked for a size the platform will not grant — smaller than the minimum, larger than the screen — gets the closest size it can and reports it with [`Event::Resized`].</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub(all) struct WindowId {
+  value : Int32
+}</pre>
+            <p class="decl-doc">The name of a window inside an application. Handles stay valid until the window is closed, and a closed window's number is never handed out again.</p>
+          </div>
+        </section>
+        <section class="meadow-card-sec" data-pkg="moonbitstack/moonapp/surf" id="pkg-surf">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.7rem"><h2 style="margin:0;font-size:1.15rem">moonbitstack/moonapp/surf</h2><span class="leaf-tag" style="margin:0">9 items</span></div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn blit_rgba_to_frame(Array[Byte], Int32, Int32) -&gt; @moonapp.Frame</pre>
+            <p class="decl-doc">Copy an RGBA byte array (e.g. from `moongfx/surf`) into a `moonapp.Frame`.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn from_moonsurf_cursor(@spec.Cursor) -&gt; @moonapp.Cursor</pre>
+            <p class="decl-doc">Map a `moonsurf` cursor shape to a native `moonapp` `Cursor`.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_key(@moonapp.Key) -&gt; @spec.Key</pre>
+            <p class="decl-doc">Convert a `moonapp` key code to a `moonsurf` `Key`.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_mods(@moonapp.Modifiers) -&gt; @spec.Modifiers</pre>
+            <p class="decl-doc">Convert `moonapp` modifiers into `moonsurf` `Modifiers`.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub struct EventBridge {
+  mut viewport : @spec.Viewport
+  mut pointer_x : Double
+  mut pointer_y : Double
+  mut mods : @spec.Modifiers
+}</pre>
+            <p class="decl-doc">Stateful translator from native `moonapp` window events to `moonsurf` `RawInput`.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::feed(Self, Array[@moonapp.Event], now? : Double, dt? : Double) -&gt; @spec.RawInput</pre>
+            <p class="decl-doc">Convert a batch of `moonapp` events into a `moonsurf` `RawInput`.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::new(@spec.Viewport) -&gt; Self</pre>
+            <p class="decl-doc">Create an `EventBridge` initialized with a starting `Viewport`.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::translate(Self, @moonapp.Event) -&gt; @spec.Event?</pre>
+            <p class="decl-doc">Translate a single `moonapp` `Event` into a `moonsurf` `Event`, updating bridge state.</p>
+          </div>
+          <div class="decl-leaf">
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::viewport(Self) -&gt; @spec.Viewport</pre>
+            <p class="decl-doc">Return the latest tracked `Viewport`.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="meadow-footer">
+      <span>moonapp · v0.1.0 · Apache-2.0</span>
+      <div class="meadow-footer-links">
+        <a href="./" data-en="Meadow" data-zh="晴野视窗">Meadow</a>
+        <a href="./guide.html" data-en="Sketchbook Guide" data-zh="绘本指南">Sketchbook Guide</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonapp">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonapp">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

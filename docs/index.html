@@ -1,77 +1,272 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>moonapp</title>
+  <title>moonapp — Native Desktop Windows &amp; Event Loop for MoonBit</title>
+  <meta name="description" content="Zero-dependency native desktop windows, HiDPI scaling, IME input, and moonsurf event bridging across Win32, macOS AppKit, Wayland, and X11." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/meadow.css" />
+  <script src="./scripts/meadow.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar hand-box">
-      <a class="brand" href="#">
-        <img src="./assets/logo.svg" alt="moonapp" />
-        <span>moonapp</span>
+  <header class="sketch-header">
+    <div class="sketch-header-inner">
+      <a class="meadow-brand" href="./" aria-label="moonapp home">
+        <img src="./assets/logo.svg" alt="" width="32" height="32" />
+        <span class="meadow-brand-word">moonapp</span>
       </a>
-      <div class="controls">
-        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
-        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
-        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
-        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
-        <button class="pill" data-lang-btn="zh">中文</button>
-        <button class="pill" data-lang-btn="en">EN</button>
+      <nav class="meadow-nav" aria-label="Primary">
+        <a href="./" aria-current="page" data-en="Meadow" data-zh="晴野视窗">Meadow</a>
+        <a href="./guide.html" data-en="Sketchbook Guide" data-zh="绘本指南">Sketchbook Guide</a>
+        <a href="./api.html" data-en="API Index" data-zh="接口手帐">API Index</a>
+      </nav>
+      <div class="meadow-ctls">
+        <button class="ink-btn" id="m-theme-trigger" type="button" aria-label="Atmosphere mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.3" fill="currentColor"/></svg>
+          <span id="m-theme-label">Auto</span>
+        </button>
+        <div class="meadow-pop" id="meadow-pop" role="dialog" aria-label="Atmosphere and timezone">
+          <div class="m-pop-lbl" data-en="Atmosphere" data-zh="晴夜四态">Atmosphere</div>
+          <div class="m-pop-grid">
+            <button class="m-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="m-opt" type="button" data-theme-opt="light" data-en="Meadow" data-zh="晴野昼色">Meadow</button>
+            <button class="m-opt" type="button" data-theme-opt="dark" data-en="Firefly" data-zh="萤火夏夜">Firefly</button>
+            <button class="m-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时轮转">Timed</button>
+          </div>
+          <div class="m-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="m-tz" id="m-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="ink-btn" id="lang-toggle" type="button">中文</button>
+        <a class="ink-btn" href="https://github.com/moonbitstack/moonapp" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="hero hand-box">
-      <div>
-        <h1>moonapp</h1>
-        <p data-zh="跨平台原生桌面窗口与事件循环标准层：Win32、AppKit、X11、Wayland 原生视窗、HiDPI 缩放、IME 组合输入与 moonsurf/surf 桥接。" data-en="Cross-platform native windowing & event loop: Win32, AppKit, X11, Wayland, HiDPI, IME, and moonsurf/surf bridge.">跨平台原生桌面窗口与事件循环标准层：Win32、AppKit、X11、Wayland 原生视窗、HiDPI 缩放、IME 组合输入与 moonsurf/surf 桥接。</p>
-        <div class="stats">
-          <span class="stat"><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
-          <span class="stat"><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
-          <span class="stat"><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+  <main class="storybook-shell">
+    <!-- Hand-Drawn Ghibli / Luo Xiaohei Camphor Tree, Mossy Stone Steps & Paddy Meadow (Ref Image 3) -->
+    <section class="scenic-panorama">
+      <svg class="ghibli-scene-svg" viewBox="0 0 1200 370" role="img" aria-label="Hand-painted countryside camphor tree, mossy stone steps, cottages, and tranquil paddy water">
+        <defs>
+          <filter id="brush-ink" x="-2%" y="-2%" width="104%" height="104%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <!-- Sky & Misty Sage Mountains -->
+        <rect class="scene-sky" width="1200" height="370" fill="#eef5dd"/>
+        <path class="scene-far-hill" d="M0 218 Q180 120 420 185 T880 148 Q1060 92 1200 118 V275 H0 Z" fill="#a8c9ac"/>
+        <path class="scene-mid-hill" d="M0 238 Q260 186 580 218 T1200 196 V285 H0 Z" fill="#8fb792"/>
+
+        <!-- Distant Country Cottages (Left & Right, matching Ref Image 3) -->
+        <g filter="url(#brush-ink)" stroke="#3b4d2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Left Cottage -->
+          <polygon points="132,208 168,186 226,186 202,208" fill="#5e765a"/>
+          <rect x="142" y="208" width="76" height="28" fill="#dce7cc"/>
+          <rect class="scene-cottage-win" x="156" y="215" width="12" height="10" fill="#596d49"/>
+          <rect class="scene-cottage-win" x="188" y="215" width="12" height="10" fill="#596d49"/>
+          <!-- Right Courtyard Cottage -->
+          <polygon points="1028,202 1068,176 1148,182 1118,206" fill="#5a7357"/>
+          <polygon points="1038,202 1138,204 1138,238 1038,238" fill="#dde8cd"/>
+          <rect x="942" y="216" width="96" height="22" fill="#d4e1c3"/>
+          <rect class="scene-cottage-win" x="1064" y="214" width="14" height="14" fill="#5a704a"/>
+          <rect class="scene-cottage-win" x="1098" y="212" width="12" height="24" fill="#5a704a"/>
+        </g>
+
+        <!-- Giant Camphor Tree Trunk & Branches -->
+        <g filter="url(#brush-ink)" stroke="#384a26" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M352 198 C328 158 232 132 146 98 L166 90 C252 122 332 142 356 164 L344 92 L386 88 L398 158 L446 86 L468 92 L434 168 C482 146 538 134 592 112 L602 126 C536 154 476 174 446 198 Z" fill="#989758"/>
+
+          <!-- Billowy Cel-Shaded Camphor Tree Canopy -->
+          <path d="M44 12 C18 48 32 98 86 118 C118 142 178 144 218 126 C268 148 342 146 392 122 C448 148 532 146 588 124 C638 144 714 146 768 118 C824 132 894 114 918 76 C948 52 942 14 906 0 H52 Z" fill="#6f9238"/>
+          <!-- Sunlit Upper Leaf Billows -->
+          <path d="M78 0 C64 38 92 78 152 88 C198 108 268 102 312 78 C368 102 452 98 504 72 C566 98 656 96 712 68 C772 86 848 72 882 32 C898 16 900 4 894 0 Z" fill="#89ad45"/>
+          <!-- Organic inner leaf contour accents -->
+          <path d="M168 62 C186 78 224 82 248 66 M372 54 C398 72 442 70 466 52 M612 58 C642 76 688 72 714 52 M782 68 C806 82 838 78 854 58" fill="none" stroke="#384a26" stroke-width="2.6"/>
+        </g>
+
+        <!-- Moss-Dappled Stone Terrace & Stone Steps (Ref Image 3 Centerpiece) -->
+        <g filter="url(#brush-ink)" stroke="#3a4c28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Sloped mossy stone mound -->
+          <polygon points="184,274 268,196 638,196 724,274" fill="#a8bd9f"/>
+          <!-- Moss patches on stone masonry -->
+          <path d="M268 196 L356 196 L342 222 L242 222 Z" fill="#82a34b" stroke="none"/>
+          <path d="M412 198 L496 198 L528 242 L456 242 Z" fill="#7fa049" stroke="none"/>
+          <!-- Stone culvert arch on left slope -->
+          <polygon points="248,274 304,228 412,228 468,274" fill="#92ab8b"/>
+          <polygon points="282,274 316,242 402,242 436,274" fill="#7f9c78"/>
+          <!-- Right Stone Staircase & Balustrades -->
+          <polygon points="496,196 638,196 724,274 582,274" fill="#cbd7c2"/>
+          <line x1="514" y1="212" x2="656" y2="212"/>
+          <line x1="532" y1="228" x2="674" y2="228"/>
+          <line x1="550" y1="244" x2="692" y2="244"/>
+          <line x1="566" y1="260" x2="708" y2="260"/>
+          <polygon points="484,196 502,196 588,274 568,274" fill="#dce5d3"/>
+          <polygon points="628,196 646,196 732,274 714,274" fill="#b7c8ae"/>
+        </g>
+
+        <!-- Tranquil Paddy Water & Foreground Lush Grass Banks -->
+        <rect class="scene-water" x="0" y="274" width="1200" height="96" fill="#96c194"/>
+        <path d="M460 318 Q680 304 920 316 T1200 324 V370 H420 Z" fill="#b8d6b3" opacity="0.65"/>
+        <g filter="url(#brush-ink)" fill="#7ea346" stroke="#364824" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 286 Q90 264 190 278 T420 276 Q580 266 780 280 T1200 274 V304 Q940 314 640 302 T0 312 Z"/>
+          <path d="M0 342 Q120 318 260 338 T580 352 Q720 322 890 340 T1200 334 V370 H0 Z" fill="#8aad49"/>
+        </g>
+
+        <!-- Summer Night Fireflies (visible in Dark Mode) -->
+        <g class="firefly-group" fill="#ffe066">
+          <circle cx="220" cy="156" r="3.5"/><circle cx="490" cy="142" r="4"/><circle cx="760" cy="168" r="3"/>
+          <circle cx="640" cy="242" r="3.5"/><circle cx="920" cy="254" r="3"/><circle cx="340" cy="296" r="3.5"/>
+        </g>
+      </svg>
+
+      <div class="panorama-caption">
+        <div>
+          <span class="leaf-tag" data-en="Native Desktop Windowing · Zero Third-Party Toolkits" data-zh="原生桌面视窗与事件循环 · 零第三方窗口库依赖">Native Desktop Windowing · Zero Third-Party Toolkits</span>
+          <h1 class="meadow-h1" data-en="A Quiet Open Window Onto Every Desktop." data-zh="推开一扇原生小窗，通往每一处桌面。">A Quiet Open Window Onto Every Desktop.</h1>
+          <p class="meadow-lede" data-en="moonapp speaks directly to Win32, macOS AppKit, Wayland, and X11: hand it an RGBA pixel buffer, receive normalized physical-pixel coordinates, keyboard scan codes, and composed IME text, or bridge straight into moonsurf." data-zh="moonapp 直连 Win32、macOS AppKit、Wayland 与 X11 系统原生接口：呈递 RGBA 像素帧，收回物理像素坐标、键盘按键与输入法合成文本，并可一键桥接至 moonsurf 统一交互层。">moonapp speaks directly to Win32, macOS AppKit, Wayland, and X11: hand it an RGBA pixel buffer, receive normalized physical-pixel coordinates, keyboard scan codes, and composed IME text, or bridge straight into <code>moonsurf</code>.</p>
+        </div>
+
+        <aside class="sketch-aside">
+          <div class="meadow-install">
+            <code id="install-cmd">moon add moonbitstack/moonapp</code>
+            <button class="meadow-copy" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="复制">Copy</button>
+          </div>
+          <div class="meadow-stats">
+            <div>
+              <strong id="m-ver">v0.1.0</strong>
+              <span data-en="Release" data-zh="版本">Release</span>
+            </div>
+            <div>
+              <strong id="m-pkgs">2</strong>
+              <span data-en="Core + Surf" data-zh="跨端包">Core + Surf</span>
+            </div>
+            <div>
+              <strong>4 Hosts</strong>
+              <span data-en="Win · Mac · WL · X11" data-zh="四桌面宿主">Win · Mac · WL · X11</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live MoonBit Desktop Scale & EventBridge Sketchpad -->
+    <section class="window-sketchpad" id="sketchpad">
+      <div class="sketchpad-top">
+        <div>
+          <span class="leaf-tag" data-en="Live Compiled moonapp Arithmetic &amp; Bridge" data-zh="浏览器实编 moonapp 坐标换算与事件桥">Live Compiled moonapp Arithmetic &amp; Bridge</span>
+          <h2 data-en="HiDPI Physical Scaling &amp; IME Event Sketchpad" data-zh="HiDPI 物理像素缩放与输入法事件写生板">HiDPI Physical Scaling &amp; IME Event Sketchpad</h2>
+        </div>
+        <div class="host-tabs" role="tablist" aria-label="Desktop backends">
+          <button class="host-tab is-active" type="button" data-host="win32" data-dpi="144">Win32 (144 DPI)</button>
+          <button class="host-tab" type="button" data-host="cocoa" data-dpi="192">macOS Retina (2.0x)</button>
+          <button class="host-tab" type="button" data-host="wayland" data-dpi="120">Wayland (1.25x)</button>
+          <button class="host-tab" type="button" data-host="x11" data-dpi="96">X11 (96 DPI)</button>
         </div>
       </div>
-      <div style="text-align:center;">
-        <svg viewBox="0 0 260 165" width="260" height="165" aria-label="Cozy hand-drawn meadow window">
-          <rect x="8" y="8" width="244" height="149" rx="20" fill="#d9e8cb" stroke="#556338" stroke-width="2.5"/>
-          <path d="M10 124 Q130 105 250 124 L250 144 Q250 155 236 155 L24 155 Q10 155 10 144 Z" fill="#9bc078" stroke="#556338" stroke-width="2.2"/>
-          <path d="M52 120 L52 72 Q30 70 30 50 Q32 30 56 30 Q84 28 86 50 Q86 70 64 72 L64 120 Z" fill="#81ab5b" stroke="#556338" stroke-width="2.2"/>
-          <rect x="108" y="34" width="116" height="82" rx="14" fill="#fffaf0" stroke="#556338" stroke-width="2.5"/>
-          <line x1="108" y1="54" x2="224" y2="54" stroke="#556338" stroke-width="2"/>
-          <circle cx="122" cy="44" r="3.5" fill="#e68a5c"/>
-          <circle cx="134" cy="44" r="3.5" fill="#eab354"/>
-          <circle cx="146" cy="44" r="3.5" fill="#73a950"/>
-          <path d="M132 92 Q166 64 200 92" fill="none" stroke="#6a8e4e" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+
+      <div class="sketchpad-split">
+        <div class="mock-os-window" id="mock-window">
+          <div class="mock-titlebar">
+            <span class="traffic-dots"><i style="background:#f28482"></i><i style="background:#f6bd60"></i><i style="background:#84a59d"></i></span>
+            <span id="win-caption">moonapp · 800×500 logical</span>
+          </div>
+          <div class="mock-client-area" id="client-area">
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-soft)" data-en="Move your pointer inside this window frame or type composed text below to run moonapp's scale &amp; moonsurf EventBridge in MoonBit:" data-zh="在此视窗内移动指针或在下方输入合成文本，实时运行 MoonBit 编译的物理像素换算与 EventBridge：">Move your pointer inside this window frame or type composed text below to run moonapp's scale &amp; moonsurf EventBridge in MoonBit:</p>
+            <div class="ime-row">
+              <input class="ime-input" id="ime-input" type="text" value="晴野小窗" maxlength="24" data-placeholder-en="Type IME text..." data-placeholder-zh="输入合成文本…" aria-label="IME text input" />
+            </div>
+          </div>
+        </div>
+
+        <pre class="telemetry-journal" id="app-journal" aria-live="polite"></pre>
       </div>
     </section>
 
-    <section class="grid">
-      <article class="card hand-box">
-        <h3 data-zh="四平台原生视窗" data-en="Four Desktop Hosts">四平台原生视窗</h3>
-        <p data-zh="内置 Win32、Cocoa/AppKit、X11 与 Wayland 驱动，不引入第三方窗口框架。" data-en="Built-in Win32, Cocoa/AppKit, X11, and Wayland hosts with zero external windowing deps.">内置 Win32、Cocoa/AppKit、X11 与 Wayland 驱动，不引入第三方窗口框架。</p>
+    <!-- Storyboard Trio -->
+    <section class="storyboard-trio">
+      <article class="story-cel">
+        <span class="leaf-tag">CEL 01 · NATIVE SEAMS</span>
+        <h3 data-en="Direct OS Protocols" data-zh="直连四大原生桌面协议">Direct OS Protocols</h3>
+        <p data-en="Win32, Cocoa via Objective-C runtime, Wayland, and X11 through minimal C stubs — zero SDL, GLFW, or GTK required." data-zh="通过精简 C 桩直调 Win32、Objective-C AppKit、Wayland 与 X11，不引入任何重型第三方窗口框架。">Win32, Cocoa via Objective-C runtime, Wayland, and X11 through minimal C stubs — zero SDL, GLFW, or GTK required.</p>
       </article>
-      <article class="card hand-box">
-        <h3 data-zh="物理像素与 HiDPI" data-en="HiDPI & Readback">物理像素与 HiDPI</h3>
-        <p data-zh="统一 logical/physical 像素换算、光标形状、剪贴板与 Window::read_back 帧回读。" data-en="Logical/physical pixel scaling, cursors, clipboard, and Window::read_back verification.">统一 logical/physical 像素换算、光标形状、剪贴板与 Window::read_back 帧回读。</p>
+      <article class="story-cel">
+        <span class="leaf-tag">CEL 02 · KEY VS TEXT</span>
+        <h3 data-en="Clean Key &amp; IME Separation" data-zh="物理按键与输入法解耦">Clean Key &amp; IME Separation</h3>
+        <p data-en="KeyDown carries layout-independent key codes for shortcuts; Text and Ime::Preedit/Commit deliver composed Unicode text cleanly." data-zh="KeyDown 提供与键盘布局无关的物理键码供快捷键绑定，Text 与 Ime 则独立呈递输入法预编辑与上屏文本。"><code>KeyDown</code> carries layout-independent key codes for shortcuts; <code>Text</code> and <code>Ime::Preedit</code>/<code>Commit</code> deliver composed Unicode text cleanly.</p>
       </article>
-      <article class="card hand-box">
-        <h3 data-zh="moonsurf 统一桥接" data-en="moonsurf/surf Bridge">moonsurf 统一桥接</h3>
-        <p data-zh="EventBridge 将窗口输入流转为 moonsurf.RawInput，blit_rgba_to_frame 直接上屏。" data-en="EventBridge emits moonsurf.RawInput and blit_rgba_to_frame presents RGBA surfaces.">EventBridge 将窗口输入流转为 moonsurf.RawInput，blit_rgba_to_frame 直接上屏。</p>
+      <article class="story-cel">
+        <span class="leaf-tag">CEL 03 · MOONSURF BRIDGE</span>
+        <h3 data-en="One-Line moonsurf Host" data-zh="一行桥接 moonsurf">One-Line moonsurf Host</h3>
+        <p data-en="EventBridge::feed turns window events into @moonsurf.RawInput while blit_rgba_to_frame puts rendered RGBA buffers straight on screen." data-zh="EventBridge::feed 将桌面事件流转为 @moonsurf.RawInput，blit_rgba_to_frame 将像素缓冲直接上屏。"><code>EventBridge::feed</code> turns window events into <code>@spec.RawInput</code> while <code>blit_rgba_to_frame</code> puts rendered RGBA buffers straight on screen.</p>
       </article>
     </section>
 
-    <section class="workshop hand-box">
-      <h2 data-zh="API 索引" data-en="API Reference">API 索引</h2>
-      <div class="api-controls">
-        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
+    <footer class="meadow-footer">
+      <span>moonapp · Apache-2.0</span>
+      <div class="meadow-footer-links">
+        <a href="./guide.html" data-en="Sketchbook Guide" data-zh="绘本指南">Sketchbook Guide</a>
+        <a href="./api.html" data-en="API Index" data-zh="接口手帐">API Index</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonapp">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonapp">GitHub</a>
       </div>
-      <div id="api-list" class="api-list"></div>
-    </section>
-  </div>
-  <script src="./scripts/site.js"></script>
+    </footer>
+  </main>
+
+  <script type="module">
+    let curHost = "win32";
+    let curDpi = 144;
+    let lx = 240;
+    let ly = 160;
+
+    const journal = document.getElementById("app-journal");
+    const caption = document.getElementById("win-caption");
+    const client = document.getElementById("client-area");
+    const imeIn = document.getElementById("ime-input");
+
+    try {
+      const mod = await import("./engine/moonapp.js");
+      function refresh() {
+        const txt = imeIn ? imeIn.value : "";
+        const res = JSON.parse(mod.inspect_window(curHost, curDpi, lx, ly, txt));
+        if (caption) caption.textContent = `moonapp · 800×500 logical → ${res.physW}×${res.physH} px (${res.scale}x)`;
+        if (journal) {
+          journal.textContent =
+            `Host Backend : ${res.host}\n` +
+            `Scale Factor : ${res.scale}x (${curDpi} DPI)\n` +
+            `Framebuffer  : ${res.physW} × ${res.physH} physical px\n` +
+            `Pointer Pos  : (${Math.round(lx)}, ${Math.round(ly)}) logical → (${res.physX}, ${res.physY}) physical\n` +
+            `IME Channel  : ${res.imeEcho}\n` +
+            `Frame Pixel  : ${res.sampleRgba}\n` +
+            `EventBridge  : ${res.bridgedCount} moonsurf events emitted`;
+        }
+      }
+
+      document.querySelectorAll("[data-host]").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("[data-host]").forEach((x) => x.classList.remove("is-active"));
+          b.classList.add("is-active");
+          curHost = b.dataset.host;
+          curDpi = Number(b.dataset.dpi);
+          refresh();
+        });
+      });
+
+      if (client) {
+        client.addEventListener("pointermove", (e) => {
+          const r = client.getBoundingClientRect();
+          lx = ((e.clientX - r.left) / r.width) * 800;
+          ly = ((e.clientY - r.top) / r.height) * 500;
+          refresh();
+        });
+      }
+      if (imeIn) imeIn.addEventListener("input", refresh);
+      refresh();
+    } catch (_) {
+      if (journal) journal.textContent = "Build docs/engine/moonapp.js to inspect window metrics.";
+    }
+  </script>
 </body>
 </html>

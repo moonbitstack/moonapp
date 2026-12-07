@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sketchbook Guide — moonapp</title>
+  <meta name="description" content="Progressive guide to opening native windows, pumping desktop events, painting RGBA frames, and bridging to moonsurf." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/meadow.css" />
+  <script src="./scripts/meadow.js"></script>
+</head>
+<body>
+  <header class="sketch-header">
+    <div class="sketch-header-inner">
+      <a class="meadow-brand" href="./" aria-label="moonapp home">
+        <img src="./assets/logo.svg" alt="" width="32" height="32" />
+        <span class="meadow-brand-word">moonapp</span>
+      </a>
+      <nav class="meadow-nav" aria-label="Primary">
+        <a href="./" data-en="Meadow" data-zh="晴野视窗">Meadow</a>
+        <a href="./guide.html" aria-current="page" data-en="Sketchbook Guide" data-zh="绘本指南">Sketchbook Guide</a>
+        <a href="./api.html" data-en="API Index" data-zh="接口手帐">API Index</a>
+      </nav>
+      <div class="meadow-ctls">
+        <button class="ink-btn" id="m-theme-trigger" type="button" aria-label="Atmosphere mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.3" fill="currentColor"/></svg>
+          <span id="m-theme-label">Auto</span>
+        </button>
+        <div class="meadow-pop" id="meadow-pop" role="dialog" aria-label="Atmosphere and timezone">
+          <div class="m-pop-lbl" data-en="Atmosphere" data-zh="晴夜四态">Atmosphere</div>
+          <div class="m-pop-grid">
+            <button class="m-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="m-opt" type="button" data-theme-opt="light" data-en="Meadow" data-zh="晴野昼色">Meadow</button>
+            <button class="m-opt" type="button" data-theme-opt="dark" data-en="Firefly" data-zh="萤火夏夜">Firefly</button>
+            <button class="m-opt" type="button" data-theme-opt="scheduled" data-en="Timed" data-zh="按时轮转">Timed</button>
+          </div>
+          <div class="m-pop-lbl" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="m-tz" id="m-tz" aria-label="Timezone"></select>
+        </div>
+        <button class="ink-btn" id="lang-toggle" type="button">中文</button>
+        <a class="ink-btn" href="https://github.com/moonbitstack/moonapp" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="storybook-shell">
+    <section class="meadow-banner">
+      <span class="leaf-tag" data-en="SKETCHBOOK GUIDE" data-zh="原生桌面开发绘本指南">SKETCHBOOK GUIDE</span>
+      <h1 data-en="Frames, Native Windows, and Event Loops" data-zh="像素帧、原生窗口与桌面事件循环">Frames, Native Windows, and Event Loops</h1>
+      <p style="margin:0;color:var(--ink-soft)" data-en="Portable frame and scale logic builds on every target; moonapp/host opens real OS windows on native." data-zh="帧与坐标换算包支持全目标编译；moonapp/host 在原生目标打开真实系统窗口。">Portable frame and scale logic builds on every target; <code>moonapp/host</code> opens real OS windows on native.</p>
+    </section>
+
+    <div class="meadow-cols">
+      <aside class="meadow-toc">
+        <h4 data-en="Chapters" data-zh="目录">Chapters</h4>
+        <a href="#c-frame">1. Portable RGBA Frames</a>
+        <a href="#c-host">2. Opening a Native Window</a>
+        <a href="#c-surf">3. Bridging Into moonsurf</a>
+      </aside>
+
+      <div>
+        <article class="meadow-card-sec" id="c-frame">
+          <span class="leaf-tag">CHAPTER 01</span>
+          <h2 data-en="Portable RGBA Frames &amp; DPI Arithmetic" data-zh="全目标通用的 RGBA 像素帧与 DPI 换算">Portable RGBA Frames &amp; DPI Arithmetic</h2>
+          <p data-en="The root moonapp package compiles everywhere so UI renderers and HiDPI tests run identically in wasm, js, and native." data-zh="根包不依赖系统调用，可在任意编译目标测试像素填充与 DPI 缩放计算。">The root <code>moonapp</code> package compiles everywhere so UI renderers and HiDPI tests run identically in wasm, js, and native.</p>
+          <pre class="meadow-code" data-nocheck>moon add moonbitstack/moonapp</pre>
+          <pre class="meadow-code" data-lang="mbt">test {
+  let frame = @moonapp.Frame::new(64, 48)
+  frame.fill(@moonapp.Rgba::solid(238, 245, 221))
+  frame.fill_rect(8, 8, 24, 16, @moonapp.Rgba::solid(135, 170, 70))
+  assert_eq(frame.get(12, 12).g, 170)
+  assert_eq(@moonapp.scale_from_dpi(144.0), 1.5)
+}</pre>
+        </article>
+
+        <article class="meadow-card-sec" id="c-host">
+          <span class="leaf-tag">CHAPTER 02 · NATIVE</span>
+          <h2 data-en="Opening a Desktop Window &amp; Pumping Events" data-zh="打开原生桌面视窗并轮询事件">Opening a Desktop Window &amp; Pumping Events</h2>
+          <p data-en="On native targets, @host.App::new() connects to Win32, Cocoa, Wayland, or X11 and presents RGBA frames directly." data-zh="在 native 目标上通过 @host.App 打开系统窗口并呈递像素帧。">On native targets, <code>@host.App::new()</code> connects to Win32, Cocoa, Wayland, or X11 and presents RGBA frames directly.</p>
+          <pre class="meadow-code" data-lang="mbt" data-native>fn open_once() -> Unit raise @moonapp.AppError {
+  let app = @host.App::new()
+  let window = app.open()
+  let (w, h) = window.size()
+  let frame = @moonapp.Frame::new(w, h)
+  frame.fill(@moonapp.Rgba::solid(24, 36, 28))
+  window.present(frame)
+  window.close()
+  app.close()
+}</pre>
+        </article>
+
+        <article class="meadow-card-sec" id="c-surf">
+          <span class="leaf-tag">CHAPTER 03</span>
+          <h2 data-en="Bridging Events Into moonsurf" data-zh="将桌面事件桥接至 moonsurf">Bridging Events Into moonsurf</h2>
+          <p data-en="EventBridge translates desktop pointer, keyboard, wheel, and resize events into @moonsurf/spec.RawInput." data-zh="EventBridge 将窗口输入队列一键转换为 @moonsurf/spec.RawInput。"><code>EventBridge</code> translates desktop pointer, keyboard, wheel, and resize events into <code>@spec.RawInput</code>.</p>
+          <pre class="meadow-code" data-lang="mbt">test {
+  let vp = @spec.Viewport::new(800.0, 600.0, dpr=2.0)
+  let bridge = @surf.EventBridge::new(vp)
+  let raw = bridge.feed([
+    @moonapp.PointerMoved(200.0, 120.0),
+    @moonapp.Text("hello"),
+  ])
+  assert_eq(raw.events.length(), 2)
+}</pre>
+        </article>
+      </div>
+    </div>
+
+    <footer class="meadow-footer">
+      <span>moonapp · Apache-2.0</span>
+      <div class="meadow-footer-links">
+        <a href="./" data-en="Meadow" data-zh="晴野视窗">Meadow</a>
+        <a href="./api.html" data-en="API Index" data-zh="接口手帐">API Index</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonapp">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonapp">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

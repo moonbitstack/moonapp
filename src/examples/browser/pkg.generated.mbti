@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonapp/examples/browser"
+
+// Values
+pub fn inspect_window(String, Double, Double, Double, String) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
