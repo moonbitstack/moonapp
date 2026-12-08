@@ -148,10 +148,9 @@ async function openStage() {
       cross.setAttribute("transform", `translate(${(lx / 800) * 528 + 56}, ${(ly / 500) * 306 + 62})`);
     }
     if (pupilL && pupilR) {
-      // the white is 4.5 by 5.0 and the pupil 2.5 by 3.3, so it can travel 2.0
-      // across and 1.7 down; two thirds of that keeps it inside the eye
-      const dx = Math.max(-1, Math.min(1, (lx - 400) / 400)) * 1.3;
-      const dy = Math.max(-1, Math.min(1, (ly - 250) / 250)) * 1.1;
+      // larger expressive eyes allow slightly wider pupil travel without clipping
+      const dx = Math.max(-1, Math.min(1, (lx - 400) / 400)) * 1.8;
+      const dy = Math.max(-1, Math.min(1, (ly - 250) / 250)) * 1.3;
       const shift = `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`;
       pupilL.setAttribute("transform", shift);
       pupilR.setAttribute("transform", shift);
