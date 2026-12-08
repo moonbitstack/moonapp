@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
         const was = button.textContent;
-        button.textContent = ROOT.dataset.lang === "zh" ? "已抄" : "Copied";
+        button.textContent = ROOT.dataset.lang === "zh" ? "已复制" : "Copied";
         setTimeout(() => { button.textContent = was; }, 1400);
       } catch (_) {}
     });
@@ -374,7 +374,8 @@ document.addEventListener("keydown", (event) => {
 });
 
 const params = new URLSearchParams(location.search);
-if (params.get("tone")) sessionStorage.setItem(KEY_TONE, params.get("tone"));
+const toneParam = params.get("tone") || params.get("theme");
+if (toneParam) sessionStorage.setItem(KEY_TONE, toneParam);
 if (params.get("lang")) sessionStorage.setItem(KEY_LANG, params.get("lang"));
 ROOT.dataset.mode = sessionStorage.getItem(KEY_TONE) || "system";
 ROOT.dataset.tone = toneOf(ROOT.dataset.mode, sessionStorage.getItem(KEY_ZONE) || browserZone());

@@ -26,6 +26,8 @@
   --ink: #33421f;
   --ink-2: #55663c;
   --ink-3: #7f8e69;
+  --stroke: #33421f;
+  --stroke-soft: rgba(51, 66, 31, 0.34);
   --warm: #f3c766;
   --warm-2: #e8a64a;
   --firefly: #ffe08a;
@@ -80,6 +82,8 @@ html[data-tone="night"] {
   --ink: #e9f1df;
   --ink-2: #b9cbaa;
   --ink-3: #849a77;
+  --stroke: #4c664a;
+  --stroke-soft: rgba(147, 171, 125, 0.34);
   --warm: #f7c76b;
   --warm-2: #d99a3c;
   --firefly: #ffe9a8;
@@ -225,8 +229,8 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   position: absolute;
   left: -2%;
   right: -4%;
-  bottom: -0.22em;
-  height: 0.34em;
+  bottom: 0.02em;
+  height: 0.24em;
   background: currentColor;
   opacity: 0.22;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C34 4 62 9 96 6 130 3 164 8 198 5L197 9C160 12 128 7 96 10 60 13 30 11 2 11Z' fill='%23000'/%3E%3C/svg%3E");
@@ -259,16 +263,16 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 /* the branch the tags hang from, drawn once and stretched across the top */
 .bough-branch {
   position: absolute;
-  left: 22%;
-  right: 14%;
+  left: 20%;
+  right: 20%;
   top: 0;
   height: 54px;
   pointer-events: none;
   z-index: 0;
 }
 .bough-branch svg { width: 100%; height: 100%; display: block; }
-.bough-branch .br-wood { fill: var(--paper-3); stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
-.bough-branch .br-leaf { fill: var(--meadow-2); stroke: var(--ink); stroke-width: 1.6; }
+.bough-branch .br-wood { fill: var(--paper-3); stroke: var(--stroke); stroke-width: 2.2; stroke-linejoin: round; }
+.bough-branch .br-leaf { fill: var(--meadow-2); stroke: var(--stroke); stroke-width: 1.6; }
 
 .bough-inner {
   position: relative;
@@ -304,9 +308,9 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   color: var(--ink-2);
   background:
     linear-gradient(178deg, color-mix(in srgb, var(--warm) 12%, var(--paper-2)), var(--paper-3));
-  border: var(--edge) solid var(--ink);
+  border: var(--edge) solid var(--stroke);
   border-radius: 9px 12px 10px 13px / 12px 9px 13px 10px;
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--stroke) 22%, transparent);
   transform-origin: 50% -22px;
   animation: swing 9s ease-in-out infinite;
 }
@@ -332,7 +336,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   margin-left: -3px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, var(--warm), var(--warm-2));
-  border: 1.4px solid var(--ink);
+  border: 1.4px solid var(--stroke);
 }
 .tag:hover { color: var(--ink); transform: translateY(2px); }
 .tag .grain {
@@ -347,7 +351,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   color: var(--ink);
   background: linear-gradient(178deg, var(--meadow-2), var(--meadow));
   animation-play-state: paused;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent), 0 0 22px color-mix(in srgb, var(--warm) 35%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--stroke) 38%, transparent);
 }
 
 /* Tools: pebbles with a drawn rim. */
@@ -363,11 +367,11 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   font-weight: 800;
   color: var(--ink);
   background: linear-gradient(176deg, var(--paper), var(--paper-2));
-  border: var(--edge) solid var(--ink);
+  border: var(--edge) solid var(--stroke);
   border-radius: 16px 13px 17px 14px / 14px 17px 13px 16px;
   padding: 0.34rem 0.7rem 0.38rem;
   cursor: pointer;
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 20%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--stroke) 24%, transparent);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .pebble:hover { transform: translateY(1px) rotate(-0.8deg); box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 24%, transparent); }
@@ -383,7 +387,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   width: min(286px, calc(100vw - 2rem));
   padding: 1rem 1.05rem 1.1rem;
   background: var(--paper);
-  border: var(--edge) solid var(--ink);
+  border: var(--edge) solid var(--stroke);
   border-radius: 20px 15px 22px 17px / 16px 21px 15px 20px;
   box-shadow: 0 18px 34px rgb(var(--shadow) / 0.26);
   display: none;
@@ -419,6 +423,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 
 /* --- seams: a verge, a wall, a hedge, a stream between chapters ----------- */
 .seam { display: block; width: 100%; height: clamp(46px, 5.4vw, 78px); margin: 0; line-height: 0; }
+.hero + .seam { margin-top: -12px; position: relative; z-index: 1; }
 .seam svg { display: block; width: 100%; height: 100%; }
 .seam .s-grass { fill: var(--meadow); }
 .seam .s-grass-lite { fill: var(--meadow-2); }
@@ -426,7 +431,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 .seam .s-stone { fill: var(--stone); }
 .seam .s-stone-2 { fill: var(--stone-2); }
 .seam .s-water { fill: var(--water); }
-.seam .s-ink { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.seam .s-ink { fill: none; stroke: var(--stroke); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
 .seam .s-tuft { fill: none; stroke: var(--meadow-3); stroke-width: 2.4; stroke-linecap: round; }
 .seam .s-moss { fill: var(--moss); }
 .seam--flip { transform: scaleX(-1); }
@@ -447,8 +452,8 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   position: relative;
   width: min(1200px, 100% - 3rem);
   margin-inline: auto;
-  min-height: clamp(560px, 82vh, 880px);
-  padding: clamp(2.2rem, 5vw, 3.6rem) 0 clamp(2rem, 5vw, 3rem);
+  min-height: clamp(600px, 82vh, 840px);
+  padding: clamp(1.3rem, 2.8vw, 2.2rem) 0 clamp(2rem, 4.5vw, 3rem);
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   grid-template-areas: "stones copy";
@@ -459,7 +464,9 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   grid-area: copy;
   position: relative;
   align-self: start;
-  padding: clamp(1.1rem, 2.4vw, 1.7rem) clamp(1.2rem, 2.6vw, 2rem) clamp(1.3rem, 2.6vw, 1.9rem);
+  justify-self: end;
+  max-width: min(33.5rem, 100%);
+  padding: clamp(0.95rem, 2vw, 1.45rem) clamp(1.1rem, 2.2vw, 1.65rem);
 }
 /* The words are printed on a sheet laid over the meadow, with a torn bottom
    edge and a hand-set tilt: a colour block to read against, not a panel. */
@@ -469,7 +476,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   inset: 0;
   z-index: -1;
   background: linear-gradient(177deg, color-mix(in srgb, var(--paper) 92%, var(--warm)) 0%, var(--paper) 44%, var(--paper-2) 100%);
-  border: 1.4px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border: 1.4px solid color-mix(in srgb, var(--stroke) 22%, transparent);
   border-radius: 8px 13px 10px 14px / 13px 8px 14px 10px;
   box-shadow: 0 18px 34px rgb(var(--shadow) / 0.18);
   transform: rotate(-0.55deg);
@@ -480,8 +487,8 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   pointer-events: none;
 }
 .hero .eyebrow { font-size: 0.68rem; letter-spacing: 0.13em; color: color-mix(in srgb, var(--ink) 88%, transparent); text-shadow: 0 0 10px color-mix(in srgb, var(--sky) 78%, transparent), 0 0 3px color-mix(in srgb, var(--sky) 60%, transparent); }
-.hero-copy h1 { margin-bottom: 1rem; }
-.hero-copy .lede { margin-bottom: 1.4rem; }
+.hero-copy h1 { margin-bottom: 0.85rem; }
+.hero-copy .lede { margin-bottom: 1.2rem; }
 .hero-stones { grid-area: stones; align-self: end; }
 
 /* the install plaque: a board nailed to the terrace wall */
@@ -492,9 +499,9 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   gap: 0.75rem;
   padding: 0.62rem 0.75rem 0.62rem 1.05rem;
   background: linear-gradient(179deg, color-mix(in srgb, var(--warm) 16%, var(--paper-2)), var(--paper-3));
-  border: var(--edge) solid var(--ink);
+  border: var(--edge) solid var(--stroke);
   border-radius: 8px 11px 9px 12px / 11px 8px 12px 9px;
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--ink) 22%, transparent), 0 10px 22px rgb(var(--shadow) / 0.18);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--stroke) 26%, transparent), 0 10px 22px rgb(var(--shadow) / 0.18);
   transform: rotate(-0.7deg);
   max-width: 100%;
 }
@@ -513,19 +520,22 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 .plaque code { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink); overflow-wrap: anywhere; }
 .copy-seal {
   flex: none;
-  width: 30px;
-  height: 30px;
-  display: grid;
+  width: auto;
+  min-width: 54px;
+  height: 28px;
+  padding: 0 0.68rem;
+  display: inline-grid;
   place-items: center;
   font-family: var(--font-text);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--ink);
   background: var(--meadow-2);
-  border: 1.8px solid var(--ink);
-  border-radius: 48% 52% 51% 49% / 52% 48% 50% 50%;
+  border: 1.8px solid var(--stroke);
+  border-radius: 13px 11px 14px 10px / 11px 14px 10px 13px;
   cursor: pointer;
 }
 .copy-seal:hover { background: var(--warm); }
@@ -538,10 +548,10 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   padding: 0.6rem 0.9rem 0.66rem;
   background:
     linear-gradient(170deg, color-mix(in srgb, var(--stone) 88%, var(--paper)) 0%, var(--stone-2) 58%, var(--stone-3) 100%);
-  border: var(--edge) solid var(--ink);
+  border: var(--edge) solid var(--stroke);
   border-radius: 26px 20px 22px 18px / 18px 22px 16px 20px;
   text-align: center;
-  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--paper) 42%, transparent), inset 0 -7px 12px color-mix(in srgb, var(--ink) 12%, transparent), 0 4px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--paper) 42%, transparent), inset 0 -7px 12px color-mix(in srgb, var(--stroke) 16%, transparent), 0 4px 0 color-mix(in srgb, var(--stroke) 22%, transparent);
 }
 .stones li::after {
   content: "";
@@ -605,16 +615,17 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   position: relative;
   padding: 1.15rem 1.25rem 1.2rem;
   background: var(--paper);
-  border: var(--edge) solid var(--ink);
+  border: var(--edge) solid var(--stroke);
   border-radius: 22px 17px 24px 19px / 18px 23px 17px 22px;
 }
 .relay-stop::after {
   content: "";
   position: absolute;
-  inset: -5px -4px -6px -3px;
-  border: 1.2px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  inset: -3px;
+  border: 1.2px solid color-mix(in srgb, var(--stroke) 36%, transparent);
   border-radius: 24px 19px 26px 21px / 20px 25px 19px 24px;
-  transform: rotate(0.4deg);
+  transform: rotate(0.25deg);
+  opacity: 0.55;
   pointer-events: none;
 }
 .relay-stop h3 { margin-bottom: 0.3rem; }
@@ -623,7 +634,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 .relay-win { display: flex; gap: 4px; margin-bottom: 0.8rem; }
 .relay-win i {
   width: 26px; height: 19px;
-  border: 1.8px solid var(--ink);
+  border: 1.8px solid var(--stroke);
   border-radius: 4px 3px 5px 3px;
   background: linear-gradient(160deg, var(--sky), var(--sky-2));
   position: relative;
@@ -669,14 +680,14 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 }
 .window:focus-visible { outline: 3px solid var(--warm-2); outline-offset: 6px; border-radius: 14px; }
 .window svg { display: block; width: 100%; height: auto; overflow: visible; }
-.win-frame { fill: var(--stone); stroke: var(--ink); stroke-width: 3; }
-.win-frame-in { fill: var(--paper-2); stroke: var(--ink); stroke-width: 2.2; }
+.win-frame { fill: var(--stone); stroke: var(--stroke); stroke-width: 3; }
+.win-frame-in { fill: var(--paper-2); stroke: var(--stroke); stroke-width: 2.2; }
 .win-glass { fill: var(--sky); }
 .win-glass--night { fill: var(--sky-2); }
 .win-hill { fill: var(--meadow); }
 .win-hill-2 { fill: var(--meadow-2); }
 .win-sun { fill: var(--warm); opacity: 0.55; }
-.win-muntin { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+.win-muntin { stroke: var(--stroke); stroke-width: 3.2; stroke-linecap: round; }
 .win-pixel { fill: var(--warm-2); }
 .win-cross { stroke: var(--warm-2); stroke-width: 2; stroke-dasharray: 5 6; opacity: 0.9; }
 /* the view outside the glass: pale sky, a treeline, a cottage with smoke */
@@ -701,7 +712,7 @@ html[data-tone="night"] .win-cottage .wc-win { fill: var(--warm); }
 .win-flowers circle { fill: var(--warm); }
 .win-stars circle { fill: var(--paper); opacity: 0; }
 html[data-tone="night"] .win-stars circle { opacity: 0.9; }
-.win-sill { fill: var(--stone-2); stroke: var(--ink); stroke-width: 2.6; }
+.win-sill { fill: var(--stone-2); stroke: var(--stroke); stroke-width: 2.6; }
 .win-tiles { opacity: 0; transition: opacity 0.25s ease; }
 .window.is-probing .win-tiles { opacity: 0.55; }
 .win-grid line { stroke: var(--ink); stroke-width: 0.7; opacity: 0.4; }
@@ -711,9 +722,9 @@ html[data-tone="night"] .win-stars circle { opacity: 0.9; }
 .slip {
   position: relative;
   background: var(--code-bg);
-  border: var(--edge) solid var(--ink);
+  border: var(--edge) solid var(--stroke);
   border-radius: 6px 9px 7px 10px / 9px 6px 10px 7px;
-  box-shadow: 0 8px 0 color-mix(in srgb, var(--ink) 10%, transparent), 0 14px 26px rgb(var(--shadow) / 0.18);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--stroke) 14%, transparent), 0 14px 26px rgb(var(--shadow) / 0.18);
   transform: rotate(0.5deg);
 }
 .slip::before {
@@ -759,10 +770,10 @@ html[data-tone="night"] .win-stars circle { opacity: 0.9; }
 }
 .flight-art { display: block; width: 100%; height: 100%; overflow: visible; }
 .flight-ground { fill: color-mix(in srgb, var(--meadow-3) 30%, transparent); }
-.st-tread { fill: color-mix(in srgb, var(--stone) 88%, var(--paper)); stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
-.st-front { fill: var(--stone-2); stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
-.st-moss { fill: var(--moss); stroke: color-mix(in srgb, var(--moss) 62%, var(--ink)); stroke-width: 1.4; }
-.st-chip { fill: none; stroke: color-mix(in srgb, var(--ink) 26%, transparent); stroke-width: 1.6; stroke-linecap: round; }
+.st-tread { fill: color-mix(in srgb, var(--stone) 88%, var(--paper)); stroke: var(--stroke); stroke-width: 2.6; stroke-linejoin: round; }
+.st-front { fill: var(--stone-2); stroke: var(--stroke); stroke-width: 2.6; stroke-linejoin: round; }
+.st-moss { fill: var(--moss); stroke: color-mix(in srgb, var(--moss) 62%, var(--stroke)); stroke-width: 1.4; }
+.st-chip { fill: none; stroke: color-mix(in srgb, var(--stroke) 30%, transparent); stroke-width: 1.6; stroke-linecap: round; }
 .step {
   position: absolute;
   left: var(--l);
@@ -804,7 +815,7 @@ html[data-tone="night"] .win-stars circle { opacity: 0.9; }
 .step:hover { background: color-mix(in srgb, var(--warm) 16%, transparent); }
 .step[aria-selected="true"] {
   background: linear-gradient(180deg, color-mix(in srgb, var(--meadow-2) 62%, transparent), color-mix(in srgb, var(--meadow) 74%, transparent));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--warm-2) 78%, transparent), 0 0 22px color-mix(in srgb, var(--warm) 22%, transparent);
+  box-shadow: inset 0 0 0 2px var(--warm-2);
 }
 .step[aria-selected="true"] i { color: color-mix(in srgb, var(--ink) 68%, transparent); }
 .step[aria-selected="true"] span { color: color-mix(in srgb, var(--ink) 72%, transparent); }
@@ -855,14 +866,10 @@ html[data-tone="night"] .win-stars circle { opacity: 0.9; }
   position: relative;
   padding: 1.5rem 1.3rem 1.6rem;
   background: var(--paper-2);
-  border: 1.8px solid color-mix(in srgb, var(--ink) 62%, transparent);
-  border-radius: 4px 6px 5px 7px / 6px 4px 7px 5px;
+  border: 1.8px solid color-mix(in srgb, var(--stroke) 78%, transparent);
+  border-radius: 6px 9px 7px 10px / 9px 6px 10px 7px;
   box-shadow: 0 10px 18px rgb(var(--shadow) / 0.14);
   transform: rotate(-0.8deg);
-  -webkit-mask-image: var(--torn);
-  mask-image: var(--torn);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
 }
 .sheet:nth-child(2) { transform: rotate(0.7deg); margin-top: 0.9rem; }
 .sheet:nth-child(3) { transform: rotate(-0.35deg); margin-top: 0.3rem; }
@@ -885,7 +892,7 @@ html[data-tone="night"] .win-stars circle { opacity: 0.9; }
   height: 19px;
   margin-left: -6.5px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 34%, var(--paper-3)), var(--paper-3));
-  border: 1.4px solid var(--ink);
+  border: 1.4px solid var(--stroke);
   border-radius: 3px 2px 4px 3px;
   transform: rotate(3deg);
 }
@@ -926,7 +933,7 @@ html[data-tone="night"] .win-stars circle { opacity: 0.9; }
   padding: clamp(1.6rem, 3.4vw, 2.8rem);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--paper) 92%, var(--warm)), var(--paper) 30%, var(--paper-2));
-  border: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border: 2px solid color-mix(in srgb, var(--stroke) 72%, transparent);
   box-shadow: 0 16px 30px rgb(var(--shadow) / 0.2), inset 0 0 40px color-mix(in srgb, var(--warm) 18%, transparent);
   transform: rotate(-0.9deg);
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V99.2L97 98.4 94 99.6 91 98.6 88 99.4 85 98.3 82 99.6 79 98.5 76 99.5 73 98.4 70 99.7 67 98.6 64 99.4 61 98.3 58 99.5 55 98.5 52 99.7 49 98.6 46 99.4 43 98.3 40 99.6 37 98.5 34 99.5 31 98.4 28 99.7 25 98.6 22 99.4 19 98.3 16 99.5 13 98.5 10 99.7 7 98.6 4 99.4 1 98.3 0 100Z' fill='%23000'/%3E%3C/svg%3E");
@@ -985,9 +992,9 @@ nav.rake a small { display: block; font-weight: 600; font-size: 0.72rem; color: 
   font-size: 1.15rem;
   color: var(--ink);
   background: radial-gradient(circle at 38% 32%, var(--meadow-2), var(--moss) 60%, var(--meadow-3));
-  border: 2px solid var(--ink);
+  border: 2px solid var(--stroke);
   border-radius: 52% 48% 46% 54% / 48% 54% 46% 52%;
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 24%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--stroke) 28%, transparent);
   transform: rotate(-4deg);
 }
 .chapter-head h2 { margin-top: 0.1rem; }
@@ -1020,7 +1027,7 @@ nav.rake a small { display: block; font-weight: 600; font-size: 0.72rem; color: 
   background-color: var(--code-bg);
   background-image: repeating-linear-gradient(to bottom, transparent 0 1.9em, color-mix(in srgb, var(--code-rule) 60%, transparent) 1.9em 1.91em);
   background-position: 0 1.15rem;
-  border: 1.8px solid color-mix(in srgb, var(--ink) 58%, transparent);
+  border: 1.8px solid color-mix(in srgb, var(--stroke) 76%, transparent);
   border-radius: 4px 7px 5px 8px / 7px 4px 8px 5px;
   box-shadow: 0 8px 16px rgb(var(--shadow) / 0.14);
   overflow-x: auto;
@@ -1034,15 +1041,16 @@ nav.rake a small { display: block; font-weight: 600; font-size: 0.72rem; color: 
 .code-slip figcaption {
   position: absolute;
   right: 0.7rem;
-  top: -0.72rem;
-  padding: 0.12rem 0.55rem 0.16rem;
+  top: -0.76rem;
+  z-index: 2;
+  padding: 0.16rem 0.62rem 0.18rem;
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
   background: color-mix(in srgb, var(--warm) 42%, var(--paper));
-  border: 1.3px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border: 1.3px solid color-mix(in srgb, var(--stroke) 55%, transparent);
   border-radius: 3px;
   transform: rotate(1.4deg);
 }
@@ -1063,7 +1071,7 @@ th { font-family: var(--font-text); font-size: 0.72rem; letter-spacing: 0.12em; 
 tbody tr:hover { background: color-mix(in srgb, var(--moss) 10%, transparent); }
 
 /* --- api: pressed specimen sheets --------------------------------------- */
-.specimen { position: relative; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); padding: 1.5rem 1.4rem 1.2rem; background: var(--paper-2); border: 1.8px solid color-mix(in srgb, var(--ink) 58%, transparent); border-radius: 5px 8px 6px 9px / 8px 5px 9px 6px; box-shadow: 0 10px 20px rgb(var(--shadow) / 0.13); }
+.specimen { position: relative; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); padding: 1.5rem 1.4rem 1.2rem; background: var(--paper-2); border: 1.8px solid color-mix(in srgb, var(--stroke) 76%, transparent); border-radius: 5px 8px 6px 9px / 8px 5px 9px 6px; box-shadow: 0 10px 20px rgb(var(--shadow) / 0.13); }
 .specimen-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.7rem; margin-bottom: 0.8rem; border-bottom: 1.6px solid color-mix(in srgb, var(--ink) 24%, transparent); }
 .specimen-head h2 { font-size: 1.12rem; }
 .specimen-head .count { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--ink-3); }
@@ -1376,9 +1384,9 @@ html[data-tone="night"] .hero-scene .cottage .win { fill: var(--warm); }
   font-size: 1.02rem;
   color: var(--ink);
   background: linear-gradient(168deg, var(--meadow-2), var(--meadow));
-  border: var(--edge) solid var(--ink);
+  border: var(--edge) solid var(--stroke);
   border-radius: 52% 48% 62% 38% / 46% 58% 42% 54%;
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--ink) 26%, transparent), 0 10px 18px rgb(var(--shadow) / 0.18);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--stroke) 30%, transparent), 0 10px 18px rgb(var(--shadow) / 0.18);
   opacity: 0;
   transform: translateY(10px) rotate(-3deg);
   pointer-events: none;
