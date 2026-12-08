@@ -260,13 +260,13 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
 .bough.is-loose::before { opacity: 1; }
 .bough.is-loose { box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 16%, transparent); }
 
-/* the branch the tags hang from, drawn once and stretched across the top */
+/* the branch the tags hang from, anchored cleanly above .bough-tags */
 .bough-branch {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 64px;
+  left: -34px;
+  right: -34px;
+  top: -28px;
+  height: 48px;
   pointer-events: none;
   z-index: 0;
 }
@@ -457,7 +457,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   width: min(1200px, 100% - 3rem);
   margin-inline: auto;
   min-height: clamp(610px, 84vh, 840px);
-  padding: clamp(1.4rem, 3vw, 2.5rem) 0 clamp(2.4rem, 5vw, 3.4rem);
+  padding: clamp(0.75rem, 1.8vw, 1.35rem) 0 clamp(2.4rem, 5vw, 3.4rem);
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   grid-template-areas: "stones copy";
@@ -470,7 +470,7 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   align-self: start;
   justify-self: end;
   max-width: min(33.5rem, 100%);
-  padding: clamp(1.1rem, 2.2vw, 1.6rem) clamp(1.25rem, 2.5vw, 1.85rem);
+  padding: clamp(0.65rem, 1.4vw, 1.05rem) clamp(1.25rem, 2.5vw, 1.85rem);
 }
 /* A soft feathered reading veil over the sky — no hard tilted card blocking the cottages. */
 .hero-copy::before {
@@ -483,8 +483,8 @@ h3 { font-size: clamp(1.12rem, 1.6vw, 1.32rem); }
   pointer-events: none;
 }
 .hero .eyebrow { font-size: 0.68rem; letter-spacing: 0.13em; color: color-mix(in srgb, var(--ink) 88%, transparent); text-shadow: 0 0 10px color-mix(in srgb, var(--sky) 78%, transparent), 0 0 3px color-mix(in srgb, var(--sky) 60%, transparent); }
-.hero-copy h1 { margin-bottom: 0.85rem; }
-.hero-copy .lede { margin-bottom: 1.2rem; }
+.hero-copy h1 { margin-bottom: 0.65rem; }
+.hero-copy .lede { margin-bottom: 0.95rem; }
 .hero-aside { margin: 0.72rem 0 0; font-size: 1.12rem; color: var(--ink-2); }
 .hero-stones { grid-area: stones; align-self: end; }
 
@@ -1207,10 +1207,11 @@ html[data-tone="night"] .hero-scene .hero-stars circle { opacity: 0.85; }
 .hero-scene .trunk-shade { fill: color-mix(in srgb, var(--trunk) 74%, var(--stroke)); opacity: 0.55; }
 .hero-scene .trunk-cast { fill: color-mix(in srgb, var(--tree-1) 55%, var(--trunk)); opacity: 0.42; }
 .hero-scene .trunk-grain { fill: none; stroke: var(--stroke); stroke-width: 1.6; stroke-linecap: round; opacity: 0.32; }
-.hero-scene .crown { stroke: var(--stroke); stroke-width: 2.4; stroke-linejoin: round; }
+.hero-scene .crown { stroke: none; }
 .hero-scene .lv-back path { fill: var(--tree-1); }
 .hero-scene .lv-mid path { fill: var(--tree-2); }
 .hero-scene .lv-front path { fill: var(--tree-3); }
+.hero-scene .crown-outline { fill: none; stroke: var(--stroke); stroke-width: 2.5; stroke-linejoin: round; }
 .hero-scene .leaf-arcs { fill: none; stroke: var(--stroke); stroke-width: 2; stroke-linecap: round; opacity: 0.42; }
 html[data-tone="night"] .hero-scene .leaf-arcs { opacity: 0.26; }
 
