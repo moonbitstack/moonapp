@@ -230,7 +230,22 @@ async function openStage() {
 }
 
 /* ------------------------------------------------------------------ the cat */
+function pickBreed() {
+  try {
+    const q = new URLSearchParams(window.location.search).get("cat");
+    if (q && /^(black|calico|orange|mainecoon|ragdoll)$/.test(q)) return q;
+  } catch (_) {}
+  const r = Math.random();
+  if (r < 0.20) return "calico";
+  if (r < 0.40) return "orange";
+  if (r < 0.45) return "mainecoon";
+  if (r < 0.50) return "ragdoll";
+  return "black";
+}
+
 function wireCat() {
+  const cat = document.querySelector(".cat");
+  if (cat) cat.dataset.breed = pickBreed();
   const eyes = document.querySelector(".cat-eyes");
   if (!eyes) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

@@ -54,38 +54,38 @@
 </svg>
 
 <header class="bough">
+  <div class="bough-branch" aria-hidden="true">
+    <svg viewBox="0 0 1440 50" preserveAspectRatio="none">
+      <path class="br-wood" d="M-16 6C110 7 250 5 390 12 490 17 590 21 720 21 850 21 950 17 1050 12 1190 5 1330 7 1456 6L1456 11C1330 12 1190 10 1050 17 950 22 850 26 720 26 590 26 490 22 390 17 250 10 110 12 -16 11Z"/>
+      <path class="br-bark" d="M180 9C310 11 450 20 590 23 720 24 850 22 990 16 1110 11 1220 9 1310 9"/>
+      <g class="br-tendril">
+        <path d="M405 16C399 26 390 30 385 26 382 22 387 18 392 21"/>
+        <path d="M1038 15C1044 25 1053 29 1058 25 1061 21 1056 17 1051 20"/>
+      </g>
+      <g class="br-leaf">
+        <path d="M292 10C284 2 288 -3 299 1 305 5 301 10 292 10Z"/>
+        <path class="br-leaf-lite" d="M352 13C343 22 347 30 358 27 364 22 360 16 352 13Z"/>
+        <path d="M548 20C540 11 544 4 555 7 561 11 557 17 548 20Z"/>
+        <path class="br-leaf-lite" d="M640 23C631 32 635 40 646 37 652 32 648 26 640 23Z"/>
+        <path d="M792 22C783 13 787 5 798 8 804 12 800 19 792 22Z"/>
+        <path class="br-leaf-lite" d="M892 20C883 29 887 37 898 34 904 29 900 23 892 20Z"/>
+        <path d="M1088 12C1080 4 1084 -2 1095 2 1101 6 1097 11 1088 12Z"/>
+      </g>
+      <g class="br-vein">
+        <path d="M352 14C353 20 355 23 356 25"/>
+        <path d="M548 19C549 13 551 10 553 8"/>
+        <path d="M640 24C641 30 643 33 644 35"/>
+        <path d="M792 21C793 15 795 12 797 10"/>
+        <path d="M892 21C893 27 895 30 896 32"/>
+      </g>
+    </svg>
+  </div>
   <div class="bough-inner">
     <a class="mark" href="./" aria-label="moonapp home">
       <img src="./assets/logo.svg" alt="" width="40" height="40" />
       <b>moonapp</b>
     </a>
     <nav class="bough-tags" aria-label="Primary">
-      <div class="bough-branch" aria-hidden="true">
-        <svg viewBox="0 0 560 48" preserveAspectRatio="none">
-          <path class="br-wood" d="M8 26C52 21 108 17 172 22 248 27 328 17 406 23 466 27 516 21 548 18 524 25 468 32 406 28 328 23 248 33 172 28 108 23 52 26 8 26Z"/>
-          <path class="br-bark" d="M44 24C108 20 176 25 250 25 330 21 408 26 492 23"/>
-          <g class="br-tendril">
-            <path d="M126 24C122 33 114 37 110 33 107 29 112 25 116 28"/>
-            <path d="M542 19C552 14 558 20 552 27 547 31 541 28 544 23"/>
-          </g>
-          <g class="br-leaf">
-            <path d="M74 22C66 13 70 5 81 8 87 12 83 19 74 22Z"/>
-            <path class="br-leaf-lite" d="M164 25C155 34 159 43 170 40 176 35 172 28 164 25Z"/>
-            <path d="M258 23C249 14 253 5 264 8 270 12 266 20 258 23Z"/>
-            <path class="br-leaf-lite" d="M342 22C333 31 337 40 348 37 354 32 350 25 342 22Z"/>
-            <path d="M428 24C419 15 423 6 434 9 440 13 436 21 428 24Z"/>
-            <path class="br-leaf-lite" d="M498 22C489 31 493 40 504 37 510 32 506 25 498 22Z"/>
-          </g>
-          <g class="br-vein">
-            <path d="M74 21C75 15 77 12 79 10"/>
-            <path d="M164 26C165 32 167 35 168 38"/>
-            <path d="M258 22C259 16 261 12 263 10"/>
-            <path d="M342 23C343 29 345 33 346 35"/>
-            <path d="M428 23C429 17 431 13 433 11"/>
-            <path d="M498 23C499 29 501 33 502 35"/>
-          </g>
-        </svg>
-      </div>
       <a class="tag" href="./" aria-current="page" ><span class="grain"></span><span class="tag-label" data-en="The meadow" data-zh="晴野">The meadow</span></a>
       <a class="tag" href="./docs.html" ><span class="grain"></span><span class="tag-label" data-en="Docs" data-zh="文档">Docs</span></a>
       <a class="tag" href="./guide.html" ><span class="grain"></span><span class="tag-label" data-en="Guide" data-zh="指南">Guide</span></a>
@@ -422,6 +422,8 @@
                   <stop offset="0%" stop-color="var(--sky)"/><stop offset="100%" stop-color="var(--sky-2)"/>
                 </linearGradient>
                 <clipPath id="glass-clip"><rect x="56" y="62" width="528" height="306" rx="4"/></clipPath>
+                <clipPath id="cat-body-clip"><path d="M44 48C41 39 39 24 44 21 49 18 55 29 58 32 61 31 67 31 70 32 73 29 79 18 84 21 89 24 87 39 84 48 87 53 87 60 82 65 86 72 88 84 85 93 83 98 76 100 64 100 52 100 45 98 43 93 40 84 42 72 46 65 41 60 41 53 44 48Z"/></clipPath>
+                <clipPath id="cat-tail-clip"><path d="M82 91C89 92 98 89 102 82 106 75 107 64 102 58 99 54 94 56 95 60 96 63 99 63 99 67 99 73 95 81 88 83 84 84 81 82 79 84 78 87 79 90 82 91Z"/></clipPath>
               </defs>
 
               <rect class="win-board" x="22" y="28" width="596" height="374" rx="9"/>
@@ -496,13 +498,58 @@
                 <rect class="win-pot-clay" x="69" y="365" width="32" height="5.5" rx="2"/>
               </g>
 
-              <!-- Adorable Luo Xiaohei-inspired black kitten perched on the sill -->
+              <!-- Adorable Luo Xiaohei-inspired kitten perched on the sill (5 breeds rolled on load) -->
               <g transform="translate(454 396) scale(1.62) translate(-64 -99)" aria-hidden="true">
-                <g class="cat">
+                <g class="cat" data-breed="black">
+                  <g class="cat-plume">
+                    <path class="cat-plume-base" d="M81 92C92 94 103 88 107 78 111 67 109 53 102 49 96 46 92 52 94 58 95 63 97 69 92 76 87 82 81 82 79 85 78 88 79 91 81 92Z"/>
+                    <path class="cat-plume-tip" d="M98 51C103 48 109 54 108 65 107 73 103 78 98 79 100 72 101 62 98 51Z"/>
+                  </g>
                   <g class="cat-ink">
                     <path class="cat-ink-tail" d="M82 91C89 92 98 89 102 82 106 75 107 64 102 58 99 54 94 56 95 60 96 63 99 63 99 67 99 73 95 81 88 83 84 84 81 82 79 84 78 87 79 90 82 91Z"/>
                     <path class="cat-ink-body" d="M44 48C41 39 39 24 44 21 49 18 55 29 58 32 61 31 67 31 70 32 73 29 79 18 84 21 89 24 87 39 84 48 87 53 87 60 82 65 86 72 88 84 85 93 83 98 76 100 64 100 52 100 45 98 43 93 40 84 42 72 46 65 41 60 41 53 44 48Z"/>
                   </g>
+                  <g class="cat-coat cat-coat--calico" clip-path="url(#cat-body-clip)">
+                    <path fill="#e48a3e" d="M38 18H61C60 32 54 41 44 43L38 35Z"/>
+                    <path fill="#252a24" d="M68 18H92V44C84 45 77 39 73 30Z"/>
+                    <path fill="#e48a3e" d="M38 66C48 64 56 71 55 83 52 90 43 92 38 89Z"/>
+                    <path fill="#252a24" d="M71 67C80 65 90 72 90 86 84 93 74 91 71 82Z"/>
+                  </g>
+                  <g class="cat-coat cat-coat--calico-tail" clip-path="url(#cat-tail-clip)">
+                    <path fill="#e48a3e" d="M88 70H108V92H88Z"/>
+                    <path fill="#252a24" d="M92 52H110V72H92Z"/>
+                  </g>
+                  <g class="cat-coat cat-coat--orange" clip-path="url(#cat-body-clip)">
+                    <ellipse fill="#fbead0" cx="64" cy="54" rx="13" ry="9"/>
+                    <ellipse fill="#fbead0" cx="64" cy="83" rx="12" ry="15"/>
+                    <path fill="none" stroke="#b55d1c" stroke-width="2" stroke-linecap="round" d="M58 36L60 40L64 35L68 40L70 36"/>
+                    <path fill="none" stroke="#b55d1c" stroke-width="2" stroke-linecap="round" d="M43 52H48M43 57H47M85 52H80M85 57H81"/>
+                    <path fill="none" stroke="#b55d1c" stroke-width="2.2" stroke-linecap="round" d="M43 75C47 75 50 76 52 78M85 75C81 75 78 76 76 78"/>
+                  </g>
+                  <g class="cat-coat cat-coat--orange-tail" clip-path="url(#cat-tail-clip)">
+                    <path fill="none" stroke="#b55d1c" stroke-width="2.6" d="M90 84L95 89M96 73L103 77M97 62L105 64"/>
+                  </g>
+                  <g class="cat-coat cat-coat--mainecoon" clip-path="url(#cat-body-clip)">
+                    <ellipse fill="#e6dccb" cx="64" cy="55" rx="11" ry="7.5"/>
+                    <path fill="none" stroke="#3d3731" stroke-width="2.1" stroke-linecap="round" d="M58 35L60 39.5L64 34.5L68 39.5L70 35"/>
+                    <path fill="none" stroke="#3d3731" stroke-width="1.9" stroke-linecap="round" d="M43 52H48M85 52H80M43 76C47 76 50 77 52 79M85 76C81 76 78 77 76 79"/>
+                  </g>
+                  <g class="cat-coat cat-coat--ragdoll" clip-path="url(#cat-body-clip)">
+                    <path fill="#5a4638" d="M39 18H59L56 35C50 38 45 38 41 34Z"/>
+                    <path fill="#5a4638" d="M69 18H89L87 34C83 38 78 38 72 35Z"/>
+                    <path fill="#5a4638" d="M44 40C51 39 58 43 60 51 56 56 47 56 43 50Z"/>
+                    <path fill="#5a4638" d="M84 40C77 39 70 43 68 51 72 56 81 56 85 50Z"/>
+                    <path fill="#fdfaf2" d="M64 41L56 59H72Z"/>
+                  </g>
+                  <g class="cat-coat cat-coat--ragdoll-tail" clip-path="url(#cat-tail-clip)">
+                    <rect fill="#5a4638" x="76" y="50" width="36" height="46"/>
+                  </g>
+                  <g class="cat-ear-tufts">
+                    <path d="M44 21L41 12L48 18Z"/>
+                    <path d="M84 21L87 12L80 18Z"/>
+                  </g>
+                  <path class="cat-ruff" d="M48 63C51 70 57 74 64 74 71 74 77 70 80 63 77 60 72 62 68 65 66 61 62 61 60 65 56 62 51 60 48 63Z"/>
+                  <path class="cat-outline" d="M44 48C41 39 39 24 44 21 49 18 55 29 58 32 61 31 67 31 70 32 73 29 79 18 84 21 89 24 87 39 84 48 87 53 87 60 82 65 86 72 88 84 85 93 83 98 76 100 64 100 52 100 45 98 43 93 40 84 42 72 46 65 41 60 41 53 44 48Z"/>
                   <path class="cat-ear-in" d="M45 36C44 31 44 26 46 25 49 25 52 30 53 34Z"/>
                   <path class="cat-ear-in" d="M83 36C84 31 84 26 82 25 79 25 76 30 75 34Z"/>
                   <g class="cat-paws">
@@ -525,6 +572,7 @@
                     <g class="cat-eye" data-eye="l">
                       <ellipse class="cat-eye-white" cx="53.3" cy="45.2" rx="6.2" ry="5.8"/>
                       <g class="pupil-l">
+                        <ellipse class="cat-blue-iris" cx="53.3" cy="45.4" rx="4.9" ry="5.1"/>
                         <ellipse class="cat-pupil" cx="53.3" cy="45.4" rx="3.8" ry="4.3"/>
                         <circle class="cat-glint" cx="51.7" cy="43.6" r="1.45"/>
                         <circle class="cat-glint" cx="55.1" cy="47.1" r="0.65"/>
@@ -533,6 +581,7 @@
                     <g class="cat-eye" data-eye="r">
                       <ellipse class="cat-eye-white" cx="74.7" cy="45.2" rx="6.2" ry="5.8"/>
                       <g class="pupil-r">
+                        <ellipse class="cat-blue-iris" cx="74.7" cy="45.4" rx="4.9" ry="5.1"/>
                         <ellipse class="cat-pupil" cx="74.7" cy="45.4" rx="3.8" ry="4.3"/>
                         <circle class="cat-glint" cx="73.1" cy="43.6" r="1.45"/>
                         <circle class="cat-glint" cx="76.5" cy="47.1" r="0.65"/>
