@@ -245,6 +245,62 @@ pub fn Frame::from_host_order(
 }
 
 ///|
+/// Convert a `@moonrgba.Color` into straight-alpha 8-bit `Rgba`.
+pub fn Rgba::from_color(color : @moonrgba.Color) -> Rgba {
+  let (r, g, b) = color.rgb8()
+  let a = (color.alpha * 255.0 + 0.5).to_int()
+  let a_clamped = if a < 0 { 0 } else if a > 255 { 255 } else { a }
+  Rgba::new(r, g, b, a_clamped)
+}
+
+///|
+/// Convert this `Rgba` pixel to a `@moonrgba.Color`.
+pub fn Rgba::to_color(self : Rgba) -> @moonrgba.Color {
+  @moonrgba.Color::rgb(
+    self.r.reinterpret_as_int(),
+    self.g.reinterpret_as_int(),
+    self.b.reinterpret_as_int(),
+    alpha=self.a.to_double() / 255.0,
+  )
+}
+
+///|
+/// Paint a pixel using `@moonrgba.Color`.
+pub fn Frame::set_color(
+  self : Frame,
+  x : Int32,
+  y : Int32,
+  color : @moonrgba.Color,
+) -> Unit {
+  self.set(x, y, Rgba::from_color(color))
+}
+
+///|
+/// Read a pixel as `@moonrgba.Color` (transparent black outside bounds).
+pub fn Frame::get_color(self : Frame, x : Int32, y : Int32) -> @moonrgba.Color {
+  self.at(x, y).to_color()
+}
+
+///|
+/// Paint a rectangle using `@moonrgba.Color`, clipped to the frame.
+pub fn Frame::fill_rect_color(
+  self : Frame,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
+  color : @moonrgba.Color,
+) -> Unit {
+  self.fill_rect(x, y, width, height, Rgba::from_color(color))
+}
+
+///|
+/// Paint the entire frame with `@moonrgba.Color`.
+pub fn Frame::fill_color(self : Frame, color : @moonrgba.Color) -> Unit {
+  self.fill(Rgba::from_color(color))
+}
+
+///|
 /// A buffer of `4 * width * height` bytes for a platform to write a window into.
 pub fn frame_buffer(width : Int32, height : Int32) -> FixedArray[Byte] {
   FixedArray::make(width * height * 4, b'\x00')

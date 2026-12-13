@@ -121,7 +121,7 @@
     <div class="wrap">
       <div class="poster ledger">
         <span class="tacks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="eyebrow">v0.1.0 · 2 packages · 60 declarations</span>
+        <span class="eyebrow">v0.2.0 · 2 packages · 68 declarations</span>
         <h1 data-en="Every public name, pressed and filed." data-zh="每一个公开的名字，压平归档。">Every public name, pressed and filed.</h1>
         <p class="lede" data-en="Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart." data-zh="从 <code>pkg.generated.mbti</code> 和每条声明旁边的 <code>///</code> 注释读出来，所以这一页和编译器不会各说各话。">Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart.</p>
       </div>
@@ -134,8 +134,8 @@
     <div class="wrap rail">
       <nav class="rake" aria-label="Packages">
         <h4 data-en="Packages" data-zh="子包">Packages</h4>
-        <a href="#pkg-root">moonapp<small>51 items</small></a>
-        <a href="#pkg-surf">moonapp/surf<small>9 items</small></a>
+        <a href="#pkg-root">moonapp<small>58 items</small></a>
+        <a href="#pkg-surf">moonapp/surf<small>10 items</small></a>
       </nav>
       <div>
         <div class="filter">
@@ -147,7 +147,7 @@
                  placeholder="type a name: window, event, key, frame…" />
         </div>
                 <section class="specimen" id="pkg-root" data-specimen data-pkg="moonbitstack/moonapp">
-          <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">51 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">58 declarations</span></div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub let fixed_window_config : WindowConfig</pre>
             <p class="decl-doc">A window that may not be resized or decorated, for a splash screen or a preview.</p>
@@ -240,6 +240,7 @@
   ButtonUp(MouseButton)
   Wheel(WheelDelta)
   Gesture(Gesture)
+  FileDrop(Array[String])
 }</pre>
             <p class="decl-doc">Something the host reports about a window. Sizes, positions and gesture distances are in physical pixels; text and keys are described by [`Key`]. A backend fills this in from whatever its platform reports, so a consumer can be written once and run on every desktop.</p>
           </div>
@@ -260,8 +261,16 @@
             <p class="decl-doc">Paint every pixel of the frame.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Frame::fill_color(Self, @moonrgba.Color) -&gt; Unit</pre>
+            <p class="decl-doc">Paint the entire frame with `@moonrgba.Color`.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Frame::fill_rect(Self, Int32, Int32, Int32, Int32, Rgba) -&gt; Unit</pre>
             <p class="decl-doc">Paint a rectangle, clipped to the frame.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Frame::fill_rect_color(Self, Int32, Int32, Int32, Int32, @moonrgba.Color) -&gt; Unit</pre>
+            <p class="decl-doc">Paint a rectangle using `@moonrgba.Color`, clipped to the frame.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Frame::from_host_order(Int32, Int32, Int32, FixedArray[Byte], blue_first? : Bool, top_down? : Bool) -&gt; Self</pre>
@@ -276,6 +285,10 @@
             <p class="decl-doc">The colour at a pixel. # Panics If the pixel is outside the frame.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Frame::get_color(Self, Int32, Int32) -&gt; @moonrgba.Color</pre>
+            <p class="decl-doc">Read a pixel as `@moonrgba.Color` (transparent black outside bounds).</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Frame::is_empty(Self) -&gt; Bool</pre>
             <p class="decl-doc">Whether the frame has no pixels at all.</p>
           </div>
@@ -286,6 +299,10 @@
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Frame::set(Self, Int32, Int32, Rgba) -&gt; Unit</pre>
             <p class="decl-doc">Paint a pixel, replacing what is there.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Frame::set_color(Self, Int32, Int32, @moonrgba.Color) -&gt; Unit</pre>
+            <p class="decl-doc">Paint a pixel using `@moonrgba.Color`.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Frame::to_host_order(Self, blue_first? : Bool, premultiply? : Bool, top_down? : Bool) -&gt; FixedArray[Byte]</pre>
@@ -516,12 +533,20 @@
             <p class="decl-doc">A colour with straight (not premultiplied) alpha, each channel from 0 to 255.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Rgba::from_color(@moonrgba.Color) -&gt; Self</pre>
+            <p class="decl-doc">Convert a `@moonrgba.Color` into straight-alpha 8-bit `Rgba`.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Rgba::new(Int32, Int32, Int32, Int32) -&gt; Self</pre>
             <p class="decl-doc">A colour from four channels, each taken modulo 256.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Rgba::solid(Int32, Int32, Int32) -&gt; Self</pre>
             <p class="decl-doc">A colour that hides whatever is behind it.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Rgba::to_color(Self) -&gt; @moonrgba.Color</pre>
+            <p class="decl-doc">Convert this `Rgba` pixel to a `@moonrgba.Color`.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum Side {
@@ -537,6 +562,10 @@
   second : UInt64
 }</pre>
             <p class="decl-doc">The native object a GPU surface attaches to. A window is drawn into by the host, but a GPU backend needs the object behind it: a `wl_surface`, an X11 window with its display, an `NSView`, a `HWND`. `first` and `second` hold them in the order the family documents, and a backend that has nothing to hand out reports [`SurfaceKind::None`].</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Surface::to_surface_handle(Self) -&gt; @spec.SurfaceHandle</pre>
+            <p class="decl-doc">Convert a native `Surface` descriptor into `@moonsurf/spec.SurfaceHandle`.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum SurfaceKind {
@@ -587,7 +616,7 @@
           </div>
         </section>
         <section class="specimen" id="pkg-surf" data-specimen data-pkg="moonbitstack/moonapp/surf">
-          <div class="specimen-head"><h2>moonbitstack/moonapp/surf</h2><span class="count">9 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp/surf</h2><span class="count">10 declarations</span></div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn blit_rgba_to_frame(Array[Byte], Int32, Int32) -&gt; @moonapp.Frame</pre>
             <p class="decl-doc">Copy an RGBA byte array (e.g. from `moongfx/surf`) into a `moonapp.Frame`.</p>
@@ -603,6 +632,10 @@
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_mods(@moonapp.Modifiers) -&gt; @spec.Modifiers</pre>
             <p class="decl-doc">Convert `moonapp` modifiers into `moonsurf` `Modifiers`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn to_surface_handle(@moonapp.Surface) -&gt; @spec.SurfaceHandle</pre>
+            <p class="decl-doc">Convert a `moonapp.Surface` into `@moonsurf/spec.SurfaceHandle`.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub struct EventBridge {
@@ -648,7 +681,7 @@
     <g fill="var(--warm)"><circle cx="440" cy="88" r="3.6"/><circle cx="447" cy="81" r="2.6"/><circle cx="433" cy="81" r="2.6"/></g>
   </svg>
   <div class="foot-inner">
-    <span class="foot-mark">moonapp · v0.1.0 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
+    <span class="foot-mark">moonapp · v0.2.0 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
     <nav class="foot-links" aria-label="Footer">
       <a href="./" data-en="The meadow" data-zh="晴野">The meadow</a>
       <a href="./docs.html" data-en="Docs" data-zh="文档">Docs</a>

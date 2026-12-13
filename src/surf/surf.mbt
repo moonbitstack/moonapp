@@ -92,6 +92,12 @@ pub fn to_moonsurf_mods(m : @moonapp.Modifiers) -> @spec.Modifiers {
 }
 
 ///|
+/// Convert a `moonapp.Surface` into `@moonsurf/spec.SurfaceHandle`.
+pub fn to_surface_handle(surface : @moonapp.Surface) -> @spec.SurfaceHandle {
+  surface.to_surface_handle()
+}
+
+///|
 /// Map a `moonsurf` cursor shape to a native `moonapp` `Cursor`.
 pub fn from_moonsurf_cursor(c : @spec.Cursor) -> @moonapp.Cursor {
   match c {
@@ -207,8 +213,15 @@ pub fn EventBridge::translate(
       Some(@spec.Event::KeyUp(key=to_moonsurf_key(ke.key), mods=self.mods))
     }
     @moonapp.Event::Text(s) => Some(@spec.Event::Text(s))
-    @moonapp.Event::Ime(@moonapp.Ime::Commit(s)) => Some(@spec.Event::Text(s))
+    @moonapp.Event::Ime(@moonapp.Ime::Preedit(text, cursor~, anchor~)) =>
+      Some(
+        @spec.Event::ImePreedit(text~, cursor_start=anchor, cursor_end=cursor),
+      )
+    @moonapp.Event::Ime(@moonapp.Ime::Commit(s)) =>
+      Some(@spec.Event::ImeCommit(s))
     @moonapp.Event::Ime(_) => None
+    @moonapp.Event::FileDrop(paths) =>
+      Some(@spec.Event::FileDrop(paths~, x=self.pointer_x, y=self.pointer_y))
     @moonapp.Event::PointerMoved(x, y) => {
       self.pointer_x = x
       self.pointer_y = y

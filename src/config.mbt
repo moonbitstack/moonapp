@@ -126,3 +126,16 @@ pub(all) enum SurfaceKind {
   /// Wayland: the `wl_display` in `first` and the `wl_surface` in `second`.
   Wayland
 }
+
+///|
+/// Convert a native `Surface` descriptor into `@moonsurf/spec.SurfaceHandle`.
+pub fn Surface::to_surface_handle(self : Surface) -> @spec.SurfaceHandle {
+  match self.kind {
+    None => @spec.SurfaceHandle::Headless
+    Win32 => @spec.SurfaceHandle::Win32(hinstance=self.first, hwnd=self.second)
+    Cocoa => @spec.SurfaceHandle::AppKit(ns_view=self.second)
+    X11 => @spec.SurfaceHandle::X11(display=self.first, window=self.second)
+    Wayland =>
+      @spec.SurfaceHandle::Wayland(display=self.first, surface=self.second)
+  }
+}

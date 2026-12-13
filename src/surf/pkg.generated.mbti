@@ -15,6 +15,8 @@ pub fn to_moonsurf_key(@moonapp.Key) -> @spec.Key
 
 pub fn to_moonsurf_mods(@moonapp.Modifiers) -> @spec.Modifiers
 
+pub fn to_surface_handle(@moonapp.Surface) -> @spec.SurfaceHandle
+
 // Errors
 
 // Types and methods

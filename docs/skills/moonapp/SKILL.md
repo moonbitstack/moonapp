@@ -77,6 +77,8 @@ fn pump(app : @host.App, window : @host.Window) -> String raise @moonapp.AppErro
   `Key`, insert `Event::Text` into the document.
 - A frame must be the size of the client area (`Window::size`) or it is clipped.
   `Frame` holds straight alpha, top row first; the backend converts it.
+- `Window::surface_handle() -> @spec.SurfaceHandle` bridges Win32, AppKit, X11, and Wayland handles to `moonwgpu`/`moongfx` without GPU dependencies.
+- `Window::apply_frame_meta` and `surf.EventBridge` forward `ImePreedit`, `ImeCommit`, `FileDrop`, `HostCmd`, and `@moonrgba.Color` pixels.
 - `Window::read_back` reads the window as a frame. Win32 and X11 ask the desktop
   for the window's content, macOS hands back the pixels the window was given,
   and on Wayland, where the protocol has no such request, it raises

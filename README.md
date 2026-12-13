@@ -172,7 +172,8 @@ in: one binary speaks to either desktop, and picks by `MOONAPP_BACKEND` (`x11` o
 | `Window::clipboard`, `Window::set_clipboard` | Text, in and out. |
 | `Window::set_cursor` | The shape of the pointer over the window. |
 | `Window::set_ime_allowed`, `Window::set_ime_area` | Whether to compose text, and where the caret is. |
-| `Window::surface` | The native objects a GPU backend attaches to. |
+| `Window::surface`, `Window::surface_handle` | Native window handles (`Surface` and zero-FFI `@spec.SurfaceHandle` for GPU swapchains). |
+| `Window::apply_frame_meta`, `Window::apply_host_cmd` | Apply `@spec.Frame` title, cursor, HiDPI IME area, and `HostCmd` actions. |
 | `Frame`, `Rgba`, `Frame::to_host_order` | Pixels, and the byte order a desktop wants. |
 | `Key`, `Key::name`, `Modifiers`, `MouseButton`, `Event` | What the desktop reports. |
 | `ScaleChanged`, `to_physical`, `to_logical`, `to_pixel` | The arithmetic between the two kinds of pixel. |

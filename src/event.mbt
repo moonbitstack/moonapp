@@ -88,4 +88,6 @@ pub(all) enum Event {
   Wheel(WheelDelta)
   /// A trackpad gesture.
   Gesture(Gesture)
+  /// Files dropped onto the window from the desktop shell.
+  FileDrop(Array[String])
 }

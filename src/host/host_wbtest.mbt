@@ -321,6 +321,7 @@ test "the surface names the object a GPU backend would attach to" {
   let surface = rig.window.surface()
   assert_eq(surface.second != 0UL, true)
   assert_eq(surface.kind != @moonapp.None, true)
+  assert_eq(rig.window.surface_handle().is_native_desktop(), true)
   rig.window.close()
   rig.app.close()
 }

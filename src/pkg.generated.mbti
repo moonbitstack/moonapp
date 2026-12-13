@@ -3,6 +3,8 @@ package "moonbitstack/moonapp"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moonsurf/spec",
 }
 
 // Values
@@ -79,6 +81,7 @@ pub(all) enum Event {
   ButtonUp(MouseButton)
   Wheel(WheelDelta)
   Gesture(Gesture)
+  FileDrop(Array[String])
 }
 
 #derive(@debug.Debug)
@@ -89,13 +92,17 @@ pub(all) struct Frame {
 }
 pub fn Frame::at(Self, Int32, Int32) -> Rgba
 pub fn Frame::fill(Self, Rgba) -> Unit
+pub fn Frame::fill_color(Self, @moonrgba.Color) -> Unit
 pub fn Frame::fill_rect(Self, Int32, Int32, Int32, Int32, Rgba) -> Unit
+pub fn Frame::fill_rect_color(Self, Int32, Int32, Int32, Int32, @moonrgba.Color) -> Unit
 pub fn Frame::from_host_order(Int32, Int32, Int32, FixedArray[Byte], blue_first? : Bool, top_down? : Bool) -> Self
 pub fn Frame::from_rgba(Int32, Int32, FixedArray[Byte]) -> Self
 pub fn Frame::get(Self, Int32, Int32) -> Rgba
+pub fn Frame::get_color(Self, Int32, Int32) -> @moonrgba.Color
 pub fn Frame::is_empty(Self) -> Bool
 pub fn Frame::new(Int32, Int32) -> Self
 pub fn Frame::set(Self, Int32, Int32, Rgba) -> Unit
+pub fn Frame::set_color(Self, Int32, Int32, @moonrgba.Color) -> Unit
 pub fn Frame::to_host_order(Self, blue_first? : Bool, premultiply? : Bool, top_down? : Bool) -> FixedArray[Byte]
 
 #derive(@debug.Debug)
@@ -286,8 +293,10 @@ pub(all) struct Rgba {
   b : UInt32
   a : UInt32
 }
+pub fn Rgba::from_color(@moonrgba.Color) -> Self
 pub fn Rgba::new(Int32, Int32, Int32, Int32) -> Self
 pub fn Rgba::solid(Int32, Int32, Int32) -> Self
+pub fn Rgba::to_color(Self) -> @moonrgba.Color
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Side {
@@ -301,6 +310,7 @@ pub(all) struct Surface {
   first : UInt64
   second : UInt64
 }
+pub fn Surface::to_surface_handle(Self) -> @spec.SurfaceHandle
 
 #derive(Eq, @debug.Debug)
 pub(all) enum SurfaceKind {

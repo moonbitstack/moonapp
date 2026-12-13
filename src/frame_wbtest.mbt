@@ -134,3 +134,25 @@ test "a padded row is read at its own stride" {
 test "panic frame from a buffer of the wrong length" {
   let _ = Frame::from_rgba(2, 2, FixedArray::make(4, b'\x00'))
 }
+
+///|
+test "moonrgba Color interop and Surface::to_surface_handle cover all variants" {
+  let c = @moonrgba.Color::rgb(32, 64, 128, alpha=1.0)
+  let px = Rgba::from_color(c)
+  assert_eq(px, Rgba::solid(32, 64, 128))
+  let frame = Frame::new(2, 2)
+  frame.fill_color(c)
+  assert_eq(frame.get(1, 1), px)
+  assert_eq(frame.get_color(1, 1).rgb8(), (32, 64, 128))
+
+  let win = Surface::{ kind: Win32, first: 1UL, second: 2UL, }
+  assert_eq(win.to_surface_handle(), @spec.Win32(hinstance=1UL, hwnd=2UL))
+  let mac = Surface::{ kind: Cocoa, first: 0UL, second: 3UL, }
+  assert_eq(mac.to_surface_handle(), @spec.AppKit(ns_view=3UL))
+  let x11 = Surface::{ kind: X11, first: 4UL, second: 5UL, }
+  assert_eq(x11.to_surface_handle(), @spec.X11(display=4UL, window=5UL))
+  let wl = Surface::{ kind: Wayland, first: 6UL, second: 7UL, }
+  assert_eq(wl.to_surface_handle(), @spec.Wayland(display=6UL, surface=7UL))
+  let none_s = Surface::{ kind: None, first: 0UL, second: 0UL, }
+  assert_eq(none_s.to_surface_handle(), @spec.Headless)
+}

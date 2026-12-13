@@ -489,3 +489,74 @@ pub fn Window::surface(self : Window) -> @moonapp.Surface {
     second: native_window(host, self.id.value),
   }
 }
+
+///|
+/// Zero-FFI surface handle bridging this native window to `moonwgpu`/`moongfx`.
+pub fn Window::surface_handle(self : Window) -> @spec.SurfaceHandle {
+  self.surface().to_surface_handle()
+}
+
+///|
+fn to_moonapp_cursor(c : @spec.Cursor) -> @moonapp.Cursor {
+  match c {
+    @spec.Cursor::Default => @moonapp.Cursor::Default
+    @spec.Cursor::Pointer => @moonapp.Cursor::Pointer
+    @spec.Cursor::Text => @moonapp.Cursor::Text
+    @spec.Cursor::Crosshair => @moonapp.Cursor::Crosshair
+    @spec.Cursor::Move => @moonapp.Cursor::Move
+    @spec.Cursor::Grab => @moonapp.Cursor::Grab
+    @spec.Cursor::ResizeH => @moonapp.Cursor::ResizeEW
+    @spec.Cursor::ResizeV => @moonapp.Cursor::ResizeNS
+    @spec.Cursor::NotAllowed => @moonapp.Cursor::NotAllowed
+    @spec.Cursor::Hidden => @moonapp.Cursor::Hidden
+  }
+}
+
+///|
+/// Execute a declarative `@spec.HostCmd` on this native window.
+///
+/// Returns `true` if handled directly by `moonapp`, `false` for host commands
+/// left to the application shell (such as `OpenUrl` or `Announce`).
+pub fn Window::apply_host_cmd(self : Window, cmd : @spec.HostCmd) -> Bool {
+  match cmd {
+    @spec.CopyText(text) => {
+      self.set_clipboard(text)
+      true
+    }
+    @spec.SetTitle(title) => {
+      self.set_title(title)
+      true
+    }
+    @spec.SetCursor(cursor) => {
+      self.set_cursor(to_moonapp_cursor(cursor))
+      true
+    }
+    @spec.CloseWindow => {
+      self.close()
+      true
+    }
+    @spec.RequestRedraw => true
+    @spec.OpenUrl(_) | @spec.Announce(_) => false
+  }
+}
+
+///|
+/// Apply title, cursor, IME candidate area, and host commands from a `@spec.Frame`.
+pub fn Window::apply_frame_meta(self : Window, frame : @spec.Frame) -> Unit {
+  if frame.title is Some(title) {
+    self.set_title(title)
+  }
+  self.set_cursor(to_moonapp_cursor(frame.cursor))
+  if frame.ime_cursor_rect is Some(rect) {
+    let scale = self.scale()
+    self.set_ime_area(
+      @moonapp.to_extent(rect.min().x.to_double() * scale),
+      @moonapp.to_extent(rect.min().y.to_double() * scale),
+      @moonapp.to_extent(rect.width().to_double() * scale),
+      @moonapp.to_extent(rect.height().to_double() * scale),
+    )
+  }
+  for cmd in frame.host_cmds {
+    ignore(self.apply_host_cmd(cmd))
+  }
+}
