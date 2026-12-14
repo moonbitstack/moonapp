@@ -1,0 +1,88 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonapp/dialog"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonapp",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FileDialogOptions {
+  title : String
+  directory : String
+  default_name : String
+  filters : Array[FileFilter]
+  multiple : Bool
+}
+pub fn FileDialogOptions::new(title? : String, directory? : String, default_name? : String, filters? : Array[FileFilter], multiple? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FileFilter {
+  name : String
+  extensions : Array[String]
+}
+pub fn FileFilter::matches(Self, String) -> Bool
+pub fn FileFilter::new(String, Array[String]) -> Self
+
+pub struct HeadlessDialog {
+  enforce_filters : Bool
+  file_queue : Array[Array[String]]
+  save_queue : Array[String?]
+  folder_queue : Array[String?]
+  choice_queue : Array[MessageChoice]
+  recorded_calls : Array[String]
+}
+pub fn HeadlessDialog::calls(Self) -> Array[String]
+pub fn HeadlessDialog::enqueue_choice(Self, MessageChoice) -> Unit
+pub fn HeadlessDialog::enqueue_files(Self, Array[String]) -> Unit
+pub fn HeadlessDialog::enqueue_folder(Self, String?) -> Unit
+pub fn HeadlessDialog::enqueue_save(Self, String?) -> Unit
+pub fn HeadlessDialog::new(enforce_filters? : Bool) -> Self
+pub impl DialogHost for HeadlessDialog
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MessageButtons {
+  Ok
+  OkCancel
+  YesNo
+  YesNoCancel
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MessageChoice {
+  Ok
+  Cancel
+  Yes
+  No
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MessageDialogOptions {
+  title : String
+  body : String
+  level : MessageLevel
+  buttons : MessageButtons
+}
+pub fn MessageDialogOptions::new(String, String, level? : MessageLevel, buttons? : MessageButtons) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MessageLevel {
+  Info
+  Warning
+  Error
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait DialogHost {
+  fn pick_files(Self, FileDialogOptions) -> Array[String] raise @moonapp.AppError
+  fn save_file(Self, FileDialogOptions) -> String? raise @moonapp.AppError
+  fn pick_folder(Self, FileDialogOptions) -> String? raise @moonapp.AppError
+  fn message(Self, MessageDialogOptions) -> MessageChoice raise @moonapp.AppError
+}

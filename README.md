@@ -177,7 +177,11 @@ in: one binary speaks to either desktop, and picks by `MOONAPP_BACKEND` (`x11` o
 | `Frame`, `Rgba`, `Frame::to_host_order` | Pixels, and the byte order a desktop wants. |
 | `Key`, `Key::name`, `Modifiers`, `MouseButton`, `Event` | What the desktop reports. |
 | `ScaleChanged`, `to_physical`, `to_logical`, `to_pixel` | The arithmetic between the two kinds of pixel. |
-| `moonapp/surf` | `EventBridge`, `from_moonsurf_cursor`, and `blit_rgba_to_frame` for `moonsurf`. |
+| `moonapp/surf` | `EventBridge`, `sync_a11y`, `dispatch_a11y_action`, `from_moonsurf_cursor`, and `blit_rgba_to_frame` for `moonsurf`. |
+| `moonapp/clipboard` | Open `Clipboard` trait, `ClipData` (`Text`/`Html`/`Bytes`/`Empty`), `MemoryClipboard`, and `Window` impl. |
+| `moonapp/dialog` | Open `DialogHost` trait, `FileFilter`, file/folder/message options, and `HeadlessDialog` queue double. |
+| `moonapp/tray` | Open `TrayHost` trait, `MenuItem` tree, `TrayEvent`, and `MemoryTray` test double. |
+| `moonapp/laws` | Formally verified integer extent, frame byte-offset, clip-span, and channel-clamp laws. |
 
 `Key::from_windows`, `Key::from_keysym` and `Key::from_cocoa` are the three
 mappings from a platform's own key codes, for a backend written outside this
@@ -197,3 +201,11 @@ package.
 - A transparent window is drawn per pixel on macOS and Wayland; Win32 keeps its
   window opaque.
 - No GPU context: `Window::surface` hands out the native objects and stops there.
+
+## Conformance
+
+`moonapp` verifies desktop fidelity, cross-target determinism, and arithmetic invariants across four gates:
+
+- **Live Desktop Matrix (`MOONAPP_LIVE=1`)**: `moonapp/host` opens real windows, presents quadrant RGBA frames, reads back pixels (Win32 `PrintWindow`, X11 `XGetImage` via Xvfb, Cocoa view capture; Wayland Weston asserts `AppError::Unavailable`), and injects keyboard, text, pointer, wheel, and clipboard round-trips.
+- **Headless Multi-Target Conformance**: `moonapp`, `moonapp/surf`, `moonapp/clipboard`, `moonapp/dialog`, and `moonapp/tray` execute identically on `native`, `js`, and `wasm-gc`, covering `@spec.A11yTree` sync/action dispatch and deterministic shell doubles.
+- **Formal Proofs (`moon prove src/laws`)**: `moonapp/laws` proves pixel-extent positivity, bounded frame byte-offset indexing, interval clipping bounds, and 8-bit channel clamping via Z3.

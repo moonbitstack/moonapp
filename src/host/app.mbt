@@ -560,3 +560,50 @@ pub fn Window::apply_frame_meta(self : Window, frame : @spec.Frame) -> Unit {
     ignore(self.apply_host_cmd(cmd))
   }
 }
+
+///|
+/// Apply frame metadata and return the extracted `@spec.A11yTree` snapshot.
+pub fn Window::sync_a11y_frame(
+  self : Window,
+  frame : @spec.Frame,
+) -> @spec.A11yTree {
+  self.apply_frame_meta(frame)
+  @spec.A11yTree::from_frame(frame)
+}
+
+///|
+pub impl @clipboard.Clipboard for Window with fn read_text(self) {
+  self.clipboard()
+}
+
+///|
+pub impl @clipboard.Clipboard for Window with fn write_text(self, text) {
+  self.set_clipboard(text)
+}
+
+///|
+pub impl @clipboard.Clipboard for Window with fn read_data(self) {
+  let text = self.clipboard()
+  if text.is_empty() {
+    @clipboard.Empty
+  } else {
+    @clipboard.Text(text)
+  }
+}
+
+///|
+pub impl @clipboard.Clipboard for Window with fn write_data(self, data) {
+  match data {
+    @clipboard.Text(s) | @clipboard.Html(s) => self.set_clipboard(s)
+    @clipboard.Empty => self.set_clipboard("")
+    @clipboard.Bytes(..) =>
+      raise @moonapp.AppError::Unavailable(
+        "binary clipboard payload not supported by native host",
+      )
+  }
+}
+
+///|
+pub impl @clipboard.Clipboard for Window with fn clear(self) {
+  self.set_clipboard("")
+}

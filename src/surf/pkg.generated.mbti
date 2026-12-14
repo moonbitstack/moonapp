@@ -25,9 +25,14 @@ pub struct EventBridge {
   mut pointer_x : Double
   mut pointer_y : Double
   mut mods : @spec.Modifiers
+  mut last_a11y : @spec.A11yTree?
 }
+pub fn EventBridge::a11y_json(Self) -> String
+pub fn EventBridge::dispatch_a11y_action(Self, String, @spec.A11yAction, value? : String) -> Array[@spec.Event]
 pub fn EventBridge::feed(Self, Array[@moonapp.Event], now? : Double, dt? : Double) -> @spec.RawInput
+pub fn EventBridge::last_a11y_tree(Self) -> @spec.A11yTree?
 pub fn EventBridge::new(@spec.Viewport) -> Self
+pub fn EventBridge::sync_a11y(Self, @spec.Frame) -> @spec.A11yTree
 pub fn EventBridge::translate(Self, @moonapp.Event) -> @spec.Event?
 pub fn EventBridge::viewport(Self) -> @spec.Viewport
 

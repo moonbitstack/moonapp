@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonapp/tray"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonapp",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MemoryTray {
+  mut state : TraySpec
+  events : Array[TrayEvent]
+}
+pub fn MemoryTray::find_item(Self, String) -> MenuItem?
+pub fn MemoryTray::new(spec? : TraySpec) -> Self
+pub fn MemoryTray::spec(Self) -> TraySpec
+pub fn MemoryTray::trigger_activate(Self) -> Unit
+pub fn MemoryTray::trigger_context_menu(Self) -> Unit
+pub fn MemoryTray::trigger_menu(Self, String) -> Bool
+pub impl TrayHost for MemoryTray
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MenuItem {
+  id : String
+  label : String
+  enabled : Bool
+  kind : MenuItemKind
+}
+pub fn MenuItem::action(String, String, enabled? : Bool) -> Self
+pub fn MenuItem::check(String, String, checked? : Bool, enabled? : Bool) -> Self
+pub fn MenuItem::separator() -> Self
+pub fn MenuItem::submenu(String, String, Array[Self], enabled? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MenuItemKind {
+  Action
+  Check(Bool)
+  Separator
+  Submenu(Array[MenuItem])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TrayEvent {
+  Activated
+  ContextMenu
+  MenuClicked(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TraySpec {
+  tooltip : String
+  title : String
+  visible : Bool
+  menu : Array[MenuItem]
+}
+pub fn TraySpec::new(tooltip? : String, title? : String, visible? : Bool, menu? : Array[MenuItem]) -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait TrayHost {
+  fn set_tooltip(Self, String) -> Unit raise @moonapp.AppError
+  fn set_title(Self, String) -> Unit raise @moonapp.AppError
+  fn set_menu(Self, Array[MenuItem]) -> Unit raise @moonapp.AppError
+  fn set_visible(Self, Bool) -> Unit raise @moonapp.AppError
+  fn poll_event(Self) -> TrayEvent?
+}

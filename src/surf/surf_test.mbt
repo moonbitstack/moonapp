@@ -58,3 +58,79 @@ test "blit_rgba_to_frame copies RGBA bytes into moonapp Frame" {
   assert_eq(px.r, 0x10U)
   assert_eq(px.a, 0xffU)
 }
+
+///|
+test "EventBridge syncs A11yTree and dispatches accessibility actions" {
+  let vp = @spec.Viewport::new(800.0, 600.0)
+  let bridge = @surf.EventBridge::new(vp)
+  assert_true(bridge.last_a11y_tree() is None)
+  assert_eq(bridge.a11y_json(), "")
+
+  let btn_rect = @moonmath.Rect::new(
+    @moonmath.Vec2::new(10.0, 20.0),
+    @moonmath.Vec2::new(100.0, 40.0),
+  )
+  let input_rect = @moonmath.Rect::new(
+    @moonmath.Vec2::new(10.0, 80.0),
+    @moonmath.Vec2::new(200.0, 32.0),
+  )
+  let frame = @spec.Frame::new(vp, title="A11y Host", semantic=[
+    @spec.SemanticNode::new("go", @spec.Button, btn_rect, label="Go"),
+    @spec.SemanticNode::new("name", @spec.TextInput, input_rect, label="Name"),
+    @spec.SemanticNode::new(
+      "off",
+      @spec.Button,
+      btn_rect,
+      label="Off",
+      disabled=true,
+    ),
+    @spec.SemanticNode::new("vol", @spec.Slider, input_rect, label="Volume"),
+  ])
+
+  let tree = bridge.sync_a11y(frame)
+  assert_true(bridge.last_a11y_tree() is Some(_))
+  assert_true(tree.find("go") is Some(_))
+  assert_true(bridge.a11y_json().contains("\"role\":\"button\""))
+
+  let click_evs = bridge.dispatch_a11y_action("go", @spec.A11yAction::Click)
+  assert_eq(click_evs.length(), 2)
+  assert_eq(
+    click_evs[0],
+    @spec.Event::Pointer(
+      kind=@spec.PointerKind::Down,
+      x=60.0,
+      y=40.0,
+      button=Some(@spec.PointerButton::Primary),
+      mods=@spec.Modifiers::none(),
+    ),
+  )
+
+  let val_evs = bridge.dispatch_a11y_action(
+    "name",
+    @spec.A11yAction::SetValue,
+    value="Ada",
+  )
+  assert_eq(val_evs, [@spec.Event::Text("Ada")])
+
+  let inc_evs = bridge.dispatch_a11y_action("vol", @spec.A11yAction::Increment)
+  assert_eq(inc_evs.length(), 2)
+
+  let focus_evs = bridge.dispatch_a11y_action("go", @spec.A11yAction::Focus)
+  assert_eq(focus_evs, [@spec.Event::Focus(true)])
+  assert_eq(bridge.viewport().focused, true)
+
+  assert_eq(
+    bridge.dispatch_a11y_action("off", @spec.A11yAction::Click).length(),
+    0,
+  )
+  assert_eq(
+    bridge
+    .dispatch_a11y_action("go", @spec.A11yAction::SetValue, value="x")
+    .length(),
+    0,
+  )
+  assert_eq(
+    bridge.dispatch_a11y_action("missing", @spec.A11yAction::Click).length(),
+    0,
+  )
+}

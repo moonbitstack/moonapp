@@ -79,6 +79,8 @@ fn pump(app : @host.App, window : @host.Window) -> String raise @moonapp.AppErro
   `Frame` holds straight alpha, top row first; the backend converts it.
 - `Window::surface_handle() -> @spec.SurfaceHandle` bridges Win32, AppKit, X11, and Wayland handles to `moonwgpu`/`moongfx` without GPU dependencies.
 - `Window::apply_frame_meta` and `surf.EventBridge` forward `ImePreedit`, `ImeCommit`, `FileDrop`, `HostCmd`, and `@moonrgba.Color` pixels.
+- `EventBridge::sync_a11y(frame)` and `dispatch_a11y_action` bridge `@spec.A11yTree` snapshots and assistive actions back into `@spec.Event`s.
+- Optional target-independent shell subpackages `moonapp/clipboard` (`Clipboard`, `MemoryClipboard`, `Window` impl), `moonapp/dialog` (`DialogHost`, `HeadlessDialog`), and `moonapp/tray` (`TrayHost`, `MemoryTray`) provide open contracts with deterministic headless doubles.
 - `Window::read_back` reads the window as a frame. Win32 and X11 ask the desktop
   for the window's content, macOS hands back the pixels the window was given,
   and on Wayland, where the protocol has no such request, it raises

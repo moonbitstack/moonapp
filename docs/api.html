@@ -121,7 +121,7 @@
     <div class="wrap">
       <div class="poster ledger">
         <span class="tacks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="eyebrow">v0.2.0 · 2 packages · 68 declarations</span>
+        <span class="eyebrow">v0.3.0 · 6 packages · 121 declarations</span>
         <h1 data-en="Every public name, pressed and filed." data-zh="每一个公开的名字，压平归档。">Every public name, pressed and filed.</h1>
         <p class="lede" data-en="Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart." data-zh="从 <code>pkg.generated.mbti</code> 和每条声明旁边的 <code>///</code> 注释读出来，所以这一页和编译器不会各说各话。">Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart.</p>
       </div>
@@ -134,8 +134,12 @@
     <div class="wrap rail">
       <nav class="rake" aria-label="Packages">
         <h4 data-en="Packages" data-zh="子包">Packages</h4>
+        <a href="#pkg-clipboard">moonapp/clipboard<small>8 items</small></a>
+        <a href="#pkg-dialog">moonapp/dialog<small>19 items</small></a>
+        <a href="#pkg-laws">moonapp/laws<small>4 items</small></a>
         <a href="#pkg-root">moonapp<small>58 items</small></a>
-        <a href="#pkg-surf">moonapp/surf<small>10 items</small></a>
+        <a href="#pkg-surf">moonapp/surf<small>14 items</small></a>
+        <a href="#pkg-tray">moonapp/tray<small>18 items</small></a>
       </nav>
       <div>
         <div class="filter">
@@ -146,7 +150,194 @@
                  data-en-placeholder="type a name: window, event, key, frame…" data-zh-placeholder="输入名字：window、event、key、frame…"
                  placeholder="type a name: window, event, key, frame…" />
         </div>
-                <section class="specimen" id="pkg-root" data-specimen data-pkg="moonbitstack/moonapp">
+                <section class="specimen" id="pkg-clipboard" data-specimen data-pkg="moonbitstack/moonapp/clipboard">
+          <div class="specimen-head"><h2>moonbitstack/moonapp/clipboard</h2><span class="count">8 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum ClipData {
+  Text(String)
+  Html(String)
+  Bytes(mime~ : String, data~ : Bytes)
+  Empty
+}</pre>
+            <p class="decl-doc">Payload carried on a desktop or headless clipboard.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub struct MemoryClipboard {
+  mut current_data : ClipData
+  writes : Array[ClipData]
+}</pre>
+            <p class="decl-doc">Deterministic in-memory clipboard for headless tests and non-desktop targets.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryClipboard::clear_history(Self) -&gt; Unit</pre>
+            <p class="decl-doc">Clear the recorded write history while leaving the current payload intact.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryClipboard::current(Self) -&gt; ClipData</pre>
+            <p class="decl-doc">Return the currently stored `ClipData` without raising.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryClipboard::history(Self) -&gt; Array[ClipData]</pre>
+            <p class="decl-doc">Return a copy of all payloads written to this clipboard in order.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryClipboard::new(initial? : String) -&gt; Self</pre>
+            <p class="decl-doc">Create a `MemoryClipboard` preloaded with optional initial text.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub impl Clipboard for MemoryClipboard</pre>
+            <p class="decl-doc">Open clipboard provider contract implemented by native windows and test doubles.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(open) trait Clipboard {
+  fn read_text(Self) -&gt; String raise @moonapp.AppError
+  fn write_text(Self, String) -&gt; Unit raise @moonapp.AppError
+  fn read_data(Self) -&gt; ClipData raise @moonapp.AppError
+  fn write_data(Self, ClipData) -&gt; Unit raise @moonapp.AppError
+  fn clear(Self) -&gt; Unit raise @moonapp.AppError
+}</pre>
+            <p class="decl-doc">Open clipboard provider contract implemented by native windows and test doubles.</p>
+          </div>
+        </section>
+        <section class="specimen" id="pkg-dialog" data-specimen data-pkg="moonbitstack/moonapp/dialog">
+          <div class="specimen-head"><h2>moonbitstack/moonapp/dialog</h2><span class="count">19 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct FileDialogOptions {
+  title : String
+  directory : String
+  default_name : String
+  filters : Array[FileFilter]
+  multiple : Bool
+}</pre>
+            <p class="decl-doc">Configuration for file and folder chooser dialogs.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn FileDialogOptions::new(title? : String, directory? : String, default_name? : String, filters? : Array[FileFilter], multiple? : Bool) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `FileDialogOptions` with sensible defaults.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct FileFilter {
+  name : String
+  extensions : Array[String]
+}</pre>
+            <p class="decl-doc">File extension filter for open/save file dialogs.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn FileFilter::matches(Self, String) -&gt; Bool</pre>
+            <p class="decl-doc">Return `true` when `path` matches one of this filter's extensions (case-insensitive) or `"*"`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn FileFilter::new(String, Array[String]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `FileFilter` with a display `name` and allowed `extensions` (e.g. `["png", "jpg"]`).</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub struct HeadlessDialog {
+  enforce_filters : Bool
+  file_queue : Array[Array[String]]
+  save_queue : Array[String?]
+  folder_queue : Array[String?]
+  choice_queue : Array[MessageChoice]
+  recorded_calls : Array[String]
+}</pre>
+            <p class="decl-doc">Deterministic FIFO queue-backed `DialogHost` for headless and cross-target testing.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn HeadlessDialog::calls(Self) -&gt; Array[String]</pre>
+            <p class="decl-doc">Return the list of dialog operations invoked on this host in order.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn HeadlessDialog::enqueue_choice(Self, MessageChoice) -&gt; Unit</pre>
+            <p class="decl-doc">Enqueue a response for the next `message` call.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn HeadlessDialog::enqueue_files(Self, Array[String]) -&gt; Unit</pre>
+            <p class="decl-doc">Enqueue a response for the next `pick_files` call.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn HeadlessDialog::enqueue_folder(Self, String?) -&gt; Unit</pre>
+            <p class="decl-doc">Enqueue a response for the next `pick_folder` call.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn HeadlessDialog::enqueue_save(Self, String?) -&gt; Unit</pre>
+            <p class="decl-doc">Enqueue a response for the next `save_file` call.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn HeadlessDialog::new(enforce_filters? : Bool) -&gt; Self</pre>
+            <p class="decl-doc">Create a `HeadlessDialog` with optional filter enforcement.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub impl DialogHost for HeadlessDialog</pre>
+            <p class="decl-doc">Open dialog host contract implemented by native shells and headless test doubles.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum MessageButtons {
+  Ok
+  OkCancel
+  YesNo
+  YesNoCancel
+}</pre>
+            <p class="decl-doc">Button set offered by a message dialog.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum MessageChoice {
+  Ok
+  Cancel
+  Yes
+  No
+}</pre>
+            <p class="decl-doc">User choice returned by a message dialog.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct MessageDialogOptions {
+  title : String
+  body : String
+  level : MessageLevel
+  buttons : MessageButtons
+}</pre>
+            <p class="decl-doc">Configuration for a modal message/confirmation dialog.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MessageDialogOptions::new(String, String, level? : MessageLevel, buttons? : MessageButtons) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `MessageDialogOptions`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum MessageLevel {
+  Info
+  Warning
+  Error
+}</pre>
+            <p class="decl-doc">Severity icon shown by a message dialog.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(open) trait DialogHost {
+  fn pick_files(Self, FileDialogOptions) -&gt; Array[String] raise @moonapp.AppError
+  fn save_file(Self, FileDialogOptions) -&gt; String? raise @moonapp.AppError
+  fn pick_folder(Self, FileDialogOptions) -&gt; String? raise @moonapp.AppError
+  fn message(Self, MessageDialogOptions) -&gt; MessageChoice raise @moonapp.AppError
+}</pre>
+            <p class="decl-doc">Open dialog host contract implemented by native shells and headless test doubles.</p>
+          </div>
+        </section>
+        <section class="specimen" id="pkg-laws" data-specimen data-pkg="moonbitstack/moonapp/laws">
+          <div class="specimen-head"><h2>moonbitstack/moonapp/laws</h2><span class="count">4 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn clamp_channel(Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Clamp an 8-bit colour channel into `[0, 255]`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn clamp_pixel_extent(Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Clamp a pixel extent to at least `1` physical pixel.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn clip_span(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Clip a non-negative `[start, start + span)` interval into `[0, bound]`, returning the clipped length.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn frame_byte_offset(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Compute a verified frame byte offset inside `[0, total_bytes]`.</p>
+          </div>
+        </section>
+        <section class="specimen" id="pkg-root" data-specimen data-pkg="moonbitstack/moonapp">
           <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">58 declarations</span></div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub let fixed_window_config : WindowConfig</pre>
@@ -616,7 +807,7 @@
           </div>
         </section>
         <section class="specimen" id="pkg-surf" data-specimen data-pkg="moonbitstack/moonapp/surf">
-          <div class="specimen-head"><h2>moonbitstack/moonapp/surf</h2><span class="count">10 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp/surf</h2><span class="count">14 declarations</span></div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn blit_rgba_to_frame(Array[Byte], Int32, Int32) -&gt; @moonapp.Frame</pre>
             <p class="decl-doc">Copy an RGBA byte array (e.g. from `moongfx/surf`) into a `moonapp.Frame`.</p>
@@ -643,16 +834,33 @@
   mut pointer_x : Double
   mut pointer_y : Double
   mut mods : @spec.Modifiers
+  mut last_a11y : @spec.A11yTree?
 }</pre>
             <p class="decl-doc">Stateful translator from native `moonapp` window events to `moonsurf` `RawInput`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::a11y_json(Self) -&gt; String</pre>
+            <p class="decl-doc">Return canonical JSON for the latest synced `@spec.A11yTree`, or `""` if none.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::dispatch_a11y_action(Self, String, @spec.A11yAction, value? : String) -&gt; Array[@spec.Event]</pre>
+            <p class="decl-doc">Translate an accessibility action on a cached node into `@spec.Event`s.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn EventBridge::feed(Self, Array[@moonapp.Event], now? : Double, dt? : Double) -&gt; @spec.RawInput</pre>
             <p class="decl-doc">Convert a batch of `moonapp` events into a `moonsurf` `RawInput`.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::last_a11y_tree(Self) -&gt; @spec.A11yTree?</pre>
+            <p class="decl-doc">Return the most recently synced `@spec.A11yTree`, if any.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn EventBridge::new(@spec.Viewport) -&gt; Self</pre>
             <p class="decl-doc">Create an `EventBridge` initialized with a starting `Viewport`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::sync_a11y(Self, @spec.Frame) -&gt; @spec.A11yTree</pre>
+            <p class="decl-doc">Extract and cache the `@spec.A11yTree` snapshot from a rendered `Frame`.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn EventBridge::translate(Self, @moonapp.Event) -&gt; @spec.Event?</pre>
@@ -661,6 +869,109 @@
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn EventBridge::viewport(Self) -&gt; @spec.Viewport</pre>
             <p class="decl-doc">Return the latest tracked `Viewport`.</p>
+          </div>
+        </section>
+        <section class="specimen" id="pkg-tray" data-specimen data-pkg="moonbitstack/moonapp/tray">
+          <div class="specimen-head"><h2>moonbitstack/moonapp/tray</h2><span class="count">18 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub struct MemoryTray {
+  mut state : TraySpec
+  events : Array[TrayEvent]
+}</pre>
+            <p class="decl-doc">Deterministic in-memory `TrayHost` for headless and cross-target testing.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryTray::find_item(Self, String) -&gt; MenuItem?</pre>
+            <p class="decl-doc">Find a menu item recursively by `id`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryTray::new(spec? : TraySpec) -&gt; Self</pre>
+            <p class="decl-doc">Create a `MemoryTray` from an optional initial `TraySpec`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryTray::spec(Self) -&gt; TraySpec</pre>
+            <p class="decl-doc">Return a snapshot of the current `TraySpec`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryTray::trigger_activate(Self) -&gt; Unit</pre>
+            <p class="decl-doc">Simulate primary activation of the tray icon.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryTray::trigger_context_menu(Self) -&gt; Unit</pre>
+            <p class="decl-doc">Simulate opening the tray context menu.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryTray::trigger_menu(Self, String) -&gt; Bool</pre>
+            <p class="decl-doc">Simulate clicking a menu item by `id`, toggling check state and queuing `MenuClicked(id)`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub impl TrayHost for MemoryTray</pre>
+            <p class="decl-doc">Open system-tray provider contract for desktop shells and headless test doubles.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct MenuItem {
+  id : String
+  label : String
+  enabled : Bool
+  kind : MenuItemKind
+}</pre>
+            <p class="decl-doc">Single menu entry inside a system-tray menu.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MenuItem::action(String, String, enabled? : Bool) -&gt; Self</pre>
+            <p class="decl-doc">Construct an actionable menu item.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MenuItem::check(String, String, checked? : Bool, enabled? : Bool) -&gt; Self</pre>
+            <p class="decl-doc">Construct a checkable menu item.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MenuItem::separator() -&gt; Self</pre>
+            <p class="decl-doc">Construct a menu separator.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MenuItem::submenu(String, String, Array[Self], enabled? : Bool) -&gt; Self</pre>
+            <p class="decl-doc">Construct a submenu entry containing child items.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum MenuItemKind {
+  Action
+  Check(Bool)
+  Separator
+  Submenu(Array[MenuItem])
+}</pre>
+            <p class="decl-doc">Kind of a system-tray menu entry.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum TrayEvent {
+  Activated
+  ContextMenu
+  MenuClicked(String)
+}</pre>
+            <p class="decl-doc">Events emitted by a system tray icon and its menu.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct TraySpec {
+  tooltip : String
+  title : String
+  visible : Bool
+  menu : Array[MenuItem]
+}</pre>
+            <p class="decl-doc">Declarative tray icon state.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn TraySpec::new(tooltip? : String, title? : String, visible? : Bool, menu? : Array[MenuItem]) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `TraySpec` with optional initial fields.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(open) trait TrayHost {
+  fn set_tooltip(Self, String) -&gt; Unit raise @moonapp.AppError
+  fn set_title(Self, String) -&gt; Unit raise @moonapp.AppError
+  fn set_menu(Self, Array[MenuItem]) -&gt; Unit raise @moonapp.AppError
+  fn set_visible(Self, Bool) -&gt; Unit raise @moonapp.AppError
+  fn poll_event(Self) -&gt; TrayEvent?
+}</pre>
+            <p class="decl-doc">Open system-tray provider contract for desktop shells and headless test doubles.</p>
           </div>
         </section>
       </div>
@@ -681,7 +992,7 @@
     <g fill="var(--warm)"><circle cx="440" cy="88" r="3.6"/><circle cx="447" cy="81" r="2.6"/><circle cx="433" cy="81" r="2.6"/></g>
   </svg>
   <div class="foot-inner">
-    <span class="foot-mark">moonapp · v0.2.0 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
+    <span class="foot-mark">moonapp · v0.3.0 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
     <nav class="foot-links" aria-label="Footer">
       <a href="./" data-en="The meadow" data-zh="晴野">The meadow</a>
       <a href="./docs.html" data-en="Docs" data-zh="文档">Docs</a>

@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonapp/clipboard"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonapp",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ClipData {
+  Text(String)
+  Html(String)
+  Bytes(mime~ : String, data~ : Bytes)
+  Empty
+}
+
+pub struct MemoryClipboard {
+  mut current_data : ClipData
+  writes : Array[ClipData]
+}
+pub fn MemoryClipboard::clear_history(Self) -> Unit
+pub fn MemoryClipboard::current(Self) -> ClipData
+pub fn MemoryClipboard::history(Self) -> Array[ClipData]
+pub fn MemoryClipboard::new(initial? : String) -> Self
+pub impl Clipboard for MemoryClipboard
+
+// Type aliases
+
+// Traits
+pub(open) trait Clipboard {
+  fn read_text(Self) -> String raise @moonapp.AppError
+  fn write_text(Self, String) -> Unit raise @moonapp.AppError
+  fn read_data(Self) -> ClipData raise @moonapp.AppError
+  fn write_data(Self, ClipData) -> Unit raise @moonapp.AppError
+  fn clear(Self) -> Unit raise @moonapp.AppError
+}
