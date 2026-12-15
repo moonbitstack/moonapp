@@ -5,6 +5,9 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonsync",
+  "moonbitstack/moonsync/chan",
+  "moonbitstack/moonsync/shm",
 }
 
 // Values
@@ -84,6 +87,18 @@ pub(all) enum Event {
   FileDrop(Array[String])
 }
 
+pub struct EventChannel {
+  queue : @chan.Mpmc[Event]
+  cancel : @moonsync.CancelToken
+}
+pub fn EventChannel::close(Self) -> Unit
+pub fn EventChannel::drain(Self, max? : Int32) -> Array[Event]
+pub fn EventChannel::new(capacity? : Int32) -> Self
+pub fn EventChannel::poll(Self) -> Event?
+pub fn EventChannel::push(Self, Event) -> Bool
+pub fn EventChannel::token(Self) -> @moonsync.CancelToken
+pub impl @moonsync.Closable for EventChannel
+
 #derive(@debug.Debug)
 pub(all) struct Frame {
   width : Int32
@@ -104,6 +119,14 @@ pub fn Frame::new(Int32, Int32) -> Self
 pub fn Frame::set(Self, Int32, Int32, Rgba) -> Unit
 pub fn Frame::set_color(Self, Int32, Int32, @moonrgba.Color) -> Unit
 pub fn Frame::to_host_order(Self, blue_first? : Bool, premultiply? : Bool, top_down? : Bool) -> FixedArray[Byte]
+
+pub struct FrameBox {
+  board : @shm.Blackboard[Frame]
+}
+pub fn FrameBox::generation(Self) -> Int64
+pub fn FrameBox::latest(Self) -> Frame
+pub fn FrameBox::new(Frame) -> Self
+pub fn FrameBox::publish(Self, Frame) -> Int64
 
 #derive(@debug.Debug)
 pub(all) enum Gesture {

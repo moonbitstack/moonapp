@@ -1,4 +1,7 @@
 import {
   "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonsync",
+  "moonbitstack/moonsync/chan",
+  "moonbitstack/moonsync/shm",
 }

@@ -121,7 +121,7 @@
     <div class="wrap">
       <div class="poster ledger">
         <span class="tacks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="eyebrow">v0.3.0 · 6 packages · 121 declarations</span>
+        <span class="eyebrow">v0.3.1 · 6 packages · 134 declarations</span>
         <h1 data-en="Every public name, pressed and filed." data-zh="每一个公开的名字，压平归档。">Every public name, pressed and filed.</h1>
         <p class="lede" data-en="Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart." data-zh="从 <code>pkg.generated.mbti</code> 和每条声明旁边的 <code>///</code> 注释读出来，所以这一页和编译器不会各说各话。">Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart.</p>
       </div>
@@ -137,7 +137,7 @@
         <a href="#pkg-clipboard">moonapp/clipboard<small>8 items</small></a>
         <a href="#pkg-dialog">moonapp/dialog<small>19 items</small></a>
         <a href="#pkg-laws">moonapp/laws<small>4 items</small></a>
-        <a href="#pkg-root">moonapp<small>58 items</small></a>
+        <a href="#pkg-root">moonapp<small>71 items</small></a>
         <a href="#pkg-surf">moonapp/surf<small>14 items</small></a>
         <a href="#pkg-tray">moonapp/tray<small>18 items</small></a>
       </nav>
@@ -338,7 +338,7 @@
           </div>
         </section>
         <section class="specimen" id="pkg-root" data-specimen data-pkg="moonbitstack/moonapp">
-          <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">58 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">71 declarations</span></div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub let fixed_window_config : WindowConfig</pre>
             <p class="decl-doc">A window that may not be resized or decorated, for a splash screen or a preview.</p>
@@ -436,6 +436,40 @@
             <p class="decl-doc">Something the host reports about a window. Sizes, positions and gesture distances are in physical pixels; text and keys are described by [`Key`]. A backend fills this in from whatever its platform reports, so a consumer can be written once and run on every desktop.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub struct EventChannel {
+  queue : @chan.Mpmc[Event]
+  cancel : @moonsync.CancelToken
+}</pre>
+            <p class="decl-doc">Bounded multi-producer/multi-consumer window event queue with hierarchical cancellation.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventChannel::close(Self) -&gt; Unit</pre>
+            <p class="decl-doc">Cancel and close the channel.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventChannel::drain(Self, max? : Int32) -&gt; Array[Event]</pre>
+            <p class="decl-doc">Drain up to `max` queued events in FIFO order.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventChannel::new(capacity? : Int32) -&gt; Self</pre>
+            <p class="decl-doc">Create a new `EventChannel` with optional queue `capacity`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventChannel::poll(Self) -&gt; Event?</pre>
+            <p class="decl-doc">Pop a single `Event` if available.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventChannel::push(Self, Event) -&gt; Bool</pre>
+            <p class="decl-doc">Push a window `Event` without blocking. Returns `false` if cancelled, closed, or full.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventChannel::token(Self) -&gt; @moonsync.CancelToken</pre>
+            <p class="decl-doc">Return the underlying `CancelToken` for child-task propagation.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub impl @moonsync.Closable for EventChannel</pre>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) struct Frame {
   width : Int32
   height : Int32
@@ -498,6 +532,28 @@
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Frame::to_host_order(Self, blue_first? : Bool, premultiply? : Bool, top_down? : Bool) -&gt; FixedArray[Byte]</pre>
             <p class="decl-doc">The frame's bytes in the order a platform wants them. `blue_first` swaps red and blue, which is what the desktops want. `premultiply` multiplies the colour channels by the alpha, which is what Wayland and CoreGraphics expect; a host that stores the buffer as it is given wants straight alpha. `top_down` puts the first row at the top, as the frame has it; a platform that numbers rows from the bottom passes `false`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub struct FrameBox {
+  board : @shm.Blackboard[Frame]
+}</pre>
+            <p class="decl-doc">Lock-free latest-frame handoff box backed by `moonsync/shm::Blackboard`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn FrameBox::generation(Self) -&gt; Int64</pre>
+            <p class="decl-doc">Return the current monotonic generation counter.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn FrameBox::latest(Self) -&gt; Frame</pre>
+            <p class="decl-doc">Read the latest published `Frame`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn FrameBox::new(Frame) -&gt; Self</pre>
+            <p class="decl-doc">Create a `FrameBox` seeded with an initial `Frame`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn FrameBox::publish(Self, Frame) -&gt; Int64</pre>
+            <p class="decl-doc">Publish a new `Frame`, returning the monotonic generation counter.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum Gesture {
@@ -992,7 +1048,7 @@
     <g fill="var(--warm)"><circle cx="440" cy="88" r="3.6"/><circle cx="447" cy="81" r="2.6"/><circle cx="433" cy="81" r="2.6"/></g>
   </svg>
   <div class="foot-inner">
-    <span class="foot-mark">moonapp · v0.3.0 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
+    <span class="foot-mark">moonapp · v0.3.1 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
     <nav class="foot-links" aria-label="Footer">
       <a href="./" data-en="The meadow" data-zh="晴野">The meadow</a>
       <a href="./docs.html" data-en="Docs" data-zh="文档">Docs</a>
