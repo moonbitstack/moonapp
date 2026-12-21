@@ -1,6 +1,6 @@
 name = "moonbitstack/moonapp"
 
-version = "0.3.3"
+version = "0.3.4"
 
 readme = "README.md"
 
@@ -36,8 +36,8 @@ description = "Native windows and an event loop for desktop hosts: open a window
 source = "src"
 
 import {
-  "moonbitstack/moonsurf@0.1.4",
+  "moonbitstack/moonsurf@0.1.5",
   "moonbitstack/moonrgba@0.2.3",
-  "moonbitstack/moonmath@0.4.1",
-  "moonbitstack/moonsync@0.2.0",
+  "moonbitstack/moonmath@0.4.2",
+  "moonbitstack/moonsync@0.2.1",
 }
