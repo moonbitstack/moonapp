@@ -594,7 +594,7 @@ static int32_t ensure_buffers(moonapp_win *win, int32_t width, int32_t height) {
     return 0;
   }
   struct wl_proxy *pool = p_wl_proxy_marshal_flags(
-      host->shm, 0 /* create_pool */, wl_shm_pool_interface, 1, 0, fd, (int32_t)(one * 2), NULL);
+      host->shm, 0 /* create_pool */, wl_shm_pool_interface, 1, 0, NULL, fd, (int32_t)(one * 2));
   if (pool == NULL) {
     munmap(mapped, one * 2);
     close(fd);
@@ -609,8 +609,8 @@ static int32_t ensure_buffers(moonapp_win *win, int32_t width, int32_t height) {
     buffer->win = win;
     buffer->index = i;
     buffer->buffer = p_wl_proxy_marshal_flags(
-        pool, 0 /* create_buffer */, wl_buffer_interface, 1, 0, 0 /* offset */, (int32_t)width,
-        (int32_t)height, (int32_t)stride, 0 /* ARGB8888 */, NULL);
+        pool, 0 /* create_buffer */, wl_buffer_interface, 1, 0, NULL, 0 /* offset */, (int32_t)width,
+        (int32_t)height, (int32_t)stride, 0 /* ARGB8888 */);
     if (buffer->buffer == NULL) return 0;
     struct wl_buffer_listener_ *listener =
         (struct wl_buffer_listener_ *)buffer->release.listener;
@@ -1293,7 +1293,7 @@ moonapp_host *wl_host_new(void) {
   if (0) {
     host->data_device = p_wl_proxy_marshal_flags(
         host->data_device_manager, 1 /* get_data_device */,
-        wl_data_device_interface, 3, 0, host->seat, NULL);
+        wl_data_device_interface, 3, 0, NULL, host->seat);
     if (host->data_device != NULL) {
       struct wl_data_device_listener_ *device =
           (struct wl_data_device_listener_ *)host->data_device_listener;
@@ -1414,7 +1414,7 @@ int32_t wl_open(moonapp_host *host, const char *title, int32_t title_len,
   toplevel_listener->configure = toplevel_configure;
   toplevel_listener->close = toplevel_close;
   win->xdg_surface = p_wl_proxy_marshal_flags(
-      host->wm_base, 2 /* get_xdg_surface */, &xdg_surface_interface, 2, 0, win->surface);
+      host->wm_base, 2 /* get_xdg_surface */, &xdg_surface_interface, 2, 0, NULL, win->surface);
   if (win->xdg_surface == NULL) {
     win->alive = 0;
     return -1;
