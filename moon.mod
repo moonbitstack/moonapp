@@ -1,6 +1,6 @@
 name = "moonbitstack/moonapp"
 
-version = "0.3.4"
+version = "0.4.0"
 
 readme = "README.md"
 
@@ -29,6 +29,9 @@ keywords = [
   "gui",
   "host",
   "moonapp",
+  "winit",
+  "tao",
+  "glfw",
 ]
 
 description = "Native windows and an event loop for desktop hosts: open a window, pump input, put an RGBA frame on screen."
@@ -36,8 +39,8 @@ description = "Native windows and an event loop for desktop hosts: open a window
 source = "src"
 
 import {
-  "moonbitstack/moonsurf@0.1.5",
-  "moonbitstack/moonrgba@0.2.3",
-  "moonbitstack/moonmath@0.4.2",
-  "moonbitstack/moonsync@0.2.1",
+  "moonbitstack/moonsurf@0.2.0",
+  "moonbitstack/moonrgba@0.3.0",
+  "moonbitstack/moonmath@0.5.0",
+  "moonbitstack/moonsync@0.3.0",
 }
