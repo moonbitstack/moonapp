@@ -3,6 +3,7 @@ import {
   "moonbitstack/moonapp",
   "moonbitstack/moonapp/clipboard",
   "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonsync",
 }
 
 import {

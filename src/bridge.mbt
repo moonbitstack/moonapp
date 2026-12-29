@@ -82,3 +82,43 @@ pub fn FrameBox::latest(self : FrameBox) -> Frame {
 pub fn FrameBox::generation(self : FrameBox) -> Int64 {
   self.board.generation()
 }
+
+///|
+/// Lock-free wake-up handle for cross-thread event-loop notification.
+pub struct EventLoopProxy {
+  signal : @chan.Mpmc[Unit]
+  cancel : @moonsync.CancelToken
+}
+
+///|
+/// Create a new `EventLoopProxy`.
+pub fn EventLoopProxy::new(capacity~ : Int32 = 16) -> EventLoopProxy {
+  { signal: @chan.Mpmc::new(capacity~), cancel: @moonsync.CancelToken::new(), }
+}
+
+///|
+/// Request the event loop to wake up. Returns `false` if closed or already full.
+pub fn EventLoopProxy::wake(self : EventLoopProxy) -> Bool {
+  if self.cancel.is_cancelled() {
+    return false
+  }
+  self.signal.try_send(())
+}
+
+///|
+/// Consume a pending wake-up signal if one was posted.
+pub fn EventLoopProxy::take_wake(self : EventLoopProxy) -> Bool {
+  self.signal.try_recv() is Some(_)
+}
+
+///|
+/// Close this proxy and cancel child tokens.
+pub fn EventLoopProxy::close(self : EventLoopProxy) -> Unit {
+  self.cancel.cancel()
+  self.signal.close()
+}
+
+///|
+pub impl @moonsync.Closable for EventLoopProxy with fn close_sync(self) {
+  self.close()
+}

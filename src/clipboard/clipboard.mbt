@@ -7,6 +7,8 @@
 pub(all) enum ClipData {
   Text(String)
   Html(String)
+  Image(width~ : Int32, height~ : Int32, rgba~ : Bytes)
+  Files(Array[String])
   Bytes(mime~ : String, data~ : Bytes)
   Empty
 }
@@ -57,7 +59,7 @@ pub fn MemoryClipboard::clear_history(self : MemoryClipboard) -> Unit {
 pub impl Clipboard for MemoryClipboard with fn read_text(self) {
   match self.current_data {
     Text(s) | Html(s) => s
-    Bytes(..) | Empty => ""
+    Image(..) | Files(_) | Bytes(..) | Empty => ""
   }
 }
 

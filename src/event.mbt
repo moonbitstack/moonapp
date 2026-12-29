@@ -90,4 +90,14 @@ pub(all) enum Event {
   Gesture(Gesture)
   /// Files dropped onto the window from the desktop shell.
   FileDrop(Array[String])
+  /// Files hovering over the window during a drag operation.
+  DragHover(Array[String])
+  /// A file drag left the window without dropping.
+  DragLeave
+  /// Unaccelerated relative mouse motion for camera/game control.
+  RawMouseMotion(dx~ : Double, dy~ : Double)
+  /// Multi-touch contact event with normalized pressure.
+  Touch(id~ : Int32, x~ : Double, y~ : Double, pressure~ : Double, down~ : Bool)
+  /// The system colour scheme changed.
+  ThemeChanged(Theme)
 }

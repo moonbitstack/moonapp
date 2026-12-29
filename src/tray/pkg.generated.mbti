@@ -11,6 +11,29 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Hotkey {
+  id : String
+  key : @moonapp.Key
+  modifiers : @moonapp.Modifiers
+}
+pub fn Hotkey::new(String, @moonapp.Key, modifiers? : @moonapp.Modifiers) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HotkeyEvent {
+  Pressed(String)
+  Released(String)
+}
+
+pub struct MemoryHotkey {
+  bindings : Array[Hotkey]
+  events : Array[HotkeyEvent]
+}
+pub fn MemoryHotkey::new() -> Self
+pub fn MemoryHotkey::registered(Self) -> Array[Hotkey]
+pub fn MemoryHotkey::trigger(Self, String, pressed? : Bool) -> Bool
+pub impl HotkeyHost for MemoryHotkey
+
 pub struct MemoryTray {
   mut state : TraySpec
   events : Array[TrayEvent]
@@ -62,6 +85,13 @@ pub fn TraySpec::new(tooltip? : String, title? : String, visible? : Bool, menu? 
 // Type aliases
 
 // Traits
+pub(open) trait HotkeyHost {
+  fn register(Self, Hotkey) -> Unit raise @moonapp.AppError
+  fn unregister(Self, String) -> Unit raise @moonapp.AppError
+  fn is_registered(Self, String) -> Bool
+  fn poll_event(Self) -> HotkeyEvent?
+}
+
 pub(open) trait TrayHost {
   fn set_tooltip(Self, String) -> Unit raise @moonapp.AppError
   fn set_title(Self, String) -> Unit raise @moonapp.AppError

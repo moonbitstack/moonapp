@@ -30,3 +30,14 @@ test "FrameBox monotonic generation and latest frame visibility" {
   assert_eq(box.latest().width, 4)
   assert_eq(box.latest().at(0, 0), @moonapp.rgba_white)
 }
+
+///|
+test "EventLoopProxy wake, take_wake, and Closable lifecycle" {
+  let proxy = @moonapp.EventLoopProxy::new(capacity=4)
+  assert_true(!proxy.take_wake())
+  assert_true(proxy.wake())
+  assert_true(proxy.take_wake())
+  assert_true(!proxy.take_wake())
+  @moonsync.Closable::close_sync(proxy)
+  assert_true(!proxy.wake())
+}

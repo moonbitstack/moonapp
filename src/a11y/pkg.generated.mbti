@@ -1,0 +1,47 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonapp/a11y"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonapp",
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+pub fn sync_frame(&A11yHost, @spec.Frame) -> @spec.A11yTree raise @moonapp.AppError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct A11yRequest {
+  node_id : String
+  action : @spec.A11yAction
+  value : String
+}
+pub fn A11yRequest::new(String, @spec.A11yAction, value? : String) -> Self
+
+pub struct MemoryA11y {
+  mut tree : @spec.A11yTree?
+  mut focus : String?
+  announcements : Array[String]
+  pending : Array[A11yRequest]
+  updates_applied : Array[@spec.A11yUpdate]
+}
+pub fn MemoryA11y::announced(Self) -> Array[String]
+pub fn MemoryA11y::enqueue_action(Self, A11yRequest) -> Unit
+pub fn MemoryA11y::focused_id(Self) -> String?
+pub fn MemoryA11y::new() -> Self
+pub fn MemoryA11y::update_count(Self) -> Int32
+pub impl A11yHost for MemoryA11y
+
+// Type aliases
+
+// Traits
+pub(open) trait A11yHost {
+  fn apply_update(Self, @spec.A11yUpdate) -> Unit raise @moonapp.AppError
+  fn set_focus(Self, String?) -> Unit raise @moonapp.AppError
+  fn announce(Self, String) -> Unit raise @moonapp.AppError
+  fn drain_actions(Self) -> Array[A11yRequest]
+  fn current_tree(Self) -> @spec.A11yTree?
+}

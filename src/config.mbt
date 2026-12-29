@@ -1,4 +1,55 @@
 ///|
+/// Fullscreen presentation mode for a desktop window.
+#derive(Debug, Eq)
+pub(all) enum Fullscreen {
+  Windowed
+  Borderless
+  Exclusive
+}
+
+///|
+/// Pointer confinement mode for games and precision dragging.
+#derive(Debug, Eq)
+pub(all) enum CursorGrab {
+  None
+  Confined
+  Locked
+}
+
+///|
+/// System desktop colour-scheme preference reported by the OS.
+#derive(Debug, Eq)
+pub(all) enum Theme {
+  System
+  Light
+  Dark
+  HighContrast
+}
+
+///|
+/// Adaptive event-loop scheduling policy.
+#derive(Debug, Eq)
+pub(all) enum ControlFlow {
+  Wait
+  WaitUntil(Int64)
+  Poll
+  Exit
+}
+
+///|
+/// Metadata describing a physical display monitor.
+#derive(Debug)
+pub(all) struct MonitorInfo {
+  name : String
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+  refresh_mhz : Int32
+  scale_factor : Double
+}
+
+///|
 /// How a window is to be created.
 ///
 /// Sizes are logical pixels: what a layout asks for, before the screen's scale
@@ -20,6 +71,12 @@ pub(all) struct WindowConfig {
   /// The shortest the user may drag the window to, in logical pixels; zero for
   /// no limit.
   min_height : Int32
+  /// The widest the user may drag the window to, in logical pixels; zero for
+  /// no limit.
+  max_width : Int32
+  /// The tallest the user may drag the window to, in logical pixels; zero for
+  /// no limit.
+  max_height : Int32
   /// Whether the user may resize it. A window that may not is usually a dialog
   /// or a splash screen.
   resizable : Bool
@@ -38,6 +95,14 @@ pub(all) struct WindowConfig {
   /// content out again; a host that does not gets a window the platform scales,
   /// which is blurry but simpler.
   high_dpi : Bool
+  /// Initial fullscreen mode.
+  fullscreen : Fullscreen
+  /// Whether the window opens maximized.
+  maximized : Bool
+  /// Whether the window stays above ordinary windows.
+  always_on_top : Bool
+  /// Initial pointer grab mode.
+  cursor_grab : CursorGrab
   /// The name the desktop knows the window by: a Wayland `app_id`, an X11 class,
   /// a Windows class name. Desktop shells group windows by it and file them
   /// under the launcher entry of the same name.
@@ -54,11 +119,17 @@ pub let window_config : WindowConfig = {
   height: 600,
   min_width: 0,
   min_height: 0,
+  max_width: 0,
+  max_height: 0,
   resizable: true,
   decorations: true,
   transparent: false,
   visible: true,
   high_dpi: true,
+  fullscreen: Windowed,
+  maximized: false,
+  always_on_top: false,
+  cursor_grab: None,
   app_id: "moonapp",
 }
 

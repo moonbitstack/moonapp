@@ -2,18 +2,27 @@
 package "moonbitstack/moonapp/surf"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonapp",
   "moonbitstack/moonsurf/spec",
 }
 
 // Values
+pub fn blit_bytes_to_frame(BytesView, Int32, Int32) -> @moonapp.Frame
+
 pub fn blit_rgba_to_frame(Array[Byte], Int32, Int32) -> @moonapp.Frame
 
 pub fn from_moonsurf_cursor(@spec.Cursor) -> @moonapp.Cursor
 
+pub fn run_surf(&SurfHost, EventBridge, &@spec.App, max_frames? : Int32) -> LoopStats raise @moonapp.AppError
+
+pub fn step_surf(&SurfHost, EventBridge, &@spec.App, now? : Double, dt? : Double) -> (@spec.Frame, Int32, Bool) raise @moonapp.AppError
+
 pub fn to_moonsurf_key(@moonapp.Key) -> @spec.Key
 
 pub fn to_moonsurf_mods(@moonapp.Modifiers) -> @spec.Modifiers
+
+pub fn to_moonsurf_theme(@moonapp.Theme) -> @spec.ThemeMode
 
 pub fn to_surface_handle(@moonapp.Surface) -> @spec.SurfaceHandle
 
@@ -28,6 +37,7 @@ pub struct EventBridge {
   mut last_a11y : @spec.A11yTree?
 }
 pub fn EventBridge::a11y_json(Self) -> String
+pub fn EventBridge::diff_a11y(Self, @spec.Frame) -> @spec.A11yUpdate
 pub fn EventBridge::dispatch_a11y_action(Self, String, @spec.A11yAction, value? : String) -> Array[@spec.Event]
 pub fn EventBridge::feed(Self, Array[@moonapp.Event], now? : Double, dt? : Double) -> @spec.RawInput
 pub fn EventBridge::last_a11y_tree(Self) -> @spec.A11yTree?
@@ -36,6 +46,18 @@ pub fn EventBridge::sync_a11y(Self, @spec.Frame) -> @spec.A11yTree
 pub fn EventBridge::translate(Self, @moonapp.Event) -> @spec.Event?
 pub fn EventBridge::viewport(Self) -> @spec.Viewport
 
+#derive(Eq, @debug.Debug)
+pub(all) struct LoopStats {
+  frames : Int32
+  events : Int32
+  stopped_by_close : Bool
+}
+
 // Type aliases
 
 // Traits
+pub(open) trait SurfHost {
+  fn next_events(Self) -> Array[@moonapp.Event]
+  fn apply_frame(Self, @spec.Frame) -> Unit raise @moonapp.AppError
+  fn should_stop(Self) -> Bool
+}

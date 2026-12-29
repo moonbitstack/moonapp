@@ -121,7 +121,7 @@
     <div class="wrap">
       <div class="poster ledger">
         <span class="tacks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="eyebrow">v0.4.3 · 6 packages · 134 declarations</span>
+        <span class="eyebrow">v0.5.0 · 7 packages · 180 declarations</span>
         <h1 data-en="Every public name, pressed and filed." data-zh="每一个公开的名字，压平归档。">Every public name, pressed and filed.</h1>
         <p class="lede" data-en="Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart." data-zh="从 <code>pkg.generated.mbti</code> 和每条声明旁边的 <code>///</code> 注释读出来，所以这一页和编译器不会各说各话。">Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart.</p>
       </div>
@@ -134,12 +134,13 @@
     <div class="wrap rail">
       <nav class="rake" aria-label="Packages">
         <h4 data-en="Packages" data-zh="子包">Packages</h4>
+        <a href="#pkg-a11y">moonapp/a11y<small>11 items</small></a>
         <a href="#pkg-clipboard">moonapp/clipboard<small>8 items</small></a>
         <a href="#pkg-dialog">moonapp/dialog<small>19 items</small></a>
-        <a href="#pkg-laws">moonapp/laws<small>4 items</small></a>
-        <a href="#pkg-root">moonapp<small>71 items</small></a>
-        <a href="#pkg-surf">moonapp/surf<small>14 items</small></a>
-        <a href="#pkg-tray">moonapp/tray<small>18 items</small></a>
+        <a href="#pkg-laws">moonapp/laws<small>12 items</small></a>
+        <a href="#pkg-root">moonapp<small>82 items</small></a>
+        <a href="#pkg-surf">moonapp/surf<small>21 items</small></a>
+        <a href="#pkg-tray">moonapp/tray<small>27 items</small></a>
       </nav>
       <div>
         <div class="filter">
@@ -150,12 +151,77 @@
                  data-en-placeholder="type a name: window, event, key, frame…" data-zh-placeholder="输入名字：window、event、key、frame…"
                  placeholder="type a name: window, event, key, frame…" />
         </div>
-                <section class="specimen" id="pkg-clipboard" data-specimen data-pkg="moonbitstack/moonapp/clipboard">
+                <section class="specimen" id="pkg-a11y" data-specimen data-pkg="moonbitstack/moonapp/a11y">
+          <div class="specimen-head"><h2>moonbitstack/moonapp/a11y</h2><span class="count">11 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn sync_frame(&amp;A11yHost, @spec.Frame) -&gt; @spec.A11yTree raise @moonapp.AppError</pre>
+            <p class="decl-doc">Synchronize a full `@spec.Frame` against any `A11yHost` via incremental diffing.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct A11yRequest {
+  node_id : String
+  action : @spec.A11yAction
+  value : String
+}</pre>
+            <p class="decl-doc">An accessibility action initiated by an assistive technology (screen reader).</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn A11yRequest::new(String, @spec.A11yAction, value? : String) -&gt; Self</pre>
+            <p class="decl-doc">Construct an `A11yRequest`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub struct MemoryA11y {
+  mut tree : @spec.A11yTree?
+  mut focus : String?
+  announcements : Array[String]
+  pending : Array[A11yRequest]
+  updates_applied : Array[@spec.A11yUpdate]
+}</pre>
+            <p class="decl-doc">Deterministic in-memory `A11yHost` for headless and cross-target testing.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryA11y::announced(Self) -&gt; Array[String]</pre>
+            <p class="decl-doc">Return a copy of all polite/assertive announcements delivered so far.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryA11y::enqueue_action(Self, A11yRequest) -&gt; Unit</pre>
+            <p class="decl-doc">Queue a simulated assistive-technology action against a node.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryA11y::focused_id(Self) -&gt; String?</pre>
+            <p class="decl-doc">Return the currently focused accessibility node id.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryA11y::new() -&gt; Self</pre>
+            <p class="decl-doc">Create an empty `MemoryA11y` bridge.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryA11y::update_count(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Return the number of incremental updates applied.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub impl A11yHost for MemoryA11y</pre>
+            <p class="decl-doc">Open OS accessibility bridge contract (UIAutomation / NSAccessibility / AT-SPI2).</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(open) trait A11yHost {
+  fn apply_update(Self, @spec.A11yUpdate) -&gt; Unit raise @moonapp.AppError
+  fn set_focus(Self, String?) -&gt; Unit raise @moonapp.AppError
+  fn announce(Self, String) -&gt; Unit raise @moonapp.AppError
+  fn drain_actions(Self) -&gt; Array[A11yRequest]
+  fn current_tree(Self) -&gt; @spec.A11yTree?
+}</pre>
+            <p class="decl-doc">Open OS accessibility bridge contract (UIAutomation / NSAccessibility / AT-SPI2).</p>
+          </div>
+        </section>
+        <section class="specimen" id="pkg-clipboard" data-specimen data-pkg="moonbitstack/moonapp/clipboard">
           <div class="specimen-head"><h2>moonbitstack/moonapp/clipboard</h2><span class="count">8 declarations</span></div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum ClipData {
   Text(String)
   Html(String)
+  Image(width~ : Int32, height~ : Int32, rgba~ : Bytes)
+  Files(Array[String])
   Bytes(mime~ : String, data~ : Bytes)
   Empty
 }</pre>
@@ -319,10 +385,18 @@
           </div>
         </section>
         <section class="specimen" id="pkg-laws" data-specimen data-pkg="moonbitstack/moonapp/laws">
-          <div class="specimen-head"><h2>moonbitstack/moonapp/laws</h2><span class="count">4 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp/laws</h2><span class="count">12 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn channel_drain_bounded(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Drain count for a bounded event channel is within `[0, queued]` and `[0, max_batch]`.</p>
+          </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn clamp_channel(Int32) -&gt; Int32</pre>
             <p class="decl-doc">Clamp an 8-bit colour channel into `[0, 255]`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn clamp_dimension_range(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Clamp a window dimension into `[lo, hi]`.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn clamp_pixel_extent(Int32) -&gt; Int32</pre>
@@ -336,9 +410,33 @@
             <pre class="decl-sig" data-nocheck>pub fn frame_byte_offset(Int32, Int32, Int32) -&gt; Int32</pre>
             <p class="decl-doc">Compute a verified frame byte offset inside `[0, total_bytes]`.</p>
           </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn ime_scaled_coord_non_negative(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Clamp a scaled IME candidate-window coordinate so it is always non-negative.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn logical_to_physical_monotone(Int32, Int32, Int32) -&gt; Bool</pre>
+            <p class="decl-doc">Monotonic integer-scaled pixel conversion (`a &lt;= b` and `scale &gt; 0` implies `a*scale &lt;= b*scale`).</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn premultiply_alpha_bounded(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Premultiplied 8-bit channel `(c * a + 127) / 255` never exceeds `a`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn premultiply_full_alpha(Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Premultiplying any channel by opaque alpha (`255`) preserves the channel exactly.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn premultiply_zero_alpha(Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Premultiplying any channel by zero alpha always yields zero.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn queue_next_index(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Ring-buffer write index wraps strictly inside `[0, cap)`.</p>
+          </div>
         </section>
         <section class="specimen" id="pkg-root" data-specimen data-pkg="moonbitstack/moonapp">
-          <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">71 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">82 declarations</span></div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub let fixed_window_config : WindowConfig</pre>
             <p class="decl-doc">A window that may not be resized or decorated, for a splash screen or a preview.</p>
@@ -389,6 +487,15 @@
             <p class="decl-doc">What a caller can do wrong when asking a host for something.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum ControlFlow {
+  Wait
+  WaitUntil(Int64)
+  Poll
+  Exit
+}</pre>
+            <p class="decl-doc">Adaptive event-loop scheduling policy.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum Cursor {
   Default
   Pointer
@@ -415,6 +522,14 @@
             <p class="decl-doc">What the pointer is over, and what a click will do there.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum CursorGrab {
+  None
+  Confined
+  Locked
+}</pre>
+            <p class="decl-doc">Pointer confinement mode for games and precision dragging.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum Event {
   Resized(Int32, Int32)
   ScaleChanged(Double)
@@ -432,6 +547,11 @@
   Wheel(WheelDelta)
   Gesture(Gesture)
   FileDrop(Array[String])
+  DragHover(Array[String])
+  DragLeave
+  RawMouseMotion(dx~ : Double, dy~ : Double)
+  Touch(id~ : Int32, x~ : Double, y~ : Double, pressure~ : Double, down~ : Bool)
+  ThemeChanged(Theme)
 }</pre>
             <p class="decl-doc">Something the host reports about a window. Sizes, positions and gesture distances are in physical pixels; text and keys are described by [`Key`]. A backend fills this in from whatever its platform reports, so a consumer can be written once and run on every desktop.</p>
           </div>
@@ -468,6 +588,32 @@
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub impl @moonsync.Closable for EventChannel</pre>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub struct EventLoopProxy {
+  signal : @chan.Mpmc[Unit]
+  cancel : @moonsync.CancelToken
+}</pre>
+            <p class="decl-doc">Lock-free wake-up handle for cross-thread event-loop notification.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventLoopProxy::close(Self) -&gt; Unit</pre>
+            <p class="decl-doc">Close this proxy and cancel child tokens.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventLoopProxy::new(capacity? : Int32) -&gt; Self</pre>
+            <p class="decl-doc">Create a new `EventLoopProxy`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventLoopProxy::take_wake(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Consume a pending wake-up signal if one was posted.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventLoopProxy::wake(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Request the event loop to wake up. Returns `false` if closed or already full.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub impl @moonsync.Closable for EventLoopProxy</pre>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) struct Frame {
@@ -554,6 +700,14 @@
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn FrameBox::publish(Self, Frame) -&gt; Int64</pre>
             <p class="decl-doc">Publish a new `Frame`, returning the monotonic generation counter.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum Fullscreen {
+  Windowed
+  Borderless
+  Exclusive
+}</pre>
+            <p class="decl-doc">Fullscreen presentation mode for a desktop window.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum Gesture {
@@ -746,6 +900,18 @@
             <p class="decl-doc">The same set of modifiers as the bits [`Modifiers::from_bits`] reads.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct MonitorInfo {
+  name : String
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+  refresh_mhz : Int32
+  scale_factor : Double
+}</pre>
+            <p class="decl-doc">Metadata describing a physical display monitor.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum MouseButton {
   Left
   Right
@@ -825,6 +991,15 @@
             <p class="decl-doc">Which family of native objects [`Surface`] carries, so a GPU backend can tell what it was handed.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum Theme {
+  System
+  Light
+  Dark
+  HighContrast
+}</pre>
+            <p class="decl-doc">System desktop colour-scheme preference reported by the OS.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) struct WheelDelta {
   x : Double
   y : Double
@@ -846,11 +1021,17 @@
   height : Int32
   min_width : Int32
   min_height : Int32
+  max_width : Int32
+  max_height : Int32
   resizable : Bool
   decorations : Bool
   transparent : Bool
   visible : Bool
   high_dpi : Bool
+  fullscreen : Fullscreen
+  maximized : Bool
+  always_on_top : Bool
+  cursor_grab : CursorGrab
   app_id : String
 }</pre>
             <p class="decl-doc">How a window is to be created. Sizes are logical pixels: what a layout asks for, before the screen's scale factor turns it into the pixels a frame is drawn in. A host that is asked for a size the platform will not grant — smaller than the minimum, larger than the screen — gets the closest size it can and reports it with [`Event::Resized`].</p>
@@ -863,7 +1044,11 @@
           </div>
         </section>
         <section class="specimen" id="pkg-surf" data-specimen data-pkg="moonbitstack/moonapp/surf">
-          <div class="specimen-head"><h2>moonbitstack/moonapp/surf</h2><span class="count">14 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp/surf</h2><span class="count">21 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn blit_bytes_to_frame(BytesView, Int32, Int32) -&gt; @moonapp.Frame</pre>
+            <p class="decl-doc">Copy a `BytesView` of RGBA pixels into a `moonapp.Frame`.</p>
+          </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn blit_rgba_to_frame(Array[Byte], Int32, Int32) -&gt; @moonapp.Frame</pre>
             <p class="decl-doc">Copy an RGBA byte array (e.g. from `moongfx/surf`) into a `moonapp.Frame`.</p>
@@ -873,12 +1058,24 @@
             <p class="decl-doc">Map a `moonsurf` cursor shape to a native `moonapp` `Cursor`.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn run_surf(&amp;SurfHost, EventBridge, &amp;@spec.App, max_frames? : Int32) -&gt; LoopStats raise @moonapp.AppError</pre>
+            <p class="decl-doc">Drive a `@spec.App` against a `SurfHost` for up to `max_frames` iterations.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn step_surf(&amp;SurfHost, EventBridge, &amp;@spec.App, now? : Double, dt? : Double) -&gt; (@spec.Frame, Int32, Bool) raise @moonapp.AppError</pre>
+            <p class="decl-doc">Execute one frame step connecting a `SurfHost`, `EventBridge`, and `@spec.App`.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_key(@moonapp.Key) -&gt; @spec.Key</pre>
             <p class="decl-doc">Convert a `moonapp` key code to a `moonsurf` `Key`.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_mods(@moonapp.Modifiers) -&gt; @spec.Modifiers</pre>
             <p class="decl-doc">Convert `moonapp` modifiers into `moonsurf` `Modifiers`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_theme(@moonapp.Theme) -&gt; @spec.ThemeMode</pre>
+            <p class="decl-doc">Map a `moonapp` system `Theme` to `@moonsurf/spec.ThemeMode`.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn to_surface_handle(@moonapp.Surface) -&gt; @spec.SurfaceHandle</pre>
@@ -897,6 +1094,10 @@
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn EventBridge::a11y_json(Self) -&gt; String</pre>
             <p class="decl-doc">Return canonical JSON for the latest synced `@spec.A11yTree`, or `""` if none.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn EventBridge::diff_a11y(Self, @spec.Frame) -&gt; @spec.A11yUpdate</pre>
+            <p class="decl-doc">Compute an incremental `@spec.A11yUpdate` from the previous tree and cache the new tree.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn EventBridge::dispatch_a11y_action(Self, String, @spec.A11yAction, value? : String) -&gt; Array[@spec.Event]</pre>
@@ -926,9 +1127,67 @@
             <pre class="decl-sig" data-nocheck>pub fn EventBridge::viewport(Self) -&gt; @spec.Viewport</pre>
             <p class="decl-doc">Return the latest tracked `Viewport`.</p>
           </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct LoopStats {
+  frames : Int32
+  events : Int32
+  stopped_by_close : Bool
+}</pre>
+            <p class="decl-doc">Execution summary returned by `run_surf`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(open) trait SurfHost {
+  fn next_events(Self) -&gt; Array[@moonapp.Event]
+  fn apply_frame(Self, @spec.Frame) -&gt; Unit raise @moonapp.AppError
+  fn should_stop(Self) -&gt; Bool
+}</pre>
+            <p class="decl-doc">Open adapter driving a `@spec.App` across native desktop or headless hosts.</p>
+          </div>
         </section>
         <section class="specimen" id="pkg-tray" data-specimen data-pkg="moonbitstack/moonapp/tray">
-          <div class="specimen-head"><h2>moonbitstack/moonapp/tray</h2><span class="count">18 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp/tray</h2><span class="count">27 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct Hotkey {
+  id : String
+  key : @moonapp.Key
+  modifiers : @moonapp.Modifiers
+}</pre>
+            <p class="decl-doc">Global system-wide shortcut binding.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Hotkey::new(String, @moonapp.Key, modifiers? : @moonapp.Modifiers) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Hotkey` binding.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum HotkeyEvent {
+  Pressed(String)
+  Released(String)
+}</pre>
+            <p class="decl-doc">Event emitted when a registered global hotkey fires.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub struct MemoryHotkey {
+  bindings : Array[Hotkey]
+  events : Array[HotkeyEvent]
+}</pre>
+            <p class="decl-doc">Deterministic in-memory `HotkeyHost` enforcing unique IDs and key chords.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryHotkey::new() -&gt; Self</pre>
+            <p class="decl-doc">Create an empty `MemoryHotkey` registry.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryHotkey::registered(Self) -&gt; Array[Hotkey]</pre>
+            <p class="decl-doc">Return a snapshot of all currently registered bindings.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn MemoryHotkey::trigger(Self, String, pressed? : Bool) -&gt; Bool</pre>
+            <p class="decl-doc">Simulate pressing or releasing a registered hotkey by `id`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub impl HotkeyHost for MemoryHotkey</pre>
+            <p class="decl-doc">Open global-hotkey host contract for desktop shells and headless test doubles.</p>
+          </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub struct MemoryTray {
   mut state : TraySpec
@@ -1020,6 +1279,15 @@
             <p class="decl-doc">Construct a `TraySpec` with optional initial fields.</p>
           </div>
           <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(open) trait HotkeyHost {
+  fn register(Self, Hotkey) -&gt; Unit raise @moonapp.AppError
+  fn unregister(Self, String) -&gt; Unit raise @moonapp.AppError
+  fn is_registered(Self, String) -&gt; Bool
+  fn poll_event(Self) -&gt; HotkeyEvent?
+}</pre>
+            <p class="decl-doc">Open global-hotkey host contract for desktop shells and headless test doubles.</p>
+          </div>
+          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(open) trait TrayHost {
   fn set_tooltip(Self, String) -&gt; Unit raise @moonapp.AppError
   fn set_title(Self, String) -&gt; Unit raise @moonapp.AppError
@@ -1048,7 +1316,7 @@
     <g fill="var(--warm)"><circle cx="440" cy="88" r="3.6"/><circle cx="447" cy="81" r="2.6"/><circle cx="433" cy="81" r="2.6"/></g>
   </svg>
   <div class="foot-inner">
-    <span class="foot-mark">moonapp · v0.4.3 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
+    <span class="foot-mark">moonapp · v0.5.0 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
     <nav class="foot-links" aria-label="Footer">
       <a href="./" data-en="The meadow" data-zh="晴野">The meadow</a>
       <a href="./docs.html" data-en="Docs" data-zh="文档">Docs</a>

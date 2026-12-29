@@ -134,3 +134,31 @@ test "EventBridge syncs A11yTree and dispatches accessibility actions" {
     0,
   )
 }
+
+///|
+test "EventBridge forwards IME lifecycle, gesture, drag, touch, and theme events" {
+  let vp = @spec.Viewport::new(640.0, 480.0)
+  let bridge = @surf.EventBridge::new(vp)
+  let raw = bridge.feed([
+    @moonapp.Event::Ime(@moonapp.Ime::Enabled),
+    @moonapp.Event::Ime(@moonapp.Ime::Disabled),
+    @moonapp.Event::Gesture(@moonapp.Gesture::Magnify(1.25)),
+    @moonapp.Event::Gesture(@moonapp.Gesture::Rotate(15.0)),
+    @moonapp.Event::DragHover(["doc.md"]),
+    @moonapp.Event::DragLeave,
+    @moonapp.Event::Touch(id=1, x=12.0, y=34.0, pressure=0.5, down=true),
+    @moonapp.Event::ThemeChanged(@moonapp.Theme::Dark),
+  ])
+  assert_eq(raw.events.length(), 8)
+  assert_eq(raw.events[0], @spec.Event::ImeEnabled)
+  assert_eq(raw.events[1], @spec.Event::ImeDisabled)
+  assert_eq(raw.events[5], @spec.Event::DragLeave)
+  assert_eq(raw.events[7], @spec.Event::ThemeChanged(@spec.ThemeMode::Dark))
+  assert_eq(bridge.viewport().theme, @spec.ThemeMode::Dark)
+}
+
+///|
+test "blit_bytes_to_frame copies BytesView pixels" {
+  let frame = @surf.blit_bytes_to_frame(b"\x01\x02\x03\xff"[:], 1, 1)
+  assert_eq(frame.at(0, 0), @moonapp.Rgba::new(1, 2, 3, 255))
+}

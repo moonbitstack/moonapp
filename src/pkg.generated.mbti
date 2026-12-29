@@ -43,6 +43,14 @@ pub(all) suberror AppError {
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) enum ControlFlow {
+  Wait
+  WaitUntil(Int64)
+  Poll
+  Exit
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum Cursor {
   Default
   Pointer
@@ -67,6 +75,13 @@ pub(all) enum Cursor {
   Hidden
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum CursorGrab {
+  None
+  Confined
+  Locked
+}
+
 #derive(@debug.Debug)
 pub(all) enum Event {
   Resized(Int32, Int32)
@@ -85,6 +100,11 @@ pub(all) enum Event {
   Wheel(WheelDelta)
   Gesture(Gesture)
   FileDrop(Array[String])
+  DragHover(Array[String])
+  DragLeave
+  RawMouseMotion(dx~ : Double, dy~ : Double)
+  Touch(id~ : Int32, x~ : Double, y~ : Double, pressure~ : Double, down~ : Bool)
+  ThemeChanged(Theme)
 }
 
 pub struct EventChannel {
@@ -98,6 +118,16 @@ pub fn EventChannel::poll(Self) -> Event?
 pub fn EventChannel::push(Self, Event) -> Bool
 pub fn EventChannel::token(Self) -> @moonsync.CancelToken
 pub impl @moonsync.Closable for EventChannel
+
+pub struct EventLoopProxy {
+  signal : @chan.Mpmc[Unit]
+  cancel : @moonsync.CancelToken
+}
+pub fn EventLoopProxy::close(Self) -> Unit
+pub fn EventLoopProxy::new(capacity? : Int32) -> Self
+pub fn EventLoopProxy::take_wake(Self) -> Bool
+pub fn EventLoopProxy::wake(Self) -> Bool
+pub impl @moonsync.Closable for EventLoopProxy
 
 #derive(@debug.Debug)
 pub(all) struct Frame {
@@ -127,6 +157,13 @@ pub fn FrameBox::generation(Self) -> Int64
 pub fn FrameBox::latest(Self) -> Frame
 pub fn FrameBox::new(Frame) -> Self
 pub fn FrameBox::publish(Self, Frame) -> Int64
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Fullscreen {
+  Windowed
+  Borderless
+  Exclusive
+}
 
 #derive(@debug.Debug)
 pub(all) enum Gesture {
@@ -289,6 +326,17 @@ pub fn Modifiers::from_bits(Int32) -> Self
 pub fn Modifiers::is_empty(Self) -> Bool
 pub fn Modifiers::to_bits(Self) -> Int32
 
+#derive(@debug.Debug)
+pub(all) struct MonitorInfo {
+  name : String
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+  refresh_mhz : Int32
+  scale_factor : Double
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum MouseButton {
   Left
@@ -344,6 +392,14 @@ pub(all) enum SurfaceKind {
   Wayland
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum Theme {
+  System
+  Light
+  Dark
+  HighContrast
+}
+
 #derive(@debug.Debug)
 pub(all) struct WheelDelta {
   x : Double
@@ -364,11 +420,17 @@ pub(all) struct WindowConfig {
   height : Int32
   min_width : Int32
   min_height : Int32
+  max_width : Int32
+  max_height : Int32
   resizable : Bool
   decorations : Bool
   transparent : Bool
   visible : Bool
   high_dpi : Bool
+  fullscreen : Fullscreen
+  maximized : Bool
+  always_on_top : Bool
+  cursor_grab : CursorGrab
   app_id : String
 }
 
