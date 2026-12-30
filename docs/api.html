@@ -121,7 +121,7 @@
     <div class="wrap">
       <div class="poster ledger">
         <span class="tacks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="eyebrow">v0.5.0 · 7 packages · 180 declarations</span>
+        <span class="eyebrow">v0.6.0 · 8 packages · 193 declarations</span>
         <h1 data-en="Every public name, pressed and filed." data-zh="每一个公开的名字，压平归档。">Every public name, pressed and filed.</h1>
         <p class="lede" data-en="Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart." data-zh="从 <code>pkg.generated.mbti</code> 和每条声明旁边的 <code>///</code> 注释读出来，所以这一页和编译器不会各说各话。">Read out of <code>pkg.generated.mbti</code> and the <code>///</code> comments beside each declaration, so this page and the compiler cannot drift apart.</p>
       </div>
@@ -137,8 +137,9 @@
         <a href="#pkg-a11y">moonapp/a11y<small>11 items</small></a>
         <a href="#pkg-clipboard">moonapp/clipboard<small>8 items</small></a>
         <a href="#pkg-dialog">moonapp/dialog<small>19 items</small></a>
+        <a href="#pkg-input">moonapp/input<small>21 items</small></a>
         <a href="#pkg-laws">moonapp/laws<small>12 items</small></a>
-        <a href="#pkg-root">moonapp<small>82 items</small></a>
+        <a href="#pkg-root">moonapp<small>74 items</small></a>
         <a href="#pkg-surf">moonapp/surf<small>21 items</small></a>
         <a href="#pkg-tray">moonapp/tray<small>27 items</small></a>
       </nav>
@@ -384,6 +385,264 @@
             <p class="decl-doc">Open dialog host contract implemented by native shells and headless test doubles.</p>
           </div>
         </section>
+        <section class="specimen" id="pkg-input" data-specimen data-pkg="moonbitstack/moonapp/input">
+          <div class="specimen-head"><h2>moonbitstack/moonapp/input</h2><span class="count">21 declarations</span></div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum Cursor {
+  Default
+  Pointer
+  Text
+  Crosshair
+  Move
+  NotAllowed
+  Wait
+  Progress
+  Help
+  ResizeNS
+  ResizeEW
+  ResizeNESW
+  ResizeNWSE
+  Grab
+  Grabbing
+  Zoom
+  Cell
+  AllScroll
+  ColResize
+  RowResize
+  Hidden
+}</pre>
+            <p class="decl-doc">What the pointer is over, and what a click will do there.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum Key {
+  Unknown(Int32)
+  A
+  B
+  C
+  D
+  E
+  F
+  G
+  H
+  I
+  J
+  K
+  L
+  M
+  N
+  O
+  P
+  Q
+  R
+  S
+  T
+  U
+  V
+  W
+  X
+  Y
+  Z
+  Digit0
+  Digit1
+  Digit2
+  Digit3
+  Digit4
+  Digit5
+  Digit6
+  Digit7
+  Digit8
+  Digit9
+  Minus
+  Equal
+  BracketLeft
+  BracketRight
+  Backslash
+  Semicolon
+  Quote
+  Backquote
+  Comma
+  Period
+  Slash
+  Escape
+  Enter
+  Tab
+  Space
+  Backspace
+  Delete
+  Insert
+  Home
+  End
+  PageUp
+  PageDown
+  Left
+  Right
+  Up
+  Down
+  ShiftLeft
+  ShiftRight
+  ControlLeft
+  ControlRight
+  AltLeft
+  AltRight
+  MetaLeft
+  MetaRight
+  CapsLock
+  NumLock
+  ScrollLock
+  Fn
+  F1
+  F2
+  F3
+  F4
+  F5
+  F6
+  F7
+  F8
+  F9
+  F10
+  F11
+  F12
+  F13
+  F14
+  F15
+  F16
+  F17
+  F18
+  F19
+  F20
+  F21
+  F22
+  F23
+  F24
+  Numpad0
+  Numpad1
+  Numpad2
+  Numpad3
+  Numpad4
+  Numpad5
+  Numpad6
+  Numpad7
+  Numpad8
+  Numpad9
+  NumpadAdd
+  NumpadSubtract
+  NumpadMultiply
+  NumpadDivide
+  NumpadDecimal
+  NumpadEnter
+  PrintScreen
+  Pause
+  ContextMenu
+}</pre>
+            <p class="decl-doc">The physical key that produced an event, named after its position on a US ANSI layout and independent of what the current layout prints on it. Text arrives separately as [`Event::Text`], so typing follows the layout while shortcuts can be bound to a key. Every platform names the same key differently: a virtual-key code on Windows, a keysym on X11 and Wayland, a virtual key code on macOS. The three mappers in this package (`Key::from_windows`, `Key::from_keysym`, `Key::from_cocoa`) turn each into one of these, and a backend author can use them without depending on a host.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Key::from_cocoa(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The key a macOS virtual key code names. The codes are the ones the ANSI keyboard reports and do not follow the letters, so this table is the only place the order appears: a host that forwards `NSEvent.keyCode` unchanged gets a physical key out of it, and the character the layout actually produced comes from the event's text.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Key::from_keysym(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The key an X11 keysym names, which is also what Wayland reports once the keyboard layout is applied. A shifted character names the key it was typed on, so `!` is `Digit1` and `(` is `Digit9`: a shortcut bound to a key keeps working on every layout, and the character itself arrives as [`Event::Text`].</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Key::from_platform(Platform, Int32) -&gt; Self</pre>
+            <p class="decl-doc">The key a platform's own code names, in whichever vocabulary that platform speaks: a virtual-key code on Windows, a keysym on X11 and Wayland, a virtual key code on macOS. A code for a key this library does not name becomes [`Key::Unknown`] carrying the code, so an application can still tell one apart from another.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Key::from_windows(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The key a Windows virtual-key code names. Windows puts the sided modifiers in codes of their own and keeps the unsided ones for the left key, so `VK_SHIFT` is the left shift and `VK_LSHIFT` says so twice. Codes the platform reserves and never sends are left out rather than guessed at.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Key::name(Self) -&gt; String</pre>
+            <p class="decl-doc">The name a key is written with, for a shortcut editor or a log: the letter or digit it sits on, the word for a named key, and nothing for one this package has no name for.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct KeyEvent {
+  key : Key
+  repeat : Bool
+  modifiers : Modifiers
+}</pre>
+            <p class="decl-doc">One press or release of a key, as the host saw it.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) struct Modifiers {
+  shift : Bool
+  control : Bool
+  alt : Bool
+  meta : Bool
+  caps_lock : Bool
+  num_lock : Bool
+}</pre>
+            <p class="decl-doc">The modifier keys held while an event happened. `meta` is the key the platform puts next to the space bar and uses for its own shortcuts: Windows on Windows and Linux, Command on macOS.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Modifiers::from_bits(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The modifiers a host reported as a bit set: shift, control, alt, meta, caps lock and num lock in that order, each bit one of them.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Modifiers::is_empty(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Whether anything that changes the meaning of a key is held.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Modifiers::to_bits(Self) -&gt; Int32</pre>
+            <p class="decl-doc">The same set of modifiers as the bits [`Modifiers::from_bits`] reads.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum MouseButton {
+  Left
+  Right
+  Middle
+  Back
+  Forward
+  Other(Int32)
+}</pre>
+            <p class="decl-doc">A mouse button, numbered the way the platforms number them and named the way a desktop names them.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum PhysicalKey {
+  Key(Key)
+  Unidentified(Int32)
+}</pre>
+            <p class="decl-doc">Layout-independent hardware physical key aligned with W3C `KeyboardEvent.code`. Unlike a layout-mapped character, a `PhysicalKey` identifies the physical switch on a US ANSI reference keyboard so game controls and shortcuts stay bound to the same finger positions across QWERTY, Dvorak, and AZERTY.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn PhysicalKey::code(Self) -&gt; String</pre>
+            <p class="decl-doc">Return the W3C `KeyboardEvent.code` string for this physical key.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn PhysicalKey::from_evdev(Int32) -&gt; Self</pre>
+            <p class="decl-doc">Map a Linux evdev hardware scancode (`linux/input-event-codes.h`) to a layout-independent `PhysicalKey`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn PhysicalKey::from_key(Key) -&gt; Self</pre>
+            <p class="decl-doc">Wrap a standard `Key` position as a `PhysicalKey`.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn PhysicalKey::to_key(Self) -&gt; Key?</pre>
+            <p class="decl-doc">Return the underlying `Key` when this physical key is recognized.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum Platform {
+  Windows
+  Macos
+  X11
+  Wayland
+  Other
+}</pre>
+            <p class="decl-doc">The desktop whose native codes an event carries. A host that writes its own backend needs it only to pick the right key mapper; a consumer never does.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub fn Platform::from_code(Int32) -&gt; Self</pre>
+            <p class="decl-doc">The desktop belonging to a number a host reported.</p>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub(all) enum Side {
+  Left
+  Right
+}</pre>
+            <p class="decl-doc">Which of the two keys of a pair was pressed, for backends that report a modifier without saying which side.</p>
+          </div>
+        </section>
         <section class="specimen" id="pkg-laws" data-specimen data-pkg="moonbitstack/moonapp/laws">
           <div class="specimen-head"><h2>moonbitstack/moonapp/laws</h2><span class="count">12 declarations</span></div>
           <div class="decl" data-decl>
@@ -436,7 +695,7 @@
           </div>
         </section>
         <section class="specimen" id="pkg-root" data-specimen data-pkg="moonbitstack/moonapp">
-          <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">82 declarations</span></div>
+          <div class="specimen-head"><h2>moonbitstack/moonapp</h2><span class="count">74 declarations</span></div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub let fixed_window_config : WindowConfig</pre>
             <p class="decl-doc">A window that may not be resized or decorated, for a splash screen or a preview.</p>
@@ -496,32 +755,6 @@
             <p class="decl-doc">Adaptive event-loop scheduling policy.</p>
           </div>
           <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub(all) enum Cursor {
-  Default
-  Pointer
-  Text
-  Crosshair
-  Move
-  NotAllowed
-  Wait
-  Progress
-  Help
-  ResizeNS
-  ResizeEW
-  ResizeNESW
-  ResizeNWSE
-  Grab
-  Grabbing
-  Zoom
-  Cell
-  AllScroll
-  ColResize
-  RowResize
-  Hidden
-}</pre>
-            <p class="decl-doc">What the pointer is over, and what a click will do there.</p>
-          </div>
-          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) enum CursorGrab {
   None
   Confined
@@ -535,15 +768,15 @@
   ScaleChanged(Double)
   Focused(Bool)
   CloseRequested
-  KeyDown(KeyEvent)
-  KeyUp(KeyEvent)
+  KeyDown(@input.KeyEvent)
+  KeyUp(@input.KeyEvent)
   Text(String)
   Ime(Ime)
   PointerMoved(Double, Double)
   PointerEntered
   PointerLeft
-  ButtonDown(MouseButton)
-  ButtonUp(MouseButton)
+  ButtonDown(@input.MouseButton)
+  ButtonUp(@input.MouseButton)
   Wheel(WheelDelta)
   Gesture(Gesture)
   FileDrop(Array[String])
@@ -726,180 +959,6 @@
             <p class="decl-doc">The state of text composition through an input method, for languages whose typing goes through a candidate window.</p>
           </div>
           <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub(all) enum Key {
-  Unknown(Int32)
-  A
-  B
-  C
-  D
-  E
-  F
-  G
-  H
-  I
-  J
-  K
-  L
-  M
-  N
-  O
-  P
-  Q
-  R
-  S
-  T
-  U
-  V
-  W
-  X
-  Y
-  Z
-  Digit0
-  Digit1
-  Digit2
-  Digit3
-  Digit4
-  Digit5
-  Digit6
-  Digit7
-  Digit8
-  Digit9
-  Minus
-  Equal
-  BracketLeft
-  BracketRight
-  Backslash
-  Semicolon
-  Quote
-  Backquote
-  Comma
-  Period
-  Slash
-  Escape
-  Enter
-  Tab
-  Space
-  Backspace
-  Delete
-  Insert
-  Home
-  End
-  PageUp
-  PageDown
-  Left
-  Right
-  Up
-  Down
-  ShiftLeft
-  ShiftRight
-  ControlLeft
-  ControlRight
-  AltLeft
-  AltRight
-  MetaLeft
-  MetaRight
-  CapsLock
-  NumLock
-  ScrollLock
-  Fn
-  F1
-  F2
-  F3
-  F4
-  F5
-  F6
-  F7
-  F8
-  F9
-  F10
-  F11
-  F12
-  F13
-  F14
-  F15
-  F16
-  F17
-  F18
-  F19
-  F20
-  F21
-  F22
-  F23
-  F24
-  Numpad0
-  Numpad1
-  Numpad2
-  Numpad3
-  Numpad4
-  Numpad5
-  Numpad6
-  Numpad7
-  Numpad8
-  Numpad9
-  NumpadAdd
-  NumpadSubtract
-  NumpadMultiply
-  NumpadDivide
-  NumpadDecimal
-  NumpadEnter
-  PrintScreen
-  Pause
-  ContextMenu
-}</pre>
-            <p class="decl-doc">The physical key that produced an event, named after its position on a US ANSI layout and independent of what the current layout prints on it. Text arrives separately as [`Event::Text`], so typing follows the layout while shortcuts can be bound to a key. Every platform names the same key differently: a virtual-key code on Windows, a keysym on X11 and Wayland, a virtual key code on macOS. The three mappers in this package (`Key::from_windows`, `Key::from_keysym`, `Key::from_cocoa`) turn each into one of these, and a backend author can use them without depending on a host.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Key::from_cocoa(Int32) -&gt; Self</pre>
-            <p class="decl-doc">The key a macOS virtual key code names. The codes are the ones the ANSI keyboard reports and do not follow the letters, so this table is the only place the order appears: a host that forwards `NSEvent.keyCode` unchanged gets a physical key out of it, and the character the layout actually produced comes from the event's text.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Key::from_keysym(Int32) -&gt; Self</pre>
-            <p class="decl-doc">The key an X11 keysym names, which is also what Wayland reports once the keyboard layout is applied. A shifted character names the key it was typed on, so `!` is `Digit1` and `(` is `Digit9`: a shortcut bound to a key keeps working on every layout, and the character itself arrives as [`Event::Text`].</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Key::from_platform(Platform, Int32) -&gt; Self</pre>
-            <p class="decl-doc">The key a platform's own code names, in whichever vocabulary that platform speaks: a virtual-key code on Windows, a keysym on X11 and Wayland, a virtual key code on macOS. A code for a key this library does not name becomes [`Key::Unknown`] carrying the code, so an application can still tell one apart from another.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Key::from_windows(Int32) -&gt; Self</pre>
-            <p class="decl-doc">The key a Windows virtual-key code names. Windows puts the sided modifiers in codes of their own and keeps the unsided ones for the left key, so `VK_SHIFT` is the left shift and `VK_LSHIFT` says so twice. Codes the platform reserves and never sends are left out rather than guessed at.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Key::name(Self) -&gt; String</pre>
-            <p class="decl-doc">The name a key is written with, for a shortcut editor or a log: the letter or digit it sits on, the word for a named key, and nothing for one this package has no name for.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub(all) struct KeyEvent {
-  key : Key
-  repeat : Bool
-  modifiers : Modifiers
-}</pre>
-            <p class="decl-doc">One press or release of a key, as the host saw it.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub(all) struct Modifiers {
-  shift : Bool
-  control : Bool
-  alt : Bool
-  meta : Bool
-  caps_lock : Bool
-  num_lock : Bool
-}</pre>
-            <p class="decl-doc">The modifier keys held while an event happened. `meta` is the key the platform puts next to the space bar and uses for its own shortcuts: Windows on Windows and Linux, Command on macOS.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Modifiers::from_bits(Int32) -&gt; Self</pre>
-            <p class="decl-doc">The modifiers a host reported as a bit set: shift, control, alt, meta, caps lock and num lock in that order, each bit one of them.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Modifiers::is_empty(Self) -&gt; Bool</pre>
-            <p class="decl-doc">Whether anything that changes the meaning of a key is held.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Modifiers::to_bits(Self) -&gt; Int32</pre>
-            <p class="decl-doc">The same set of modifiers as the bits [`Modifiers::from_bits`] reads.</p>
-          </div>
-          <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) struct MonitorInfo {
   name : String
   x : Int32
@@ -910,31 +969,6 @@
   scale_factor : Double
 }</pre>
             <p class="decl-doc">Metadata describing a physical display monitor.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub(all) enum MouseButton {
-  Left
-  Right
-  Middle
-  Back
-  Forward
-  Other(Int32)
-}</pre>
-            <p class="decl-doc">A mouse button, numbered the way the platforms number them and named the way a desktop names them.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub(all) enum Platform {
-  Windows
-  Macos
-  X11
-  Wayland
-  Other
-}</pre>
-            <p class="decl-doc">The desktop whose native codes an event carries. A host that writes its own backend needs it only to pick the right key mapper; a consumer never does.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Platform::from_code(Int32) -&gt; Self</pre>
-            <p class="decl-doc">The desktop belonging to a number a host reported.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) struct Rgba {
@@ -960,13 +994,6 @@
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub fn Rgba::to_color(Self) -&gt; @moonrgba.Color</pre>
             <p class="decl-doc">Convert this `Rgba` pixel to a `@moonrgba.Color`.</p>
-          </div>
-          <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub(all) enum Side {
-  Left
-  Right
-}</pre>
-            <p class="decl-doc">Which of the two keys of a pair was pressed, for backends that report a modifier without saying which side.</p>
           </div>
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) struct Surface {
@@ -1042,6 +1069,30 @@
 }</pre>
             <p class="decl-doc">The name of a window inside an application. Handles stay valid until the window is closed, and a closed window's number is never handed out again.</p>
           </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub using @input {type Cursor}</pre>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub using @input {type Key}</pre>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub using @input {type KeyEvent}</pre>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub using @input {type Modifiers}</pre>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub using @input {type MouseButton}</pre>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub using @input {type PhysicalKey}</pre>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub using @input {type Platform}</pre>
+          </div>
+          <div class="decl" data-decl>
+            <pre class="decl-sig" data-nocheck>pub using @input {type Side}</pre>
+          </div>
         </section>
         <section class="specimen" id="pkg-surf" data-specimen data-pkg="moonbitstack/moonapp/surf">
           <div class="specimen-head"><h2>moonbitstack/moonapp/surf</h2><span class="count">21 declarations</span></div>
@@ -1054,7 +1105,7 @@
             <p class="decl-doc">Copy an RGBA byte array (e.g. from `moongfx/surf`) into a `moonapp.Frame`.</p>
           </div>
           <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn from_moonsurf_cursor(@spec.Cursor) -&gt; @moonapp.Cursor</pre>
+            <pre class="decl-sig" data-nocheck>pub fn from_moonsurf_cursor(@spec.Cursor) -&gt; @input.Cursor</pre>
             <p class="decl-doc">Map a `moonsurf` cursor shape to a native `moonapp` `Cursor`.</p>
           </div>
           <div class="decl" data-decl>
@@ -1066,11 +1117,11 @@
             <p class="decl-doc">Execute one frame step connecting a `SurfHost`, `EventBridge`, and `@spec.App`.</p>
           </div>
           <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_key(@moonapp.Key) -&gt; @spec.Key</pre>
+            <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_key(@input.Key) -&gt; @spec.Key</pre>
             <p class="decl-doc">Convert a `moonapp` key code to a `moonsurf` `Key`.</p>
           </div>
           <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_mods(@moonapp.Modifiers) -&gt; @spec.Modifiers</pre>
+            <pre class="decl-sig" data-nocheck>pub fn to_moonsurf_mods(@input.Modifiers) -&gt; @spec.Modifiers</pre>
             <p class="decl-doc">Convert `moonapp` modifiers into `moonsurf` `Modifiers`.</p>
           </div>
           <div class="decl" data-decl>
@@ -1149,13 +1200,13 @@
           <div class="decl" data-decl>
             <pre class="decl-sig" data-nocheck>pub(all) struct Hotkey {
   id : String
-  key : @moonapp.Key
-  modifiers : @moonapp.Modifiers
+  key : @input.Key
+  modifiers : @input.Modifiers
 }</pre>
             <p class="decl-doc">Global system-wide shortcut binding.</p>
           </div>
           <div class="decl" data-decl>
-            <pre class="decl-sig" data-nocheck>pub fn Hotkey::new(String, @moonapp.Key, modifiers? : @moonapp.Modifiers) -&gt; Self</pre>
+            <pre class="decl-sig" data-nocheck>pub fn Hotkey::new(String, @input.Key, modifiers? : @input.Modifiers) -&gt; Self</pre>
             <p class="decl-doc">Construct a `Hotkey` binding.</p>
           </div>
           <div class="decl" data-decl>
@@ -1316,7 +1367,7 @@
     <g fill="var(--warm)"><circle cx="440" cy="88" r="3.6"/><circle cx="447" cy="81" r="2.6"/><circle cx="433" cy="81" r="2.6"/></g>
   </svg>
   <div class="foot-inner">
-    <span class="foot-mark">moonapp · v0.5.0 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
+    <span class="foot-mark">moonapp · v0.6.0 · <span style="font-family:var(--font-text);font-size:0.8rem">Apache-2.0</span></span>
     <nav class="foot-links" aria-label="Footer">
       <a href="./" data-en="The meadow" data-zh="晴野">The meadow</a>
       <a href="./docs.html" data-en="Docs" data-zh="文档">Docs</a>

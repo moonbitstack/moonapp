@@ -4,6 +4,7 @@ package "moonbitstack/moonapp/tray"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonapp",
+  "moonbitstack/moonapp/input",
 }
 
 // Values
@@ -14,10 +15,10 @@ import {
 #derive(Eq, @debug.Debug)
 pub(all) struct Hotkey {
   id : String
-  key : @moonapp.Key
-  modifiers : @moonapp.Modifiers
+  key : @input.Key
+  modifiers : @input.Modifiers
 }
-pub fn Hotkey::new(String, @moonapp.Key, modifiers? : @moonapp.Modifiers) -> Self
+pub fn Hotkey::new(String, @input.Key, modifiers? : @input.Modifiers) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum HotkeyEvent {

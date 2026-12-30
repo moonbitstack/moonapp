@@ -1,4 +1,5 @@
 import {
+  "moonbitstack/moonapp/input",
   "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec",
   "moonbitstack/moonsync",

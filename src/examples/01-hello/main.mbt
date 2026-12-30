@@ -135,13 +135,13 @@ fn run() -> Unit raise @moonapp.AppError {
         let over = inside(pointer, switch_at, switch_size)
         window.set_cursor(
           if over {
-            @moonapp.Pointer
+            @moonapp.Cursor::Pointer
           } else {
-            @moonapp.Default
+            @moonapp.Cursor::Default
           },
         )
       }
-      Some((_, @moonapp.ButtonDown(@moonapp.Left))) =>
+      Some((_, @moonapp.ButtonDown(@moonapp.MouseButton::Left))) =>
         if inside(pointer, switch_at, switch_size) {
           pressed = true
           on = !on

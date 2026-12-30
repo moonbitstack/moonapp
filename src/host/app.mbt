@@ -65,20 +65,6 @@ pub fn App::scale(self : App) -> Double {
 }
 
 ///|
-/// Return the primary monitor description derived from the active connection.
-pub fn App::primary_monitor(self : App) -> @moonapp.MonitorInfo {
-  {
-    name: "primary",
-    x: 0,
-    y: 0,
-    width: 0,
-    height: 0,
-    refresh_mhz: 60000,
-    scale_factor: self.scale(),
-  }
-}
-
-///|
 /// Open a window with sizes in logical pixels scaled by the screen's DPI factor.
 pub fn App::open(
   self : App,

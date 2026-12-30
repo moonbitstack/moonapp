@@ -150,7 +150,7 @@ test "a frame put on a window reads back from it" {
   rig.window.present(frame)
   // Wayland has no request for a window to read itself back; the backend says
   // so rather than inventing one.
-  if rig.app.platform() == @moonapp.Wayland {
+  if rig.app.platform() == @moonapp.Platform::Wayland {
     let refused = Ok(rig.window.read_back()) catch { error => Err(error) }
     assert_eq(refused is Err(_), true)
     rig.window.close()
@@ -198,8 +198,8 @@ test "the window reports the size it was asked for and the screen's scale" {
 test "a key press and its text reach the application" {
   guard rig(@moonapp.window_config) is Some(rig) else { return }
   let code = match rig.app.platform() {
-    @moonapp.Windows => 0x41
-    @moonapp.Macos => 0x00
+    @moonapp.Platform::Windows => 0x41
+    @moonapp.Platform::Macos => 0x00
     _ => 0x61
   }
   // A compositor does not let one client put events into another's queue, so
@@ -220,7 +220,7 @@ test "a key press and its text reach the application" {
   // X11 and Wayland make the text out of the key press itself; the other two
   // desktops send it as a message of its own, which is what the hook posts.
   let expected = match rig.app.platform() {
-    @moonapp.Windows | @moonapp.Macos => {
+    @moonapp.Platform::Windows | @moonapp.Platform::Macos => {
       let _ = test_text(rig.host, rig.id, 0x41)
       "A"
     }
@@ -264,7 +264,7 @@ test "the pointer and the wheel reach the application" {
   let _ = test_pointer(rig.host, rig.id, 1, 40, 30, 0)
   let pressed = expect_event(rig, fn(event) {
     match event {
-      @moonapp.ButtonDown(@moonapp.Left) => true
+      @moonapp.ButtonDown(@moonapp.MouseButton::Left) => true
       _ => false
     }
   })
@@ -272,7 +272,7 @@ test "the pointer and the wheel reach the application" {
   let _ = test_pointer(rig.host, rig.id, 2, 40, 30, 0)
   let released = expect_event(rig, fn(event) {
     match event {
-      @moonapp.ButtonUp(@moonapp.Left) => true
+      @moonapp.ButtonUp(@moonapp.MouseButton::Left) => true
       _ => false
     }
   })

@@ -139,3 +139,25 @@ test "modifier bits survive a round trip" {
   assert_eq(Modifiers::from_bits(0).is_empty(), true)
   assert_eq(Modifiers::from_bits(63).is_empty(), false)
 }
+
+///|
+test "physical keys stay layout-independent and match W3C code names" {
+  // Evdev scancodes for physical WASD stay W/A/S/D regardless of layout mapping.
+  assert_eq(PhysicalKey::from_evdev(17), PhysicalKey::Key(Key::W))
+  assert_eq(PhysicalKey::from_evdev(30), PhysicalKey::Key(Key::A))
+  assert_eq(PhysicalKey::from_evdev(31), PhysicalKey::Key(Key::S))
+  assert_eq(PhysicalKey::from_evdev(32), PhysicalKey::Key(Key::D))
+  assert_eq(PhysicalKey::from_evdev(17).code(), "KeyW")
+  assert_eq(PhysicalKey::from_evdev(30).code(), "KeyA")
+  assert_eq(PhysicalKey::from_evdev(105).code(), "ArrowLeft")
+  assert_eq(PhysicalKey::from_evdev(29).code(), "ControlLeft")
+  assert_eq(PhysicalKey::from_evdev(57).code(), "Space")
+  assert_eq(PhysicalKey::from_evdev(999), PhysicalKey::Unidentified(999))
+  assert_eq(PhysicalKey::from_evdev(999).code(), "")
+  assert_eq(PhysicalKey::from_evdev(999).to_key(), None)
+  assert_eq(PhysicalKey::from_key(Key::Enter).to_key(), Some(Key::Enter))
+  assert_eq(
+    PhysicalKey::from_key(Key::Unknown(42)),
+    PhysicalKey::Unidentified(42),
+  )
+}

@@ -4,6 +4,7 @@ package "moonbitstack/moonapp/surf"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonapp",
+  "moonbitstack/moonapp/input",
   "moonbitstack/moonsurf/spec",
 }
 
@@ -12,15 +13,15 @@ pub fn blit_bytes_to_frame(BytesView, Int32, Int32) -> @moonapp.Frame
 
 pub fn blit_rgba_to_frame(Array[Byte], Int32, Int32) -> @moonapp.Frame
 
-pub fn from_moonsurf_cursor(@spec.Cursor) -> @moonapp.Cursor
+pub fn from_moonsurf_cursor(@spec.Cursor) -> @input.Cursor
 
 pub fn run_surf(&SurfHost, EventBridge, &@spec.App, max_frames? : Int32) -> LoopStats raise @moonapp.AppError
 
 pub fn step_surf(&SurfHost, EventBridge, &@spec.App, now? : Double, dt? : Double) -> (@spec.Frame, Int32, Bool) raise @moonapp.AppError
 
-pub fn to_moonsurf_key(@moonapp.Key) -> @spec.Key
+pub fn to_moonsurf_key(@input.Key) -> @spec.Key
 
-pub fn to_moonsurf_mods(@moonapp.Modifiers) -> @spec.Modifiers
+pub fn to_moonsurf_mods(@input.Modifiers) -> @spec.Modifiers
 
 pub fn to_moonsurf_theme(@moonapp.Theme) -> @spec.ThemeMode
 

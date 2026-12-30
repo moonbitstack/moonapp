@@ -3,6 +3,7 @@ package "moonbitstack/moonapp"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonapp/input",
   "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec",
   "moonbitstack/moonsync",
@@ -51,31 +52,6 @@ pub(all) enum ControlFlow {
 }
 
 #derive(Eq, @debug.Debug)
-pub(all) enum Cursor {
-  Default
-  Pointer
-  Text
-  Crosshair
-  Move
-  NotAllowed
-  Wait
-  Progress
-  Help
-  ResizeNS
-  ResizeEW
-  ResizeNESW
-  ResizeNWSE
-  Grab
-  Grabbing
-  Zoom
-  Cell
-  AllScroll
-  ColResize
-  RowResize
-  Hidden
-}
-
-#derive(Eq, @debug.Debug)
 pub(all) enum CursorGrab {
   None
   Confined
@@ -88,15 +64,15 @@ pub(all) enum Event {
   ScaleChanged(Double)
   Focused(Bool)
   CloseRequested
-  KeyDown(KeyEvent)
-  KeyUp(KeyEvent)
+  KeyDown(@input.KeyEvent)
+  KeyUp(@input.KeyEvent)
   Text(String)
   Ime(Ime)
   PointerMoved(Double, Double)
   PointerEntered
   PointerLeft
-  ButtonDown(MouseButton)
-  ButtonUp(MouseButton)
+  ButtonDown(@input.MouseButton)
+  ButtonUp(@input.MouseButton)
   Wheel(WheelDelta)
   Gesture(Gesture)
   FileDrop(Array[String])
@@ -179,153 +155,6 @@ pub(all) enum Ime {
   Disabled
 }
 
-#derive(Eq, @debug.Debug)
-pub(all) enum Key {
-  Unknown(Int32)
-  A
-  B
-  C
-  D
-  E
-  F
-  G
-  H
-  I
-  J
-  K
-  L
-  M
-  N
-  O
-  P
-  Q
-  R
-  S
-  T
-  U
-  V
-  W
-  X
-  Y
-  Z
-  Digit0
-  Digit1
-  Digit2
-  Digit3
-  Digit4
-  Digit5
-  Digit6
-  Digit7
-  Digit8
-  Digit9
-  Minus
-  Equal
-  BracketLeft
-  BracketRight
-  Backslash
-  Semicolon
-  Quote
-  Backquote
-  Comma
-  Period
-  Slash
-  Escape
-  Enter
-  Tab
-  Space
-  Backspace
-  Delete
-  Insert
-  Home
-  End
-  PageUp
-  PageDown
-  Left
-  Right
-  Up
-  Down
-  ShiftLeft
-  ShiftRight
-  ControlLeft
-  ControlRight
-  AltLeft
-  AltRight
-  MetaLeft
-  MetaRight
-  CapsLock
-  NumLock
-  ScrollLock
-  Fn
-  F1
-  F2
-  F3
-  F4
-  F5
-  F6
-  F7
-  F8
-  F9
-  F10
-  F11
-  F12
-  F13
-  F14
-  F15
-  F16
-  F17
-  F18
-  F19
-  F20
-  F21
-  F22
-  F23
-  F24
-  Numpad0
-  Numpad1
-  Numpad2
-  Numpad3
-  Numpad4
-  Numpad5
-  Numpad6
-  Numpad7
-  Numpad8
-  Numpad9
-  NumpadAdd
-  NumpadSubtract
-  NumpadMultiply
-  NumpadDivide
-  NumpadDecimal
-  NumpadEnter
-  PrintScreen
-  Pause
-  ContextMenu
-}
-pub fn Key::from_cocoa(Int32) -> Self
-pub fn Key::from_keysym(Int32) -> Self
-pub fn Key::from_platform(Platform, Int32) -> Self
-pub fn Key::from_windows(Int32) -> Self
-pub fn Key::name(Self) -> String
-
-#derive(Eq, @debug.Debug)
-pub(all) struct KeyEvent {
-  key : Key
-  repeat : Bool
-  modifiers : Modifiers
-}
-
-#derive(Eq, @debug.Debug)
-pub(all) struct Modifiers {
-  shift : Bool
-  control : Bool
-  alt : Bool
-  meta : Bool
-  caps_lock : Bool
-  num_lock : Bool
-}
-pub fn Modifiers::from_bits(Int32) -> Self
-pub fn Modifiers::is_empty(Self) -> Bool
-pub fn Modifiers::to_bits(Self) -> Int32
-
 #derive(@debug.Debug)
 pub(all) struct MonitorInfo {
   name : String
@@ -338,26 +167,6 @@ pub(all) struct MonitorInfo {
 }
 
 #derive(Eq, @debug.Debug)
-pub(all) enum MouseButton {
-  Left
-  Right
-  Middle
-  Back
-  Forward
-  Other(Int32)
-}
-
-#derive(Eq, @debug.Debug)
-pub(all) enum Platform {
-  Windows
-  Macos
-  X11
-  Wayland
-  Other
-}
-pub fn Platform::from_code(Int32) -> Self
-
-#derive(Eq, @debug.Debug)
 pub(all) struct Rgba {
   r : UInt32
   g : UInt32
@@ -368,12 +177,6 @@ pub fn Rgba::from_color(@moonrgba.Color) -> Self
 pub fn Rgba::new(Int32, Int32, Int32, Int32) -> Self
 pub fn Rgba::solid(Int32, Int32, Int32) -> Self
 pub fn Rgba::to_color(Self) -> @moonrgba.Color
-
-#derive(Eq, @debug.Debug)
-pub(all) enum Side {
-  Left
-  Right
-}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Surface {
@@ -440,5 +243,20 @@ pub(all) struct WindowId {
 }
 
 // Type aliases
+pub using @input {type Cursor}
+
+pub using @input {type Key}
+
+pub using @input {type KeyEvent}
+
+pub using @input {type Modifiers}
+
+pub using @input {type MouseButton}
+
+pub using @input {type PhysicalKey}
+
+pub using @input {type Platform}
+
+pub using @input {type Side}
 
 // Traits

@@ -69,7 +69,7 @@ pub fn Window::present(self : Window, frame : @moonapp.Frame) -> Unit {
     return
   }
   let premultiplied = match self.app.platform {
-    @moonapp.Macos | @moonapp.Wayland => true
+    @moonapp.Platform::Macos | @moonapp.Platform::Wayland => true
     _ => false
   }
   let bgra = frame.to_host_order(premultiply=premultiplied)
@@ -181,11 +181,11 @@ fn cursor_code(cursor : @moonapp.Cursor) -> Int32 {
 pub fn Window::surface(self : Window) -> @moonapp.Surface {
   let host = self.app.host
   let kind = match self.app.platform {
-    @moonapp.Windows => @moonapp.Win32
-    @moonapp.Macos => @moonapp.Cocoa
-    @moonapp.X11 => @moonapp.X11
-    @moonapp.Wayland => @moonapp.Wayland
-    @moonapp.Other => @moonapp.None
+    @moonapp.Platform::Windows => @moonapp.SurfaceKind::Win32
+    @moonapp.Platform::Macos => @moonapp.SurfaceKind::Cocoa
+    @moonapp.Platform::X11 => @moonapp.SurfaceKind::X11
+    @moonapp.Platform::Wayland => @moonapp.SurfaceKind::Wayland
+    @moonapp.Platform::Other => @moonapp.SurfaceKind::None
   }
   {
     kind,
